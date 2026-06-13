@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Refresh standard and train/test scores after aligning evaluate.sh with reference per-step metrics; validate core claim scoring."
+notes: "Audited distribution paths and made download.sh resolve from the repo root."
