@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run the corrected attention benchmark plus tiny PixArt visual Re-ttention experiment in the container; validate scores afterward."
+notes: "Retry tiny PixArt visual Re-ttention validation after disabling resolution binning for the tiny checkpoint; run full reproduce script and compare scores."
