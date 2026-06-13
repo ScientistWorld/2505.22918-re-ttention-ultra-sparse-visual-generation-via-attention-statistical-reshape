@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_{train,test}.sh against saved final attention artifacts; populate train/test scores."
+notes: "Rerun evaluate_{train,test}.sh after fixing baseline artifact enumeration; refresh train/test scores."

@@ -87,15 +87,20 @@ def candidate_dirs(args: argparse.Namespace) -> list[Path]:
     return dirs
 
 
-def output_keys(data: np.lib.npyio.NpzFile, *, include_sparse: bool) -> list[str]:
+def output_keys(data: np.lib.npyio.NpzFile, *, baseline_artifact: bool) -> list[str]:
     if "full" not in data:
         return []
     full_shape = data["full"].shape
+    if baseline_artifact:
+        if "sparse" in data and data["sparse"].shape == full_shape:
+            return ["sparse"]
+        return []
+
     keys = []
     for key in data.files:
         if key in EXCLUDED_ARRAYS:
             continue
-        if key == "sparse" and not include_sparse:
+        if key == "sparse":
             continue
         if data[key].shape == full_shape:
             keys.append(key)
@@ -195,7 +200,7 @@ def evaluate(args: argparse.Namespace) -> dict:
     baseline_dir = Path(args.baseline_dir).resolve()
     for artifact_dir in candidate_dirs(args):
         data = np.load(artifact_dir / "attention_outputs.npz")
-        keys = output_keys(data, include_sparse=artifact_dir.resolve() == baseline_dir)
+        keys = output_keys(data, baseline_artifact=artifact_dir.resolve() == baseline_dir)
         if not keys:
             continue
         indices = slice_indices(data["full"].shape[0])
