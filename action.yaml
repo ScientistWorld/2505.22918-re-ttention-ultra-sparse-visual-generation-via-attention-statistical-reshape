@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Rerun evaluate_{train,test}.sh after fixing baseline artifact enumeration; refresh train/test scores."
+notes: "Temporal parity split over saved attention artifacts; 24 train metric values and 24 test metric values populated for pre_softmax_sparse and rettention; quality_retention gaps are small (-0.00022 baseline, -0.00013 rettention) with no nulls or phantom methods; caveat: split is based on one synthetic attention trajectory."
