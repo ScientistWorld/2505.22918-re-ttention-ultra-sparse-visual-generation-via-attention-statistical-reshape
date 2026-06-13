@@ -15,4 +15,4 @@
 - The run preserved the constraint side of the claim: Re-ttention used full attention on 25% of denoising steps and sparse corrected attention on 75% of steps.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. Higher milestones require improving the real tiny PixArt visual diagnostic or scaling to the paper's full visual-generation benchmarks.
+- Completed at milestone `core_claim`.
