@@ -21,3 +21,5 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 bash scripts/baseline.sh
 bash scripts/method.sh
+python method/run_pixart_tiny.py
+bash scripts/evaluate.sh

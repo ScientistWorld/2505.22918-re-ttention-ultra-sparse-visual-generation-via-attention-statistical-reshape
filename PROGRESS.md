@@ -6,6 +6,7 @@
 - Implemented a scaled attention-level Re-ttention benchmark with full attention, pre-softmax sparse attention, denominator-ratio reshape, ramp-up, and residual caching.
 - Added an independent evaluator that reads saved artifacts and writes `scoring/scores.json`.
 - The full `scripts/reproduce.sh` and `scripts/evaluate.sh` path runs successfully in the scheduled container.
+- Added a tiny PixArtAlphaPipeline visual-generation experiment so Re-ttention runs inside an actual Diffusers DiT pipeline rather than only on synthetic attention tensors.
 
 ## Results
 
@@ -28,3 +29,5 @@
 ## Deviations from Paper
 
 - The paper evaluates full image/video diffusion models such as CogVideoX, PixArt, and Hunyuan on visual benchmarks. This reproduction initially scales the experiment to synthetic DiT-like attention trajectories to validate the paper's central computation without running multi-billion-parameter generation. The algorithm itself is not replaced: the implementation still performs sparse attention, denominator-ratio reshape, ramp-up, and residual caching.
+- The added visual experiment uses `hf-internal-testing/tiny-pixart-alpha-pipe` instead of PixArt-alpha/Sigma full checkpoints to keep the smoke test within the available compute budget. It preserves the paper's procedure at small scale: same denoising pipeline, same prompt/seed across full, sparse, and Re-ttention attention modes.
+- `scoring/reference.json` includes smoke-test target values for `tiny_pixart_visual` because the tiny checkpoint does not have paper-reported HPSv2/GenEval numbers. The paper-reported full-scale metrics remain documented in `briefing/evaluation.md`.

@@ -33,24 +33,54 @@ def load_metrics(artifact_dir: Path, output_key: str) -> dict[str, float]:
     }
 
 
+def load_image_metrics(artifact_dir: Path, output_key: str) -> dict[str, float]:
+    data = np.load(artifact_dir / "images.npz")
+    full = data["full"]
+    pred = data[output_key]
+    sparse = data["sparse"]
+    metadata = json.loads((artifact_dir / "metadata.json").read_text())
+    pred_mse = relative_mse(pred, full)
+    sparse_mse = relative_mse(sparse, full)
+    return {
+        "image_relative_mse": pred_mse,
+        "image_quality_retention": float(1.0 / (1.0 + pred_mse)),
+        "mse_reduction_vs_sparse": float(max(0.0, (sparse_mse - pred_mse) / max(sparse_mse, 1.0e-12))),
+        "sparsity": float(metadata["sparsity"]),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--rettention-dir", default="outputs/rettention_attention")
     parser.add_argument("--baseline-dir", default="outputs/sparse_attention")
+    parser.add_argument("--pixart-dir", default="outputs/pixart_tiny")
     parser.add_argument("--scores-out", default="scoring/scores.json")
     args = parser.parse_args()
 
     baseline_dir = Path(args.baseline_dir)
     rettention_dir = Path(args.rettention_dir)
+    experiments = {}
     results = {}
     if baseline_dir.exists():
         results["pre_softmax_sparse"] = load_metrics(baseline_dir, "sparse")
     if rettention_dir.exists():
         results["rettention"] = load_metrics(rettention_dir, "rettention")
-    if not results:
+    if results:
+        experiments["attention_statistical_reshape"] = {"results": results}
+
+    pixart_dir = Path(args.pixart_dir)
+    if pixart_dir.exists():
+        experiments["tiny_pixart_visual"] = {
+            "results": {
+                "pre_softmax_sparse": load_image_metrics(pixart_dir, "sparse"),
+                "rettention": load_image_metrics(pixart_dir, "rettention"),
+            }
+        }
+
+    if not experiments:
         raise FileNotFoundError("No attention artifacts found to evaluate.")
 
-    scores = {"experiments": {"attention_statistical_reshape": {"results": results}}}
+    scores = {"experiments": experiments}
     out = Path(args.scores_out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scores, indent=2) + "\n")

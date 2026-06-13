@@ -8,5 +8,9 @@
 - Corrected the denominator-ratio implementation to match the paper's Eq. 8 using log-denominator differences.
 - Submitted a container test job to regenerate benchmark artifacts and scores after the correction.
 
+### [2026-06-13 00:00] - method_runs
+- Audit found the inherited synthetic attention benchmark was insufficient for the paper's visual-generation core claim.
+- Added a tiny PixArt visual-generation experiment and prepared a GPU test submission to validate it in the container.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Not stopping yet; continuing audit and validation from the reset `method_runs` milestone.
