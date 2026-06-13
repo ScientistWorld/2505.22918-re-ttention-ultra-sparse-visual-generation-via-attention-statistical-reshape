@@ -69,7 +69,7 @@ def main() -> None:
         experiments["attention_statistical_reshape"] = {"results": results}
 
     pixart_dir = Path(args.pixart_dir)
-    if pixart_dir.exists():
+    if (pixart_dir / "images.npz").exists():
         experiments["tiny_pixart_visual"] = {
             "results": {
                 "pre_softmax_sparse": load_image_metrics(pixart_dir, "sparse"),

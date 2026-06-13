@@ -16,5 +16,9 @@
 - Job `a286b818-d60` validated the corrected attention benchmark but failed in tiny PixArt setup with `Invalid sample size`.
 - Disabled PixArt resolution binning for the tiny checkpoint and resubmitted the visual validation job.
 
+### [2026-06-13 00:00] - method_runs
+- Job `77935a93-1eb` failed during the intermediate evaluator call due to a stale visual-output directory without image artifacts.
+- Made evaluation robust to absent PixArt artifacts before resubmitting.
+
 ## Stop Justification
 - Not stopping yet; continuing audit and validation from the reset `method_runs` milestone.
