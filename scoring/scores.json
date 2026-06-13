@@ -7,16 +7,16 @@
           "quality_retention": 0.8435784704168829,
           "mse_reduction_vs_sparse": 0.0,
           "sparsity": 0.96875,
-          "denominator_ratio_mean": 0.3679380416870117,
-          "denominator_ratio_std": 0.08958815783262253
+          "denominator_ratio_mean": 0.3599151074886322,
+          "denominator_ratio_std": 0.0970204621553421
         },
         "rettention": {
-          "relative_mse": 0.005871327128261328,
-          "quality_retention": 0.9941629441361811,
-          "mse_reduction_vs_sparse": 0.968336039345888,
+          "relative_mse": 0.0058448598720133305,
+          "quality_retention": 0.9941891040008326,
+          "mse_reduction_vs_sparse": 0.9684787767785248,
           "sparsity": 0.96875,
-          "denominator_ratio_mean": 0.3679380416870117,
-          "denominator_ratio_std": 0.08958815783262253
+          "denominator_ratio_mean": 0.3599151074886322,
+          "denominator_ratio_std": 0.0970204621553421
         }
       }
     }
