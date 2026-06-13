@@ -16,5 +16,6 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 python baseline/run_sparse_benchmark.py "$@"

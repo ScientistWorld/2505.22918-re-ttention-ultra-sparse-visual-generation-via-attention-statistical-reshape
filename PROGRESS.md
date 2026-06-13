@@ -9,6 +9,7 @@
 ## Results
 
 - Pending compute-job execution. The next submitted job runs `scripts/reproduce.sh` and `python validate.py --compare`.
+- Job `46332804-9e6` failed before running the benchmark because script execution did not put `/home/user` on `PYTHONPATH`; fixed in all shell entrypoints.
 
 ## Remaining
 
@@ -19,6 +20,7 @@
 ## Issues
 
 - Previous workspace contained no real method, baseline, reference scoring file, or evaluator.
+- First scheduled job failed with `ModuleNotFoundError: No module named 'data'` from `baseline/run_sparse_benchmark.py`; the scripts now export the workspace root on `PYTHONPATH`.
 
 ## Deviations from Paper
 

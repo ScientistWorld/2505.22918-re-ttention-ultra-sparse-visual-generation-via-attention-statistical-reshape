@@ -9,6 +9,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 python method/run_attention_benchmark.py "$@"
 bash scripts/evaluate.sh
