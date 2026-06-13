@@ -27,6 +27,7 @@
 - The inherited denominator-ratio calculation used separately shifted softmax denominators, which makes the sparse/full ratio incorrect when sparse and full row maxima differ. Fixed the implementation to return stable log-denominators and compute the paper's rho as `exp(log_sparse_denom - log_full_denom)`.
 - Job `a286b818-d60` completed the corrected attention benchmark but failed before the visual experiment because PixArt resolution binning rejects the tiny model's `sample_size=8`. Fixed the tiny PixArt run to pass `use_resolution_binning=False`.
 - Job `77935a93-1eb` failed in the intermediate attention-only evaluation because a stale empty `outputs/pixart_tiny/` directory existed without `images.npz`. Fixed the evaluator to include `tiny_pixart_visual` only when the image artifact exists.
+- Job `eb22eec8-2c5` generated full and sparse tiny PixArt images, then failed while Re-ttention's global attention patch was still active in VAE decoding. Fixed the run to patch only denoising, request latent output, and decode latents after restoring standard attention.
 
 ## Deviations from Paper
 

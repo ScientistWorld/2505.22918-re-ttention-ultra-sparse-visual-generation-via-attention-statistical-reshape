@@ -31,16 +31,23 @@ def generate(pipe: PixArtAlphaPipeline, args: argparse.Namespace, mode: str) -> 
         self_attention_slots=args.self_attention_slots,
     )
     with context:
-        image = pipe(
+        latents = pipe(
             prompt=args.prompt,
             num_inference_steps=args.steps,
             guidance_scale=1.0,
             height=args.height,
             width=args.width,
             generator=generator,
-            output_type="np",
+            output_type="latent",
             use_resolution_binning=False,
+            clean_caption=False,
         ).images[0]
+    if latents.ndim == 3:
+        latents = latents[None, ...]
+    latents = torch.as_tensor(latents, device=args.device, dtype=pipe.vae.dtype)
+    with torch.no_grad():
+        decoded = pipe.vae.decode(latents / pipe.vae.config.scaling_factor, return_dict=False)[0]
+    image = pipe.image_processor.postprocess(decoded, output_type="np")[0]
     return image.astype(np.float32), context.applied_calls
 
 

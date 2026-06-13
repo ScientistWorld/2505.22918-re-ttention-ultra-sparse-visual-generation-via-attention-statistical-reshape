@@ -20,5 +20,9 @@
 - Job `77935a93-1eb` failed during the intermediate evaluator call due to a stale visual-output directory without image artifacts.
 - Made evaluation robust to absent PixArt artifacts before resubmitting.
 
+### [2026-06-13 00:00] - method_runs
+- Job `eb22eec8-2c5` reached tiny PixArt generation and wrote full/sparse images.
+- Restricted the Re-ttention patch to denoising by decoding latent outputs after leaving the patched attention context.
+
 ## Stop Justification
 - Not stopping yet; continuing audit and validation from the reset `method_runs` milestone.
