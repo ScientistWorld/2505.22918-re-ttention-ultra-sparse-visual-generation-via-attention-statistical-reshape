@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Regenerate the packaged reproduction with 12-step tiny PixArt latent metrics so the visual smoke test can distinguish sparse drift from Re-ttention."
+notes: "Retry the 12-step tiny PixArt latent visual experiment with cache_period=2 after the previous run showed stale residuals hurt Re-ttention."
