@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Retry tiny PixArt visual validation after limiting the Re-ttention SDPA patch to denoising and decoding latents with standard attention."
+notes: "Regenerate the packaged reproduction with 12-step tiny PixArt latent metrics so the visual smoke test can distinguish sparse drift from Re-ttention."

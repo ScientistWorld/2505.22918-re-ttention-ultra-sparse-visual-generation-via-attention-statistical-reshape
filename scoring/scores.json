@@ -23,16 +23,22 @@
     "tiny_pixart_visual": {
       "results": {
         "pre_softmax_sparse": {
-          "image_relative_mse": 0.003597796894609928,
-          "image_quality_retention": 0.9964151008444394,
+          "image_relative_mse": 0.0042558996938169,
+          "image_quality_retention": 0.9957621362293072,
           "image_mse_reduction_vs_sparse": 0.0,
-          "sparsity": 0.96875
+          "sparsity": 0.96875,
+          "latent_relative_mse": 0.0372600257396698,
+          "latent_quality_retention": 0.9640784134980044,
+          "latent_mse_reduction_vs_sparse": 0.0
         },
         "rettention": {
-          "image_relative_mse": 0.004270103294402361,
-          "image_quality_retention": 0.9957480529586664,
+          "image_relative_mse": 0.013473243452608585,
+          "image_quality_retention": 0.9867058715761363,
           "image_mse_reduction_vs_sparse": 0.0,
-          "sparsity": 0.96875
+          "sparsity": 0.96875,
+          "latent_relative_mse": 0.11382250487804413,
+          "latent_quality_retention": 0.8978091173597655,
+          "latent_mse_reduction_vs_sparse": 0.0
         }
       }
     }
