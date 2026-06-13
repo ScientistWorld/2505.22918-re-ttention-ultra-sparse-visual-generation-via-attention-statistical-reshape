@@ -28,5 +28,9 @@
 - Job `095be8b7-0e7` completed the packaged reproduction and validation scripts.
 - The attention-level experiment supports the method, but the tiny PixArt image metric was non-discriminative, so latent-space visual metrics were added before restoring `core_claim`.
 
+### [2026-06-13 00:00] - method_runs
+- Job `b7caf443-1e8` completed and showed the 12-step tiny PixArt latent metric is discriminative.
+- Re-ttention underperformed plain sparse attention on that visual smoke test, so the tiny-model cache period was reduced from 5 to 2 before the next run.
+
 ## Stop Justification
 - Not stopping yet; continuing audit and validation from the reset `method_runs` milestone.

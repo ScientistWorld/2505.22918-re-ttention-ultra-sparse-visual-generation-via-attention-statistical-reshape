@@ -62,7 +62,7 @@ def main() -> None:
     parser.add_argument("--width", type=int, default=64)
     parser.add_argument("--keep-fraction", type=float, default=1.0 / 32.0)
     parser.add_argument("--warmup-steps", type=int, default=1)
-    parser.add_argument("--cache-period", type=int, default=5)
+    parser.add_argument("--cache-period", type=int, default=2)
     parser.add_argument("--ramp-lambda", type=float, default=0.01)
     parser.add_argument("--self-attention-slots", type=int, default=2)
     parser.add_argument("--seed", type=int, default=123)
