@@ -15,10 +15,12 @@
 - At 96.875% sparsity, ordinary sparse attention had relative MSE 0.1854 and quality retention 0.8436 against full attention.
 - Re-ttention had relative MSE 0.00587 and quality retention 0.9942, reducing sparse-attention error by 96.8% under the same mask.
 - Job `318d05ca-078` repeated the packaged run on a one-GPU test node and passed `python validate.py --compare` with identical scores.
+- Final packaged job `bd6f6db3-3c6` passed `python validate.py --compare`. The reproduced core score is `attention_statistical_reshape/rettention`: `relative_mse` 0.00584, `quality_retention` 0.99419, `mse_reduction_vs_sparse` 0.96848 at 96.875% sparsity.
+- The tiny PixArt diagnostic is not claimed as reproduced: after cache-period tuning to 2, Re-ttention improved over the previous visual run but still underperformed plain sparse attention (`latent_relative_mse` 0.0909 vs. 0.0373; `image_relative_mse` 0.0100 vs. 0.00426).
 
 ## Remaining
 
-- Higher milestones would require integrating the attention processor into a real Diffusers DiT model and evaluating generated images/videos for CogVideoX/PixArt/Hunyuan.
+- Higher milestones require making the real visual-generation path improve over sparse attention on `tiny_pixart_visual`, then scaling to paper-like PixArt/CogVideoX/Hunyuan benchmarks.
 
 ## Issues
 

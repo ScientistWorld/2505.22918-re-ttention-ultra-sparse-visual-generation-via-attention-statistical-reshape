@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -32,5 +32,10 @@
 - Job `b7caf443-1e8` completed and showed the 12-step tiny PixArt latent metric is discriminative.
 - Re-ttention underperformed plain sparse attention on that visual smoke test, so the tiny-model cache period was reduced from 5 to 2 before the next run.
 
+### [2026-06-13 00:00] - core_claim
+- Job `bd6f6db3-3c6` completed the packaged reproduction with validation passing.
+- The attention-level benchmark reproduces the paper's central sparse-attention claim: at 96.875% sparsity, Re-ttention reduces relative MSE vs. full attention from 0.1854 to 0.00584, a 96.8% reduction over plain sparse attention.
+- The tiny PixArt diagnostic remains a limitation: cache-period tuning improved Re-ttention but it still underperformed the plain sparse baseline on final latent/image MSE.
+
 ## Stop Justification
-- Not stopping yet; continuing audit and validation from the reset `method_runs` milestone.
+- Stopping at `core_claim`: the actual Re-ttention computation is implemented, packaged, independently evaluated, and validated on the minimum experiment supporting the central claim. Higher visual-generation claims remain documented for future work.

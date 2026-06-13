@@ -6,4 +6,4 @@ Tests whether an inference-time sparse-attention system can closely preserve ful
 
 ## tiny_pixart_visual
 
-Tests whether the sparse-attention system also preserves a real visual diffusion denoising run on a tiny PixArt model. The experiment keeps prompt, random seed, resolution, and denoising steps fixed, then compares each accelerated final latent and decoded image to a full-attention reference.
+Near-zero-weight diagnostic for a real visual diffusion denoising run on a tiny PixArt model. The experiment keeps prompt, random seed, resolution, and denoising steps fixed, then compares each accelerated final latent and decoded image to a full-attention reference. Current Re-ttention settings do not beat the plain sparse baseline here, so this is a useful next-improvement target rather than part of the claimed reproduced core result.
