@@ -1,3 +1,9 @@
-action: done
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Patched Re-ttention reproduction validated in job f711a57c-179: relative MSE improved from 0.1853709 sparse to 0.0058440 with 25% full-attention cache steps and 75% sparse corrected steps; validate.py --compare passes."
+notes: ""
