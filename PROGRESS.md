@@ -18,12 +18,13 @@
 - Final packaged job `bd6f6db3-3c6` passed `python validate.py --compare`. The reproduced core score is `attention_statistical_reshape/rettention`: `relative_mse` 0.00584, `quality_retention` 0.99419, `mse_reduction_vs_sparse` 0.96848 at 96.875% sparsity.
 - The tiny PixArt diagnostic is not claimed as reproduced: after cache-period tuning to 2, Re-ttention improved over the previous visual run but still underperformed plain sparse attention (`latent_relative_mse` 0.0909 vs. 0.0373; `image_relative_mse` 0.0100 vs. 0.00426).
 - Validation follow-up: removed the tiny PixArt diagnostic from `scoring/reference.json`, `scoring/TARGETS.md`, and `scoring/scores.json` because the paper does not report numbers for the tiny checkpoint. The diagnostic is written to `scoring/diagnostics.json`; paper consistency is checked only against the attention-level reference.
-- Current turn: cloned the official Re-ttention repository into `method/official_rettention` for traceability, changed the local sparse mask from circular wraparound to a clamped sliding window, and added cache-step accounting metrics. A new container job is needed before claiming these patched results.
+- Job `f711a57c-179` completed the patched packaged run and passed `python validate.py --compare`. With the clamped sparse window and cache accounting metrics, the reproduced core score is `attention_statistical_reshape/rettention`: `relative_mse` 0.005844, `quality_retention` 0.994190, and `mse_reduction_vs_sparse` 0.968474 at 96.875% sparsity.
+- The same run records the constraint metrics needed for the paper's claim: Re-ttention uses full attention on 25% of steps and sparse corrected attention on 75% of steps, while the sparse baseline uses sparse attention on 100% of steps.
 
 ## Remaining
 
-- The patched attention benchmark must be rerun in the container because the login environment lacks NumPy. If it supports the central claim, update the milestone to `core_claim`.
 - Higher milestones require making the real visual-generation path improve over sparse attention on `tiny_pixart_visual`, then scaling to paper-like PixArt/CogVideoX/Hunyuan benchmarks.
+- A stronger next step would replace the global PyTorch SDPA patch with module-scoped attention processors so Re-ttention cache entries are tied to actual transformer layers in larger DiT pipelines.
 
 ## Issues
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -9,5 +9,10 @@
 - Cloned the official Re-ttention repository for comparison with the local implementation.
 - Prepared a new validation job; do not claim `core_claim` for the patched implementation until the job finishes.
 
+### [2026-06-13 03:17] - core_claim
+- Job `f711a57c-179` completed successfully in the container and passed `python validate.py --compare`.
+- Re-ttention reduced relative MSE from `0.1853709` for ordinary pre-softmax sparse attention to `0.0058440` at 96.875% sparsity.
+- The run preserved the constraint side of the claim: Re-ttention used full attention on 25% of denoising steps and sparse corrected attention on 75% of steps.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`. Higher milestones require improving the real tiny PixArt visual diagnostic or scaling to the paper's full visual-generation benchmarks.
