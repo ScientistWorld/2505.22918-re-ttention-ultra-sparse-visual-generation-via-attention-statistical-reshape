@@ -2,7 +2,7 @@
 """Held-out test-slice evaluator for saved attention artifacts.
 
 This file deliberately duplicates the train-slice evaluator instead of
-importing from eval/train, keeping the held-out path independent.
+importing it, keeping the held-out path independent.
 """
 
 from __future__ import annotations
@@ -33,6 +33,13 @@ LEGACY_RESULT_ALIASES = {
 
 def relative_mse(pred: np.ndarray, target: np.ndarray) -> float:
     return float(np.mean((pred - target) ** 2) / max(float(np.mean(target**2)), 1.0e-12))
+
+
+def relative_mse_by_step(pred: np.ndarray, target: np.ndarray) -> np.ndarray:
+    axes = tuple(range(1, pred.ndim))
+    numerator = np.mean((pred - target) ** 2, axis=axes)
+    denominator = np.maximum(np.mean(target**2, axis=axes), 1.0e-12)
+    return numerator / denominator
 
 
 def sanitize_name(value: str) -> str:
@@ -154,6 +161,10 @@ def load_metrics(artifact_dir: Path, output_key: str, indices: np.ndarray) -> di
     sparse = data["sparse"][indices] if "sparse" in data else pred
     pred_mse = relative_mse(pred, full)
     sparse_mse = relative_mse(sparse, full)
+    per_step_mse = relative_mse_by_step(pred, full)
+    per_step_quality = 1.0 / (1.0 + per_step_mse)
+    late_mask = indices >= (int(data["full"].shape[0]) // 2)
+    late_quality = per_step_quality[late_mask] if np.any(late_mask) else per_step_quality
 
     if "mask" in data:
         sparsity = float(1.0 - np.mean(data["mask"]))
@@ -166,6 +177,10 @@ def load_metrics(artifact_dir: Path, output_key: str, indices: np.ndarray) -> di
     return {
         "relative_mse": pred_mse,
         "quality_retention": float(1.0 / (1.0 + pred_mse)),
+        "median_step_quality_retention": float(np.median(per_step_quality)),
+        "worst_step_quality_retention": float(np.min(per_step_quality)),
+        "late_step_quality_retention": float(np.mean(late_quality)),
+        "quality_retention_std": float(np.std(per_step_quality)),
         "mse_reduction_vs_sparse": float(max(0.0, (sparse_mse - pred_mse) / max(sparse_mse, 1.0e-12))),
         "sparsity": sparsity,
         "dense_cache_fraction": dense_fraction,

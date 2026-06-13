@@ -1,18 +1,70 @@
 {
   "experiments": {
     "attention_statistical_reshape": {
-      "description": "Runnable scaled attention-level benchmark for the paper's central statistical-reshape claim. The target values are from the packaged benchmark, while the paper-reported visual targets are listed in the experiments below.",
-      "weight": 0.4,
+      "description": "Runnable scaled attention-level benchmark for the paper's central statistical-reshape claim.",
+      "weight": 1.0,
       "primary_metric": "quality_retention",
       "metrics": {
-        "quality_retention": {"higher_is_better": true, "coefficient": 1.0},
-        "relative_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "mse_reduction_vs_sparse": {"higher_is_better": true, "coefficient": 0.8},
-        "sparsity": {"higher_is_better": true, "coefficient": 0.4},
-        "dense_cache_fraction": {"higher_is_better": false, "coefficient": -0.3},
-        "sparse_step_fraction": {"higher_is_better": true, "coefficient": 0.2},
-        "denominator_ratio_mean": {"higher_is_better": false, "coefficient": -0.1},
-        "denominator_ratio_std": {"higher_is_better": false, "coefficient": -0.2}
+        "quality_retention": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Aggregate fidelity of the candidate attention output to the full-attention output."
+        },
+        "median_step_quality_retention": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Typical per-denoising-step fidelity, reducing the reward for a method that wins only through a few easy steps."
+        },
+        "worst_step_quality_retention": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Lowest per-step fidelity, exposing shortcut methods that collapse on part of the trajectory."
+        },
+        "late_step_quality_retention": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Fidelity on the later half of denoising steps, where stale cached statistics can become brittle."
+        },
+        "quality_retention_std": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Per-step fidelity variation, penalizing unstable methods with hidden trajectory-specific failures."
+        },
+        "relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.8,
+          "description": "Scale-normalized mean squared error relative to full attention."
+        },
+        "mse_reduction_vs_sparse": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Improvement over ordinary pre-softmax sparse attention under the same mask."
+        },
+        "sparsity": {
+          "higher_is_better": true,
+          "coefficient": 0.45,
+          "description": "Fraction of attention pairs omitted by the sparse mask."
+        },
+        "dense_cache_fraction": {
+          "higher_is_better": false,
+          "coefficient": -0.45,
+          "description": "Fraction of selected denoising steps that use dense cache refreshes instead of sparse attention."
+        },
+        "sparse_step_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of selected denoising steps evaluated as sparse accelerated steps."
+        },
+        "denominator_ratio_mean": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Mean sparse/full softmax-denominator ratio, retained as a diagnostic for mask severity."
+        },
+        "denominator_ratio_std": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Variation of the sparse/full denominator ratio across selected steps, retained as a difficulty diagnostic."
+        }
       },
       "results": {
         "pre_softmax_sparse": {
@@ -36,108 +88,6 @@
           "sparse_step_fraction": 0.75,
           "denominator_ratio_mean": 0.3679380416870117,
           "denominator_ratio_std": 0.08958815783262253
-        }
-      }
-    },
-    "cogvideox_t2v_table1": {
-      "description": "Paper Table 1: CogVideoX-2B text-to-video quality and similarity metrics at high sparsity.",
-      "weight": 0.3,
-      "primary_metric": "psnr",
-      "metrics": {
-        "psnr": {"higher_is_better": true, "coefficient": 1.0},
-        "ssim": {"higher_is_better": true, "coefficient": 0.8},
-        "lpips": {"higher_is_better": false, "coefficient": -0.8},
-        "image_quality": {"higher_is_better": true, "coefficient": 0.4},
-        "subject_consistency": {"higher_is_better": true, "coefficient": 0.4},
-        "sparsity": {"higher_is_better": true, "coefficient": 0.4}
-      },
-      "results": {
-        "svg_96_9": {
-          "type": "baseline",
-          "psnr": 10.50,
-          "ssim": 0.418,
-          "lpips": 0.898,
-          "image_quality": 51.82,
-          "subject_consistency": 96.73,
-          "sparsity": 0.969
-        },
-        "minference_96_9": {
-          "type": "baseline",
-          "psnr": 9.25,
-          "ssim": 0.325,
-          "lpips": 0.818,
-          "image_quality": 34.36,
-          "subject_consistency": 75.84,
-          "sparsity": 0.969
-        },
-        "ditfastattn_96_9": {
-          "type": "baseline",
-          "psnr": 27.93,
-          "ssim": 0.865,
-          "lpips": 0.098,
-          "image_quality": 64.86,
-          "subject_consistency": 94.32,
-          "sparsity": 0.969
-        },
-        "rettention_96_9": {
-          "type": "proposed",
-          "psnr": 27.96,
-          "ssim": 0.894,
-          "lpips": 0.059,
-          "image_quality": 64.87,
-          "subject_consistency": 94.80,
-          "sparsity": 0.969
-        }
-      }
-    },
-    "pixart_sigma_t2i_table2": {
-      "description": "Paper Table 2: PixArt-Sigma text-to-image benchmark metrics at high sparsity.",
-      "weight": 0.3,
-      "primary_metric": "geneval",
-      "metrics": {
-        "geneval": {"higher_is_better": true, "coefficient": 1.0},
-        "hpsv2": {"higher_is_better": true, "coefficient": 0.8},
-        "lpips": {"higher_is_better": false, "coefficient": -0.6},
-        "image_reward": {"higher_is_better": true, "coefficient": 0.4},
-        "clip": {"higher_is_better": true, "coefficient": 0.4},
-        "sparsity": {"higher_is_better": true, "coefficient": 0.4}
-      },
-      "results": {
-        "svg_75_0": {
-          "type": "baseline",
-          "geneval": 0.172,
-          "hpsv2": 18.48,
-          "lpips": 0.742,
-          "image_reward": -1.315,
-          "clip": 26.09,
-          "sparsity": 0.750
-        },
-        "minference_75_0": {
-          "type": "baseline",
-          "geneval": 0.429,
-          "hpsv2": 27.09,
-          "lpips": 0.536,
-          "image_reward": 0.457,
-          "clip": 30.76,
-          "sparsity": 0.750
-        },
-        "ditfastattn_96_9": {
-          "type": "baseline",
-          "geneval": 0.233,
-          "hpsv2": 22.79,
-          "lpips": 0.734,
-          "image_reward": -0.600,
-          "clip": 27.37,
-          "sparsity": 0.969
-        },
-        "rettention_96_9": {
-          "type": "proposed",
-          "geneval": 0.512,
-          "hpsv2": 27.72,
-          "lpips": 0.435,
-          "image_reward": 0.784,
-          "clip": 31.59,
-          "sparsity": 0.969
         }
       }
     }
