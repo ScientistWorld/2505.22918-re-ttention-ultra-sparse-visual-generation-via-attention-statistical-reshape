@@ -1,26 +1,123 @@
+# Overview
+
+- **Paper ID:** 2505.22918
+- **Title:** Re-ttention: Ultra Sparse Visual Generation via Attention Statistical Reshape
+- **Domain:** Efficient generative vision / diffusion transformers
+- **TL;DR:** The paper proposes a training-free way to make diffusion-transformer attention extremely sparse by correcting sparse softmax statistics with cached denominator ratios and residuals.
+
+## Short Summary
+
+Diffusion transformers produce high-quality images and videos, but global attention becomes expensive at high resolutions and long video lengths. Ordinary sparse attention becomes unstable at very high sparsity because it changes the softmax normalization statistics. Re-ttention periodically caches full-attention statistics, rescales sparse attention with the cached denominator ratio, and adds a residual cache. The paper reports strong text-to-video and text-to-image quality at around 96.9% sparsity.
+
+## Key Results
+
+- On CogVideoX-2B video generation, Re-ttention at 96.9% sparsity reports PSNR 27.96, SSIM 0.894, and LPIPS 0.059 versus full attention.
+- On PixArt and Hunyuan image generation, Re-ttention outperforms sparse baselines across GenEval, HPSv2, LPIPS, ImageReward, and CLIP score in the reported tables.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can visual diffusion transformers reduce self-attention computation at extremely high sparsity while preserving the outputs and downstream generation quality of full attention?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Self-attention cost grows quadratically with image or video token count. A successful solution would make high-resolution image and long-video generation cheaper without retraining the underlying generative model or visibly degrading outputs.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should run during inference on a pretrained visual transformer, use only a small fraction of query-key pairs, closely match full-attention outputs, and maintain image/video quality metrics under fixed model, prompt, and sampling settings.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+Re-ttention is a training-free sparse attention method for diffusion transformers that aims to operate above 95% sparsity without the severe quality collapse seen in ordinary sparse attention.
+
+## Approach
+
+The method identifies that pre-softmax sparse attention changes the softmax denominator and therefore shifts attention probabilities. During denoising, it periodically computes full attention to cache the ratio between sparse and full softmax denominators. On sparse steps it multiplies sparse attention probabilities by the cached ratio, optionally ramps the ratio upward over nearby steps, and adds a cached residual equal to the difference between full attention and reshaped sparse attention at the cache step.
+
+## Main Claims
+
+The primary claim is that this statistical reshape enables extremely sparse visual-generation attention while preserving outputs close to full attention. Secondary claims are that the approach is training-free, has negligible overhead relative to sparse attention at the same density, and outperforms contemporaneous sparse-attention baselines on text-to-video and text-to-image benchmarks.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The paper reports visual-generation quality and similarity to full attention. For video, it uses PSNR, SSIM, LPIPS, VBench Image Quality, and VBench Subject Consistency. For images, it uses GenEval, HPSv2, LPIPS, ImageReward, and CLIP score.
+
+This scaled reproduction evaluates the same core requirement at the attention-output level. The primary metric is `quality_retention = 1 / (1 + relative_mse)`, where relative MSE compares an accelerated attention output to the full-attention output. It also reports the achieved attention sparsity and the improvement over ordinary sparse attention.
+
+## Baselines and Targets
+
+The main baseline is ordinary pre-softmax sparse attention under the same static mask and sparsity. A good result should substantially reduce relative MSE versus this baseline while keeping sparsity near the high-sparsity regime emphasized by the paper.
+
+## Evaluation Protocol
+
+Run the method and baseline with the same generated attention trajectories, mask density, random seed, sequence length, and number of denoising steps. The evaluator must read saved artifacts and must not import the proposed method implementation.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 16m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 32m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 00:00] - none
+- Audited inherited workspace and found scaffold-only files.
+- Implemented the paper's core Re-ttention computation for a scaled attention-statistics benchmark.
+- Prepared scripts and scoring for a scheduled smoke run.
+
+### [2026-06-13 00:30] - none
+- Reviewed failed job `46332804-9e6`.
+- Diagnosed import failure caused by missing workspace root on `PYTHONPATH`.
+- Patched all shell entrypoints before resubmission.
+
+### [2026-06-13 02:30] - core_claim
+- Job `171ad5b5-5c5` completed successfully.
+- Re-ttention ran end-to-end on the scaled attention-statistics benchmark at 96.875% sparsity.
+- Reproduced the core computational claim: Re-ttention reduced relative MSE to full attention from 0.1854 for ordinary sparse attention to 0.00587.
+
+### [2026-06-13 02:35] - core_claim
+- Job `318d05ca-078` completed successfully on a one-GPU test node.
+- The packaged `scripts/run.sh` path reproduced the same scores and passed `python validate.py --compare`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
