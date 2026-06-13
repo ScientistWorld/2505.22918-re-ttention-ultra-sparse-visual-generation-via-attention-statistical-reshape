@@ -43,11 +43,11 @@ def run(args: argparse.Namespace) -> None:
 
     for step in range(args.steps):
         q, k, v = qkv[step]
-        full_out, _, full_denom = full_attention(q, k, v)
-        sparse_out, _, sparse_denom = sparse_attention(q, k, v, mask)
+        full_out, _, full_log_denom = full_attention(q, k, v)
+        sparse_out, _, sparse_log_denom = sparse_attention(q, k, v, mask)
         should_refresh = step < args.warmup_steps or (step - last_cache_step) >= args.cache_period
         if should_refresh:
-            cache = cache_statistics(full_out, full_denom, sparse_out, sparse_denom)
+            cache = cache_statistics(full_out, full_log_denom, sparse_out, sparse_log_denom)
             cache.cached_step = step
             last_cache_step = step
             cache_steps.append(step)
@@ -60,7 +60,7 @@ def run(args: argparse.Namespace) -> None:
         full_outputs.append(full_out)
         sparse_outputs.append(sparse_out)
         rettention_outputs.append(re_out)
-        current_ratio = sparse_denom / np.maximum(full_denom, 1.0e-12)
+        current_ratio = np.exp(sparse_log_denom - full_log_denom)
         denominator_ratios.append(current_ratio)
         rho_means.append(float(np.mean(cache.rho)))
 

@@ -7,11 +7,18 @@ import numpy as np
 NEG_INF = -1.0e9
 
 
+def logsumexp(scores: np.ndarray) -> np.ndarray:
+    """Stable row-wise log(sum(exp(scores)))."""
+    shifted = scores - np.max(scores, axis=-1, keepdims=True)
+    exp_scores = np.exp(shifted)
+    return (np.log(np.sum(exp_scores, axis=-1, keepdims=True)) + np.max(scores, axis=-1, keepdims=True))[..., 0]
+
+
 def softmax(scores: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     shifted = scores - np.max(scores, axis=-1, keepdims=True)
     exp_scores = np.exp(shifted)
     denom = np.sum(exp_scores, axis=-1, keepdims=True)
-    return exp_scores / denom, denom[..., 0]
+    return exp_scores / denom, logsumexp(scores)
 
 
 def full_attention(q: np.ndarray, k: np.ndarray, v: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:

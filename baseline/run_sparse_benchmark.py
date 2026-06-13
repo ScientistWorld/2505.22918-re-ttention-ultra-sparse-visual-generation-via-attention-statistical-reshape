@@ -43,11 +43,11 @@ def main() -> None:
     denominator_ratios = []
     for step in range(args.steps):
         q, k, v = qkv[step]
-        full_out, _, full_denom = full_attention(q, k, v)
-        sparse_out, _, sparse_denom = sparse_attention(q, k, v, mask)
+        full_out, _, full_log_denom = full_attention(q, k, v)
+        sparse_out, _, sparse_log_denom = sparse_attention(q, k, v, mask)
         full_outputs.append(full_out)
         sparse_outputs.append(sparse_out)
-        denominator_ratios.append(sparse_denom / np.maximum(full_denom, 1.0e-12))
+        denominator_ratios.append(np.exp(sparse_log_denom - full_log_denom))
 
     full_outputs = np.stack(full_outputs).astype(np.float32)
     sparse_outputs = np.stack(sparse_outputs).astype(np.float32)

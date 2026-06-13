@@ -21,11 +21,11 @@ class ReAttentionCache:
 
 def cache_statistics(
     full_out: np.ndarray,
-    full_denom: np.ndarray,
+    full_log_denom: np.ndarray,
     sparse_out: np.ndarray,
-    sparse_denom: np.ndarray,
+    sparse_log_denom: np.ndarray,
 ) -> ReAttentionCache:
-    rho = np.clip(sparse_denom / np.maximum(full_denom, 1.0e-12), 0.0, 1.0)
+    rho = np.clip(np.exp(sparse_log_denom - full_log_denom), 0.0, 1.0)
     reshaped_out = sparse_out * rho[..., None]
     return ReAttentionCache(rho=rho.astype(np.float32), residual=(full_out - reshaped_out).astype(np.float32))
 
