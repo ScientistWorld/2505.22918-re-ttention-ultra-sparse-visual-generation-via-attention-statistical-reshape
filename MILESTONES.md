@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -13,5 +13,10 @@
 - Reviewed failed job `46332804-9e6`.
 - Diagnosed import failure caused by missing workspace root on `PYTHONPATH`.
 - Patched all shell entrypoints before resubmission.
+
+### [2026-06-13 02:30] - core_claim
+- Job `171ad5b5-5c5` completed successfully.
+- Re-ttention ran end-to-end on the scaled attention-statistics benchmark at 96.875% sparsity.
+- Reproduced the core computational claim: Re-ttention reduced relative MSE to full attention from 0.1854 for ordinary sparse attention to 0.00587.
 
 ## Stop Justification

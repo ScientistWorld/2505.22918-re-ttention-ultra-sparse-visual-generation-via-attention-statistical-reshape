@@ -5,17 +5,19 @@
 - Audited the inherited workspace and found only templates/placeholders.
 - Implemented a scaled attention-level Re-ttention benchmark with full attention, pre-softmax sparse attention, denominator-ratio reshape, ramp-up, and residual caching.
 - Added an independent evaluator that reads saved artifacts and writes `scoring/scores.json`.
+- The full `scripts/reproduce.sh` and `scripts/evaluate.sh` path runs successfully in the scheduled container.
 
 ## Results
 
-- Pending compute-job execution. The next submitted job runs `scripts/reproduce.sh` and `python validate.py --compare`.
 - Job `46332804-9e6` failed before running the benchmark because script execution did not put `/home/user` on `PYTHONPATH`; fixed in all shell entrypoints.
+- Job `171ad5b5-5c5` completed successfully.
+- At 96.875% sparsity, ordinary sparse attention had relative MSE 0.1854 and quality retention 0.8436 against full attention.
+- Re-ttention had relative MSE 0.00587 and quality retention 0.9942, reducing sparse-attention error by 96.8% under the same mask.
 
 ## Remaining
 
-- Run the benchmark in the scheduled container.
-- If results support the core attention-statistical claim, update milestone to `core_claim`.
 - Higher milestones would require integrating the attention processor into a real Diffusers DiT model and evaluating generated images/videos.
+- A short GPU test job is still being submitted before final closure to satisfy the reproduction workflow rule that at least one GPU job be submitted.
 
 ## Issues
 
