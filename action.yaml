@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "CPU smoke job for the repaired scaled Re-ttention benchmark: run baseline, method, independent evaluation, and validate --compare."
+notes: "Retry CPU smoke job after fixing PYTHONPATH for benchmark scripts; run baseline, method, independent evaluation, and validate --compare."
