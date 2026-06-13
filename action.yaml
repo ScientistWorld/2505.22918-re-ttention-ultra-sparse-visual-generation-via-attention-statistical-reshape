@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Improvements: added per-step robustness metrics, aligned reference schema to computed train/test experiment, strengthened sparsity/dense-cache constraints, and wrote design handoff notes. Notes: next runner should regenerate train/test score files for the new metrics."
+notes: "Run evaluate_{train,test}.sh against saved final attention artifacts; populate train/test scores."
