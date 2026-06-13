@@ -13,17 +13,22 @@ import numpy as np
 
 
 def sliding_window_mask(num_heads: int, seq_len: int, keep_fraction: float) -> np.ndarray:
-    """Return a static circular local-attention mask with the requested density."""
+    """Return a static clamped local-attention mask with the requested density."""
     if not 0 < keep_fraction <= 1:
         raise ValueError("keep_fraction must be in (0, 1].")
     keep = max(1, int(round(seq_len * keep_fraction)))
     half_left = keep // 2
     half_right = keep - half_left
     mask = np.zeros((num_heads, seq_len, seq_len), dtype=bool)
-    positions = np.arange(seq_len)
     for row in range(seq_len):
-        cols = (row + np.arange(-half_left, half_right)) % seq_len
-        mask[:, row, cols] = True
+        start = max(0, row - half_left)
+        end = min(seq_len, row + half_right)
+        if end - start < keep:
+            if start == 0:
+                end = min(seq_len, keep)
+            else:
+                start = max(0, seq_len - keep)
+        mask[:, row, start:end] = True
     return mask
 
 

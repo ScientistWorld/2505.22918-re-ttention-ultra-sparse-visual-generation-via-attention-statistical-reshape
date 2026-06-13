@@ -13,11 +13,16 @@ def _local_mask(seq_len: int, keep_fraction: float, device: torch.device) -> tor
     keep = max(1, int(round(seq_len * keep_fraction)))
     half_left = keep // 2
     half_right = keep - half_left
-    rows = torch.arange(seq_len, device=device)[:, None]
-    offsets = torch.arange(-half_left, half_right, device=device)[None, :]
-    cols = (rows + offsets) % seq_len
     mask = torch.zeros((seq_len, seq_len), dtype=torch.bool, device=device)
-    mask.scatter_(1, cols, True)
+    for row in range(seq_len):
+        start = max(0, row - half_left)
+        end = min(seq_len, row + half_right)
+        if end - start < keep:
+            if start == 0:
+                end = min(seq_len, keep)
+            else:
+                start = max(0, seq_len - keep)
+        mask[row, start:end] = True
     return mask
 
 
@@ -68,16 +73,38 @@ class ReAttentionSDPA(AbstractContextManager):
     def __enter__(self) -> "ReAttentionSDPA":
         self.original = F.scaled_dot_product_attention
 
-        def patched(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None):
+        def patched(
+            query,
+            key,
+            value,
+            attn_mask=None,
+            dropout_p=0.0,
+            is_causal=False,
+            scale=None,
+            enable_gqa=False,
+        ):
             if (
                 self.mode == "full"
                 or attn_mask is not None
                 or is_causal
                 or dropout_p != 0.0
                 or scale is not None
+                or enable_gqa
                 or query.shape[-2] != key.shape[-2]
             ):
-                return self.original(query, key, value, attn_mask, dropout_p, is_causal, scale=scale)
+                kwargs = {
+                    "attn_mask": attn_mask,
+                    "dropout_p": dropout_p,
+                    "is_causal": is_causal,
+                    "scale": scale,
+                }
+                if enable_gqa:
+                    kwargs["enable_gqa"] = enable_gqa
+                try:
+                    return self.original(query, key, value, **kwargs)
+                except TypeError:
+                    kwargs.pop("enable_gqa", None)
+                    return self.original(query, key, value, **kwargs)
 
             seq_len = query.shape[-2]
             slot = self.call_index % self.self_attention_slots

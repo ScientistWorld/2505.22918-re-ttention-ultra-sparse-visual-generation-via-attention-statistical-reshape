@@ -7,7 +7,7 @@ Tests whether an accelerated attention method preserves full-attention outputs u
 
 ## Constraint: attention_statistical_reshape
 Tests whether output preservation is achieved while retaining high attention sparsity rather than falling back to dense attention.
-- **Metric**: `sparsity` (higher is better)
+- **Metrics**: `sparsity` and `sparse_step_fraction` (higher is better), `dense_cache_fraction` (lower is better)
 - **Run**: `bash scripts/evaluate.sh`
 
 ## Ablation: attention_statistical_reshape

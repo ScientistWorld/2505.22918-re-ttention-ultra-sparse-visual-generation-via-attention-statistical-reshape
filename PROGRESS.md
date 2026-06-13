@@ -18,9 +18,11 @@
 - Final packaged job `bd6f6db3-3c6` passed `python validate.py --compare`. The reproduced core score is `attention_statistical_reshape/rettention`: `relative_mse` 0.00584, `quality_retention` 0.99419, `mse_reduction_vs_sparse` 0.96848 at 96.875% sparsity.
 - The tiny PixArt diagnostic is not claimed as reproduced: after cache-period tuning to 2, Re-ttention improved over the previous visual run but still underperformed plain sparse attention (`latent_relative_mse` 0.0909 vs. 0.0373; `image_relative_mse` 0.0100 vs. 0.00426).
 - Validation follow-up: removed the tiny PixArt diagnostic from `scoring/reference.json`, `scoring/TARGETS.md`, and `scoring/scores.json` because the paper does not report numbers for the tiny checkpoint. The diagnostic is written to `scoring/diagnostics.json`; paper consistency is checked only against the attention-level reference.
+- Current turn: cloned the official Re-ttention repository into `method/official_rettention` for traceability, changed the local sparse mask from circular wraparound to a clamped sliding window, and added cache-step accounting metrics. A new container job is needed before claiming these patched results.
 
 ## Remaining
 
+- The patched attention benchmark must be rerun in the container because the login environment lacks NumPy. If it supports the central claim, update the milestone to `core_claim`.
 - Higher milestones require making the real visual-generation path improve over sparse attention on `tiny_pixart_visual`, then scaling to paper-like PixArt/CogVideoX/Hunyuan benchmarks.
 
 ## Issues
@@ -38,4 +40,4 @@
 
 - The paper evaluates full image/video diffusion models such as CogVideoX, PixArt, and Hunyuan on visual benchmarks. This reproduction initially scales the experiment to synthetic DiT-like attention trajectories to validate the paper's central computation without running multi-billion-parameter generation. The algorithm itself is not replaced: the implementation still performs sparse attention, denominator-ratio reshape, ramp-up, and residual caching.
 - The added visual experiment uses `hf-internal-testing/tiny-pixart-alpha-pipe` instead of PixArt-alpha/Sigma full checkpoints to keep the smoke test within the available compute budget. It preserves the paper's procedure at small scale: same denoising pipeline, same prompt/seed across full, sparse, and Re-ttention attention modes.
-- `scoring/reference.json` includes smoke-test target values for `tiny_pixart_visual` because the tiny checkpoint does not have paper-reported HPSv2/GenEval numbers. The paper-reported full-scale metrics remain documented in `briefing/evaluation.md`.
+- `scoring/reference.json` now includes paper-reported CogVideoX and PixArt-Sigma targets, plus the runnable scaled attention benchmark target needed by the automated evaluator. The scaled benchmark is not a paper table; it is the feasible core-claim reproduction used in this workspace.

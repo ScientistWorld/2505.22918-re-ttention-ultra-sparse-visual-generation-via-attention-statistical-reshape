@@ -36,8 +36,10 @@ def run(args: argparse.Namespace) -> None:
     sparse_outputs = []
     rettention_outputs = []
     rho_means = []
+    effective_rho_means = []
     denominator_ratios = []
     cache_steps = []
+    rettention_sparse_steps = []
     cache = ReAttentionCache()
     last_cache_step = -1
 
@@ -51,10 +53,13 @@ def run(args: argparse.Namespace) -> None:
             cache.cached_step = step
             last_cache_step = step
             cache_steps.append(step)
+        else:
+            rettention_sparse_steps.append(step)
+        steps_since_cache = step - last_cache_step
         re_out = apply_rettention(
             sparse_out,
             cache,
-            steps_since_cache=step - last_cache_step,
+            steps_since_cache=steps_since_cache,
             ramp_lambda=args.ramp_lambda,
         )
         full_outputs.append(full_out)
@@ -63,6 +68,8 @@ def run(args: argparse.Namespace) -> None:
         current_ratio = np.exp(sparse_log_denom - full_log_denom)
         denominator_ratios.append(current_ratio)
         rho_means.append(float(np.mean(cache.rho)))
+        effective_rho = np.clip(cache.rho + args.ramp_lambda * steps_since_cache, 0.0, 1.0)
+        effective_rho_means.append(float(np.mean(effective_rho)))
 
     full_outputs = np.stack(full_outputs).astype(np.float32)
     sparse_outputs = np.stack(sparse_outputs).astype(np.float32)
@@ -82,9 +89,13 @@ def run(args: argparse.Namespace) -> None:
         "ramp_lambda": args.ramp_lambda,
         "seed": args.seed,
         "cache_steps": cache_steps,
+        "rettention_sparse_steps": rettention_sparse_steps,
+        "full_attention_step_fraction": float(len(cache_steps) / args.steps),
+        "sparse_rettention_step_fraction": float(len(rettention_sparse_steps) / args.steps),
         "sparse_relative_mse": relative_mse(sparse_outputs, full_outputs),
         "rettention_relative_mse": relative_mse(rettention_outputs, full_outputs),
         "rho_mean": float(np.mean(rho_means)),
+        "effective_rho_mean": float(np.mean(effective_rho_means)),
         "denominator_ratio_mean": float(np.mean(denominator_ratios)),
         "denominator_ratio_std": float(np.std(denominator_ratios)),
     }
@@ -94,6 +105,8 @@ def run(args: argparse.Namespace) -> None:
         sparse=sparse_outputs,
         rettention=rettention_outputs,
         denominator_ratios=denominator_ratios,
+        cache_steps=np.array(cache_steps, dtype=np.int32),
+        rettention_sparse_steps=np.array(rettention_sparse_steps, dtype=np.int32),
         mask=mask,
     )
     (out_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")

@@ -16,6 +16,8 @@ def relative_mse(pred: np.ndarray, target: np.ndarray) -> float:
 
 def load_metrics(artifact_dir: Path, output_key: str) -> dict[str, float]:
     data = np.load(artifact_dir / "attention_outputs.npz")
+    metadata_path = artifact_dir / "metadata.json"
+    metadata = json.loads(metadata_path.read_text()) if metadata_path.exists() else {}
     full = data["full"]
     pred = data[output_key]
     sparse = data["sparse"]
@@ -28,6 +30,8 @@ def load_metrics(artifact_dir: Path, output_key: str) -> dict[str, float]:
         "quality_retention": float(1.0 / (1.0 + pred_mse)),
         "mse_reduction_vs_sparse": float(max(0.0, (sparse_mse - pred_mse) / max(sparse_mse, 1.0e-12))),
         "sparsity": float(1.0 - np.mean(mask)),
+        "dense_cache_fraction": float(metadata.get("full_attention_step_fraction", 0.0)),
+        "sparse_step_fraction": float(metadata.get("sparse_rettention_step_fraction", 1.0)),
         "denominator_ratio_mean": float(np.mean(ratios)),
         "denominator_ratio_std": float(np.std(ratios)),
     }
