@@ -12,4 +12,4 @@ The main baseline is ordinary pre-softmax sparse attention under the same static
 
 ## Evaluation Protocol
 
-Run the method and baseline with the same generated attention trajectories, mask density, random seed, sequence length, and number of denoising steps. The evaluator must read saved artifacts and must not import the proposed method implementation.
+Run the method and baseline with the same generated attention trajectories, mask density, seed list, sequence length, and number of denoising steps. The default automated benchmark aggregates three independent trajectories to reduce dependence on a single synthetic sequence. The evaluator must read saved artifacts and must not import the proposed method implementation.

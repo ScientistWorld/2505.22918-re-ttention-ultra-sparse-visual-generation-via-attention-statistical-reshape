@@ -14,5 +14,9 @@
 - Re-ttention reduced relative MSE from `0.1853709` for ordinary pre-softmax sparse attention to `0.0058440` at 96.875% sparsity.
 - The run preserved the constraint side of the claim: Re-ttention used full attention on 25% of denoising steps and sparse corrected attention on 75% of steps.
 
+### [2026-06-13 03:48] - core_claim
+- Expanded the scaled attention benchmark to aggregate three independent denoising trajectories by default.
+- Submitted a new validation job to regenerate artifacts and determine whether this broader setting supports `core_claim_plus`.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Current highest verified milestone remains `core_claim`; the multi-trajectory expansion is pending scheduled validation.

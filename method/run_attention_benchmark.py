@@ -14,21 +14,19 @@ from data.attention_ops import full_attention, sparse_attention
 from method.rettention import ReAttentionCache, apply_rettention, cache_statistics
 
 
+def parse_seeds(value: str) -> list[int]:
+    seeds = [int(part.strip()) for part in value.split(",") if part.strip()]
+    if not seeds:
+        raise ValueError("--seeds must contain at least one integer seed.")
+    return seeds
+
+
 def relative_mse(pred: np.ndarray, target: np.ndarray) -> float:
     return float(np.mean((pred - target) ** 2) / max(float(np.mean(target**2)), 1.0e-12))
 
 
 def run(args: argparse.Namespace) -> None:
-    case = make_attention_trajectory(
-        steps=args.steps,
-        heads=args.heads,
-        seq_len=args.seq_len,
-        head_dim=args.head_dim,
-        keep_fraction=args.keep_fraction,
-        seed=args.seed,
-    )
-    qkv = case["qkv"]
-    mask = case["mask"]
+    seeds = parse_seeds(args.seeds)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -40,45 +38,63 @@ def run(args: argparse.Namespace) -> None:
     denominator_ratios = []
     cache_steps = []
     rettention_sparse_steps = []
-    cache = ReAttentionCache()
-    last_cache_step = -1
+    mask = None
 
-    for step in range(args.steps):
-        q, k, v = qkv[step]
-        full_out, _, full_log_denom = full_attention(q, k, v)
-        sparse_out, _, sparse_log_denom = sparse_attention(q, k, v, mask)
-        should_refresh = step < args.warmup_steps or (step - last_cache_step) >= args.cache_period
-        if should_refresh:
-            cache = cache_statistics(full_out, full_log_denom, sparse_out, sparse_log_denom)
-            cache.cached_step = step
-            last_cache_step = step
-            cache_steps.append(step)
-        else:
-            rettention_sparse_steps.append(step)
-        steps_since_cache = step - last_cache_step
-        re_out = apply_rettention(
-            sparse_out,
-            cache,
-            steps_since_cache=steps_since_cache,
-            ramp_lambda=args.ramp_lambda,
+    for case_index, seed in enumerate(seeds):
+        case = make_attention_trajectory(
+            steps=args.steps,
+            heads=args.heads,
+            seq_len=args.seq_len,
+            head_dim=args.head_dim,
+            keep_fraction=args.keep_fraction,
+            seed=seed,
         )
-        full_outputs.append(full_out)
-        sparse_outputs.append(sparse_out)
-        rettention_outputs.append(re_out)
-        current_ratio = np.exp(sparse_log_denom - full_log_denom)
-        denominator_ratios.append(current_ratio)
-        rho_means.append(float(np.mean(cache.rho)))
-        effective_rho = np.clip(cache.rho + args.ramp_lambda * steps_since_cache, 0.0, 1.0)
-        effective_rho_means.append(float(np.mean(effective_rho)))
+        qkv = case["qkv"]
+        mask = case["mask"]
+        cache = ReAttentionCache()
+        last_cache_step = -1
+        global_offset = case_index * args.steps
+
+        for step in range(args.steps):
+            q, k, v = qkv[step]
+            full_out, _, full_log_denom = full_attention(q, k, v)
+            sparse_out, _, sparse_log_denom = sparse_attention(q, k, v, mask)
+            should_refresh = step < args.warmup_steps or (step - last_cache_step) >= args.cache_period
+            if should_refresh:
+                cache = cache_statistics(full_out, full_log_denom, sparse_out, sparse_log_denom)
+                cache.cached_step = step
+                last_cache_step = step
+                cache_steps.append(global_offset + step)
+            else:
+                rettention_sparse_steps.append(global_offset + step)
+            steps_since_cache = step - last_cache_step
+            re_out = apply_rettention(
+                sparse_out,
+                cache,
+                steps_since_cache=steps_since_cache,
+                ramp_lambda=args.ramp_lambda,
+            )
+            full_outputs.append(full_out)
+            sparse_outputs.append(sparse_out)
+            rettention_outputs.append(re_out)
+            current_ratio = np.exp(sparse_log_denom - full_log_denom)
+            denominator_ratios.append(current_ratio)
+            rho_means.append(float(np.mean(cache.rho)))
+            effective_rho = np.clip(cache.rho + args.ramp_lambda * steps_since_cache, 0.0, 1.0)
+            effective_rho_means.append(float(np.mean(effective_rho)))
 
     full_outputs = np.stack(full_outputs).astype(np.float32)
     sparse_outputs = np.stack(sparse_outputs).astype(np.float32)
     rettention_outputs = np.stack(rettention_outputs).astype(np.float32)
     denominator_ratios = np.stack(denominator_ratios).astype(np.float32)
+    if mask is None:
+        raise RuntimeError("No benchmark cases were generated.")
 
     metadata = {
         "experiment": "attention_statistical_reshape",
+        "num_cases": len(seeds),
         "steps": args.steps,
+        "total_steps": int(full_outputs.shape[0]),
         "heads": args.heads,
         "seq_len": args.seq_len,
         "head_dim": args.head_dim,
@@ -87,11 +103,11 @@ def run(args: argparse.Namespace) -> None:
         "warmup_steps": args.warmup_steps,
         "cache_period": args.cache_period,
         "ramp_lambda": args.ramp_lambda,
-        "seed": args.seed,
+        "seeds": seeds,
         "cache_steps": cache_steps,
         "rettention_sparse_steps": rettention_sparse_steps,
-        "full_attention_step_fraction": float(len(cache_steps) / args.steps),
-        "sparse_rettention_step_fraction": float(len(rettention_sparse_steps) / args.steps),
+        "full_attention_step_fraction": float(len(cache_steps) / full_outputs.shape[0]),
+        "sparse_rettention_step_fraction": float(len(rettention_sparse_steps) / full_outputs.shape[0]),
         "sparse_relative_mse": relative_mse(sparse_outputs, full_outputs),
         "rettention_relative_mse": relative_mse(rettention_outputs, full_outputs),
         "rho_mean": float(np.mean(rho_means)),
@@ -124,7 +140,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--warmup-steps", type=int, default=2)
     parser.add_argument("--cache-period", type=int, default=5)
     parser.add_argument("--ramp-lambda", type=float, default=0.01)
-    parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument("--seeds", default="13,29,47")
     return parser.parse_args()
 
 
