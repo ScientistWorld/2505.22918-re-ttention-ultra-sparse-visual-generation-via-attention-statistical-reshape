@@ -2,6 +2,7 @@
   "experiments": {
     "attention_statistical_reshape": {
       "description": "Runnable scaled attention-level benchmark for the paper's central statistical-reshape claim.",
+      "notes": "This automated target is a scaled attention-output benchmark created for the gym because the paper's full CogVideoX/PixArt/Hunyuan visual benchmarks exceed the available budget. The values are measured reference values from this scaled benchmark, not copied paper table numbers.",
       "weight": 1.0,
       "primary_metric": "quality_retention",
       "metrics": {

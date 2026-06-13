@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "CPU test job regenerates sparse and Re-ttention attention artifacts, runs reusable evaluation, and validates scores inside the container after run.sh was fixed to avoid stale outputs."
+notes: "Final verification passed for core_claim; scoring and method-agnostic docs were tightened, with the scaled attention-level scope documented."
