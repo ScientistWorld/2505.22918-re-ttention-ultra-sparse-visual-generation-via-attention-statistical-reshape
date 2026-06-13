@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Retry tiny PixArt visual Re-ttention validation after disabling resolution binning for the tiny checkpoint; run full reproduce script and compare scores."
+notes: "Retry full reproduction after making eval ignore stale incomplete PixArt artifacts; expect attention scores plus tiny PixArt visual scores."
