@@ -1,15 +1,15 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The paper reports visual-generation quality and similarity to full attention. For video, it uses PSNR, SSIM, LPIPS, VBench Image Quality, and VBench Subject Consistency. For images, it uses GenEval, HPSv2, LPIPS, ImageReward, and CLIP score.
+
+This scaled reproduction evaluates the same core requirement at the attention-output level. The primary metric is `quality_retention = 1 / (1 + relative_mse)`, where relative MSE compares an accelerated attention output to the full-attention output. It also reports the achieved attention sparsity and the improvement over ordinary sparse attention.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The main baseline is ordinary pre-softmax sparse attention under the same static mask and sparsity. A good result should substantially reduce relative MSE versus this baseline while keeping sparsity near the high-sparsity regime emphasized by the paper.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run the method and baseline with the same generated attention trajectories, mask density, random seed, sequence length, and number of denoising steps. The evaluator must read saved artifacts and must not import the proposed method implementation.

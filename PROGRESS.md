@@ -2,36 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Audited the inherited workspace and found only templates/placeholders.
+- Implemented a scaled attention-level Re-ttention benchmark with full attention, pre-softmax sparse attention, denominator-ratio reshape, ramp-up, and residual caching.
+- Added an independent evaluator that reads saved artifacts and writes `scoring/scores.json`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- Pending compute-job execution. The next submitted job runs `scripts/reproduce.sh` and `python validate.py --compare`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the benchmark in the scheduled container.
+- If results support the core attention-statistical claim, update milestone to `core_claim`.
+- Higher milestones would require integrating the attention processor into a real Diffusers DiT model and evaluating generated images/videos.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Previous workspace contained no real method, baseline, reference scoring file, or evaluator.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper evaluates full image/video diffusion models such as CogVideoX, PixArt, and Hunyuan on visual benchmarks. This reproduction initially scales the experiment to synthetic DiT-like attention trajectories to validate the paper's central computation without running multi-billion-parameter generation. The algorithm itself is not replaced: the implementation still performs sparse attention, denominator-ratio reshape, ramp-up, and residual caching.

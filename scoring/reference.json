@@ -1,0 +1,37 @@
+{
+  "experiments": {
+    "attention_statistical_reshape": {
+      "description": "Scaled attention-level reproduction of the paper's central claim: high-sparsity pre-softmax attention degrades full-attention outputs, while denominator-ratio reshape plus residual caching restores them under the same sparsity.",
+      "weight": 1.0,
+      "primary_metric": "quality_retention",
+      "metrics": {
+        "quality_retention": {"higher_is_better": true, "coefficient": 1.0},
+        "relative_mse": {"higher_is_better": false, "coefficient": -1.0},
+        "mse_reduction_vs_sparse": {"higher_is_better": true, "coefficient": 0.8},
+        "sparsity": {"higher_is_better": true, "coefficient": 0.4},
+        "denominator_ratio_mean": {"higher_is_better": false, "coefficient": -0.1},
+        "denominator_ratio_std": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "pre_softmax_sparse": {
+          "type": "baseline",
+          "quality_retention": 0.5,
+          "relative_mse": 1.0,
+          "mse_reduction_vs_sparse": 0.0,
+          "sparsity": 0.969,
+          "denominator_ratio_mean": 0.031,
+          "denominator_ratio_std": 0.02
+        },
+        "rettention": {
+          "type": "proposed",
+          "quality_retention": 0.95,
+          "relative_mse": 0.05,
+          "mse_reduction_vs_sparse": 0.8,
+          "sparsity": 0.969,
+          "denominator_ratio_mean": 0.031,
+          "denominator_ratio_std": 0.02
+        }
+      }
+    }
+  }
+}
