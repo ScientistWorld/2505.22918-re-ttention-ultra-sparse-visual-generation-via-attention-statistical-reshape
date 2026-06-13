@@ -140,7 +140,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--warmup-steps", type=int, default=2)
     parser.add_argument("--cache-period", type=int, default=5)
     parser.add_argument("--ramp-lambda", type=float, default=0.01)
-    parser.add_argument("--seeds", default="13,29,47")
+    parser.add_argument("--seeds", default="13")
     return parser.parse_args()
 
 

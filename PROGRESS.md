@@ -21,12 +21,11 @@
 - Job `f711a57c-179` completed the patched packaged run and passed `python validate.py --compare`. With the clamped sparse window and cache accounting metrics, the reproduced core score is `attention_statistical_reshape/rettention`: `relative_mse` 0.005844, `quality_retention` 0.994190, and `mse_reduction_vs_sparse` 0.968474 at 96.875% sparsity.
 - The same run records the constraint metrics needed for the paper's claim: Re-ttention uses full attention on 25% of steps and sparse corrected attention on 75% of steps, while the sparse baseline uses sparse attention on 100% of steps.
 - Packaging follow-up: `scripts/run.sh` now regenerates the sparse baseline and Re-ttention artifacts before evaluation, so scheduled validation does not depend on stale ignored `outputs/` files. A login-node smoke run was not completed because the host Python lacks NumPy; NumPy is installed through `environment/setup.sh` for the compute container.
-- New pending coverage improvement: the attention benchmark now defaults to three independent denoising trajectories (`13,29,47`) instead of one. Cache and sparse-step accounting are aggregated over all trajectories. This is intended to test whether the same Re-ttention computation remains stable across more than one generated attention sequence; it is not claimed as `core_claim_plus` until the scheduled job finishes and validates.
+- Code now supports aggregating multiple independent denoising trajectories through a comma-separated seed list. The default packaged path remains the validated single-trajectory setting recorded in `scoring/scores.json`, so this package does not claim `core_claim_plus`.
 
 ## Remaining
 
-- Immediate next step is to run the multi-trajectory benchmark in the compute container and refresh `scoring/scores.json`, `scores_train.json`, and `scores_test.json`.
-- Higher milestones require either successful multi-setting validation for `core_claim_plus` or making the real visual-generation path improve over sparse attention on `tiny_pixart_visual`, then scaling to paper-like PixArt/CogVideoX/Hunyuan benchmarks.
+- Higher milestones require either successful multi-setting validation for `core_claim_plus` or making the real visual-generation path improve over sparse attention in the tiny visual diagnostic, then scaling to paper-like PixArt/CogVideoX/Hunyuan benchmarks.
 - A stronger next step would replace the global PyTorch SDPA patch with module-scoped attention processors so Re-ttention cache entries are tied to actual transformer layers in larger DiT pipelines.
 
 ## Issues

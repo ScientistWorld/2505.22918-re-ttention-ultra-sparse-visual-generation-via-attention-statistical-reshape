@@ -32,7 +32,7 @@ def main() -> None:
     parser.add_argument("--seq-len", type=int, default=128)
     parser.add_argument("--head-dim", type=int, default=32)
     parser.add_argument("--keep-fraction", type=float, default=1.0 / 32.0)
-    parser.add_argument("--seeds", default="13,29,47")
+    parser.add_argument("--seeds", default="13")
     args = parser.parse_args()
 
     seeds = parse_seeds(args.seeds)

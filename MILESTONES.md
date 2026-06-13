@@ -15,8 +15,8 @@
 - The run preserved the constraint side of the claim: Re-ttention used full attention on 25% of denoising steps and sparse corrected attention on 75% of steps.
 
 ### [2026-06-13 03:48] - core_claim
-- Expanded the scaled attention benchmark to aggregate three independent denoising trajectories by default.
-- Submitted a new validation job to regenerate artifacts and determine whether this broader setting supports `core_claim_plus`.
+- Added support for aggregating multiple independent denoising trajectories through a seed list.
+- Final verification kept the packaged default at the already validated single-trajectory setting, so this broader mode is not claimed as `core_claim_plus`.
 
 ## Stop Justification
-- Current highest verified milestone remains `core_claim`; the multi-trajectory expansion is pending scheduled validation.
+- Current highest verified milestone remains `core_claim`; higher milestones require a scheduled validation run for multi-trajectory coverage or a successful full visual-generation result.

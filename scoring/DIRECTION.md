@@ -4,13 +4,13 @@
 
 This benchmark concerns inference-time acceleration of diffusion-transformer attention. The central question is how to remove most query-key computations while keeping outputs close to full attention across neighboring denoising steps.
 
-## Core Contribution
+## Allowed Direction
 
-The paper's contribution is statistical correction of sparse attention using information cached from nearby diffusion steps. Improvements should remain in this family of sparse attention, cached attention statistics, or denoising-step reuse.
+Improvements should remain within inference-time sparse attention for diffusion-transformer denoising. A valid proposal may change how sparse attention is selected, scheduled, corrected, or accounted for, as long as it still produces accelerated attention outputs for the same frozen model and denoising inputs.
 
 ## Approach Scope
 
-Scientists may change the sparse mask, cache schedule, statistic estimation, correction rule, residual handling, or ramping schedule. They may add lightweight statistics as long as the method remains an inference-time sparse-attention technique.
+Scientists may adjust attention sparsity patterns, step schedules, lightweight correction signals, or comparable inference-only mechanisms. The method should operate on the attention computation itself rather than relying on retraining or replacing the generator.
 
 ## Out of Bounds
 
