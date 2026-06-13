@@ -39,6 +39,7 @@ def generate(pipe: PixArtAlphaPipeline, args: argparse.Namespace, mode: str) -> 
             width=args.width,
             generator=generator,
             output_type="np",
+            use_resolution_binning=False,
         ).images[0]
     return image.astype(np.float32), context.applied_calls
 

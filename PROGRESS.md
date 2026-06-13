@@ -25,6 +25,7 @@
 - Previous workspace contained no real method, baseline, reference scoring file, or evaluator.
 - First scheduled job failed with `ModuleNotFoundError: No module named 'data'` from `baseline/run_sparse_benchmark.py`; the scripts now export the workspace root on `PYTHONPATH`.
 - The inherited denominator-ratio calculation used separately shifted softmax denominators, which makes the sparse/full ratio incorrect when sparse and full row maxima differ. Fixed the implementation to return stable log-denominators and compute the paper's rho as `exp(log_sparse_denom - log_full_denom)`.
+- Job `a286b818-d60` completed the corrected attention benchmark but failed before the visual experiment because PixArt resolution binning rejects the tiny model's `sample_size=8`. Fixed the tiny PixArt run to pass `use_resolution_binning=False`.
 
 ## Deviations from Paper
 
