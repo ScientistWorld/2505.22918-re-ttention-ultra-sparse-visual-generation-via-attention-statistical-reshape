@@ -4,7 +4,7 @@
 
 Tests whether an inference-time sparse-attention system can closely preserve full-attention outputs while using only a small fraction of attention pairs. The experiment compares against an ordinary sparse-attention baseline under the same high-sparsity setting, so success requires both output fidelity and retained sparsity.
 
-The reference file also records the paper's full-scale CogVideoX and PixArt-Sigma table targets. Those experiments are not produced by the scaled job unless a future agent adds the corresponding full visual-generation runs.
+The paper's full-scale CogVideoX, PixArt-Sigma, and Hunyuan table results are documented in the briefing and progress notes, but they are not part of the automated scoring surface until a future agent adds those full visual-generation runs.
 
 ## tiny_pixart_visual
 

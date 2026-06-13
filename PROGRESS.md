@@ -20,6 +20,7 @@
 - Validation follow-up: removed the tiny PixArt diagnostic from `scoring/reference.json`, `scoring/TARGETS.md`, and `scoring/scores.json` because the paper does not report numbers for the tiny checkpoint. The diagnostic is written to `scoring/diagnostics.json`; paper consistency is checked only against the attention-level reference.
 - Job `f711a57c-179` completed the patched packaged run and passed `python validate.py --compare`. With the clamped sparse window and cache accounting metrics, the reproduced core score is `attention_statistical_reshape/rettention`: `relative_mse` 0.005844, `quality_retention` 0.994190, and `mse_reduction_vs_sparse` 0.968474 at 96.875% sparsity.
 - The same run records the constraint metrics needed for the paper's claim: Re-ttention uses full attention on 25% of steps and sparse corrected attention on 75% of steps, while the sparse baseline uses sparse attention on 100% of steps.
+- Packaging follow-up: `scripts/run.sh` now regenerates the sparse baseline and Re-ttention artifacts before evaluation, so scheduled validation does not depend on stale ignored `outputs/` files. A login-node smoke run was not completed because the host Python lacks NumPy; NumPy is installed through `environment/setup.sh` for the compute container.
 
 ## Remaining
 
@@ -36,6 +37,7 @@
 - Job `eb22eec8-2c5` generated full and sparse tiny PixArt images, then failed while Re-ttention's global attention patch was still active in VAE decoding. Fixed the run to patch only denoising, request latent output, and decode latents after restoring standard attention.
 - Job `095be8b7-0e7` completed the packaged reproduction and validation scripts. The attention-level result still strongly supports the core Re-ttention computation, but the tiny PixArt decoded-image metric was too easy: sparse and Re-ttention both remained within about 0.4% relative MSE of full attention, and Re-ttention was slightly worse. Added latent-output metrics and increased the tiny PixArt run from 6 to 12 denoising steps so the visual smoke test measures transformer-denoising drift more directly.
 - Job `b7caf443-1e8` completed with 12-step latent metrics. The visual smoke test became informative but Re-ttention was worse than plain sparse attention (`latent_relative_mse` 0.1138 vs. 0.0373), indicating the five-step cache period is too stale for this short tiny-model schedule. Reduced the tiny PixArt cache period to 2 for the next validation while keeping the Re-ttention computation unchanged.
+- The host Python environment does not include NumPy, so local execution of `scripts/baseline.sh` fails before running the benchmark. This is not moved into runtime installation; dependencies remain captured in `environment/setup.sh`.
 
 ## Deviations from Paper
 

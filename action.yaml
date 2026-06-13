@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Audited distribution paths and made download.sh resolve from the repo root."
+notes: "CPU test job regenerates sparse and Re-ttention attention artifacts, runs reusable evaluation, and validates scores inside the container after run.sh was fixed to avoid stale outputs."
