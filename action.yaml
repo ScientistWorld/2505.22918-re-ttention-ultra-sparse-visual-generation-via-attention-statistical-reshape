@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Retry full reproduction after making eval ignore stale incomplete PixArt artifacts; expect attention scores plus tiny PixArt visual scores."
+notes: "Retry tiny PixArt visual validation after limiting the Re-ttention SDPA patch to denoising and decoding latents with standard attention."
