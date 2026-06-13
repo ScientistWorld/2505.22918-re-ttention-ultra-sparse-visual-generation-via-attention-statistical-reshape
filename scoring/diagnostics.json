@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "tiny_pixart_visual": {
+      "results": {
+        "pre_softmax_sparse": {
+          "image_relative_mse": 0.0042558996938169,
+          "image_quality_retention": 0.9957621362293072,
+          "image_mse_reduction_vs_sparse": 0.0,
+          "sparsity": 0.96875,
+          "latent_relative_mse": 0.0372600257396698,
+          "latent_quality_retention": 0.9640784134980044,
+          "latent_mse_reduction_vs_sparse": 0.0
+        },
+        "rettention": {
+          "image_relative_mse": 0.009966766461730003,
+          "image_quality_retention": 0.990131589679285,
+          "image_mse_reduction_vs_sparse": 0.0,
+          "sparsity": 0.96875,
+          "latent_relative_mse": 0.0909101739525795,
+          "latent_quality_retention": 0.9166657566101943,
+          "latent_mse_reduction_vs_sparse": 0.0
+        }
+      }
+    }
+  }
+}

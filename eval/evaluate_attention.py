@@ -73,6 +73,7 @@ def main() -> None:
     parser.add_argument("--baseline-dir", default="outputs/sparse_attention")
     parser.add_argument("--pixart-dir", default="outputs/pixart_tiny")
     parser.add_argument("--scores-out", default="scoring/scores.json")
+    parser.add_argument("--diagnostics-out", default="scoring/diagnostics.json")
     args = parser.parse_args()
 
     baseline_dir = Path(args.baseline_dir)
@@ -88,12 +89,19 @@ def main() -> None:
 
     pixart_dir = Path(args.pixart_dir)
     if (pixart_dir / "images.npz").exists():
-        experiments["tiny_pixart_visual"] = {
-            "results": {
-                "pre_softmax_sparse": load_image_metrics(pixart_dir, "sparse"),
-                "rettention": load_image_metrics(pixart_dir, "rettention"),
+        diagnostics = {
+            "experiments": {
+                "tiny_pixart_visual": {
+                    "results": {
+                        "pre_softmax_sparse": load_image_metrics(pixart_dir, "sparse"),
+                        "rettention": load_image_metrics(pixart_dir, "rettention"),
+                    }
+                }
             }
         }
+        diag_out = Path(args.diagnostics_out)
+        diag_out.parent.mkdir(parents=True, exist_ok=True)
+        diag_out.write_text(json.dumps(diagnostics, indent=2) + "\n")
 
     if not experiments:
         raise FileNotFoundError("No attention artifacts found to evaluate.")

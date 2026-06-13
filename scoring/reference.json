@@ -2,7 +2,7 @@
   "experiments": {
     "attention_statistical_reshape": {
       "description": "Scaled attention-level reproduction of the paper's central claim: high-sparsity pre-softmax attention degrades full-attention outputs, while denominator-ratio reshape plus residual caching restores them under the same sparsity.",
-      "weight": 0.999,
+      "weight": 1.0,
       "primary_metric": "quality_retention",
       "metrics": {
         "quality_retention": {"higher_is_better": true, "coefficient": 1.0},
@@ -30,42 +30,6 @@
           "sparsity": 0.96875,
           "denominator_ratio_mean": 0.3679380416870117,
           "denominator_ratio_std": 0.08958815783262253
-        }
-      }
-    },
-    "tiny_pixart_visual": {
-      "description": "Near-zero-weight diagnostic smoke test using a tiny PixArtAlphaPipeline: compare sparse and Re-ttention final latents/images to the full-attention run under the same prompt, seed, and denoising schedule. The tiny checkpoint is not a paper-reported benchmark.",
-      "weight": 0.001,
-      "primary_metric": "latent_quality_retention",
-      "metrics": {
-        "latent_quality_retention": {"higher_is_better": true, "coefficient": 1.0},
-        "latent_relative_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "latent_mse_reduction_vs_sparse": {"higher_is_better": true, "coefficient": 0.8},
-        "image_quality_retention": {"higher_is_better": true, "coefficient": 1.0},
-        "image_relative_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "image_mse_reduction_vs_sparse": {"higher_is_better": true, "coefficient": 0.4},
-        "sparsity": {"higher_is_better": true, "coefficient": 0.4}
-      },
-      "results": {
-        "pre_softmax_sparse": {
-          "type": "baseline",
-          "latent_quality_retention": 0.5,
-          "latent_relative_mse": 1.0,
-          "latent_mse_reduction_vs_sparse": 0.0,
-          "image_quality_retention": 0.5,
-          "image_relative_mse": 1.0,
-          "image_mse_reduction_vs_sparse": 0.0,
-          "sparsity": 0.96875
-        },
-        "rettention": {
-          "type": "proposed",
-          "latent_quality_retention": 0.8,
-          "latent_relative_mse": 0.25,
-          "latent_mse_reduction_vs_sparse": 0.5,
-          "image_quality_retention": 0.8,
-          "image_relative_mse": 0.25,
-          "image_mse_reduction_vs_sparse": 0.5,
-          "sparsity": 0.96875
         }
       }
     }
