@@ -15,21 +15,21 @@
       "results": {
         "pre_softmax_sparse": {
           "type": "baseline",
-          "quality_retention": 0.5,
-          "relative_mse": 1.0,
+          "quality_retention": 0.8435784704168829,
+          "relative_mse": 0.18542617559432983,
           "mse_reduction_vs_sparse": 0.0,
-          "sparsity": 0.969,
-          "denominator_ratio_mean": 0.031,
-          "denominator_ratio_std": 0.02
+          "sparsity": 0.96875,
+          "denominator_ratio_mean": 0.3679380416870117,
+          "denominator_ratio_std": 0.08958815783262253
         },
         "rettention": {
           "type": "proposed",
-          "quality_retention": 0.95,
-          "relative_mse": 0.05,
-          "mse_reduction_vs_sparse": 0.8,
-          "sparsity": 0.969,
-          "denominator_ratio_mean": 0.031,
-          "denominator_ratio_std": 0.02
+          "quality_retention": 0.9941629441361811,
+          "relative_mse": 0.005871327128261328,
+          "mse_reduction_vs_sparse": 0.968336039345888,
+          "sparsity": 0.96875,
+          "denominator_ratio_mean": 0.3679380416870117,
+          "denominator_ratio_std": 0.08958815783262253
         }
       }
     }
