@@ -14,6 +14,13 @@ def relative_mse(pred: np.ndarray, target: np.ndarray) -> float:
     return float(np.mean((pred - target) ** 2) / max(float(np.mean(target**2)), 1.0e-12))
 
 
+def relative_mse_by_step(pred: np.ndarray, target: np.ndarray) -> np.ndarray:
+    axes = tuple(range(1, pred.ndim))
+    numerator = np.mean((pred - target) ** 2, axis=axes)
+    denominator = np.maximum(np.mean(target**2, axis=axes), 1.0e-12)
+    return numerator / denominator
+
+
 def load_metrics(artifact_dir: Path, output_key: str) -> dict[str, float]:
     data = np.load(artifact_dir / "attention_outputs.npz")
     metadata_path = artifact_dir / "metadata.json"
@@ -25,9 +32,18 @@ def load_metrics(artifact_dir: Path, output_key: str) -> dict[str, float]:
     ratios = data["denominator_ratios"]
     pred_mse = relative_mse(pred, full)
     sparse_mse = relative_mse(sparse, full)
+    per_step_mse = relative_mse_by_step(pred, full)
+    per_step_quality = 1.0 / (1.0 + per_step_mse)
+    step_indices = np.arange(full.shape[0], dtype=np.int64)
+    late_mask = step_indices >= (int(full.shape[0]) // 2)
+    late_quality = per_step_quality[late_mask] if np.any(late_mask) else per_step_quality
     return {
         "relative_mse": pred_mse,
         "quality_retention": float(1.0 / (1.0 + pred_mse)),
+        "median_step_quality_retention": float(np.median(per_step_quality)),
+        "worst_step_quality_retention": float(np.min(per_step_quality)),
+        "late_step_quality_retention": float(np.mean(late_quality)),
+        "quality_retention_std": float(np.std(per_step_quality)),
         "mse_reduction_vs_sparse": float(max(0.0, (sparse_mse - pred_mse) / max(sparse_mse, 1.0e-12))),
         "sparsity": float(1.0 - np.mean(mask)),
         "dense_cache_fraction": float(metadata.get("full_attention_step_fraction", 0.0)),

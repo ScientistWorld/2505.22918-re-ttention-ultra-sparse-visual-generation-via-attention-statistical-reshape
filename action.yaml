@@ -1,4 +1,5 @@
-action: done
+action: submit
 gpus: 0
 test: false
-notes: "Temporal parity split over saved attention artifacts; 24 train metric values and 24 test metric values populated for pre_softmax_sparse and rettention; quality_retention gaps are small (-0.00022 baseline, -0.00013 rettention) with no nulls or phantom methods; caveat: split is based on one synthetic attention trajectory."
+milestone: core_claim
+notes: "Refresh standard and train/test scores after aligning evaluate.sh with reference per-step metrics; validate core claim scoring."
