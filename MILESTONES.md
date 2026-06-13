@@ -19,4 +19,4 @@
 - Final verification kept the packaged default at the already validated single-trajectory setting, so this broader mode is not claimed as `core_claim_plus`.
 
 ## Stop Justification
-- Current highest verified milestone remains `core_claim`; higher milestones require a scheduled validation run for multi-trajectory coverage or a successful full visual-generation result.
+- Completed at milestone `core_claim`.
