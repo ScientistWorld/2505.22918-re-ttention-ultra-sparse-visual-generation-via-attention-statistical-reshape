@@ -13,11 +13,11 @@
 - Job `171ad5b5-5c5` completed successfully.
 - At 96.875% sparsity, ordinary sparse attention had relative MSE 0.1854 and quality retention 0.8436 against full attention.
 - Re-ttention had relative MSE 0.00587 and quality retention 0.9942, reducing sparse-attention error by 96.8% under the same mask.
+- Job `318d05ca-078` repeated the packaged run on a one-GPU test node and passed `python validate.py --compare` with identical scores.
 
 ## Remaining
 
-- Higher milestones would require integrating the attention processor into a real Diffusers DiT model and evaluating generated images/videos.
-- A short GPU test job is still being submitted before final closure to satisfy the reproduction workflow rule that at least one GPU job be submitted.
+- Higher milestones would require integrating the attention processor into a real Diffusers DiT model and evaluating generated images/videos for CogVideoX/PixArt/Hunyuan.
 
 ## Issues
 

@@ -19,4 +19,10 @@
 - Re-ttention ran end-to-end on the scaled attention-statistics benchmark at 96.875% sparsity.
 - Reproduced the core computational claim: Re-ttention reduced relative MSE to full attention from 0.1854 for ordinary sparse attention to 0.00587.
 
+### [2026-06-13 02:35] - core_claim
+- Job `318d05ca-078` completed successfully on a one-GPU test node.
+- The packaged `scripts/run.sh` path reproduced the same scores and passed `python validate.py --compare`.
+
 ## Stop Justification
+
+Stopped at `core_claim` because the implemented benchmark reproduces the paper's central attention-statistical mechanism at scaled tensor level. Further milestones would require a substantially heavier Diffusers integration with CogVideoX/PixArt/Hunyuan visual generation benchmarks.
