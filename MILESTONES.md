@@ -38,4 +38,4 @@
 - The tiny PixArt diagnostic remains a limitation: cache-period tuning improved Re-ttention but it still underperformed the plain sparse baseline on final latent/image MSE.
 
 ## Stop Justification
-- Stopping at `core_claim`: the actual Re-ttention computation is implemented, packaged, independently evaluated, and validated on the minimum experiment supporting the central claim. Higher visual-generation claims remain documented for future work.
+- Completed at milestone `core_claim`.
