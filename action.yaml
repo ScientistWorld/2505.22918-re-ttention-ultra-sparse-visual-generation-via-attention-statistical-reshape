@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 0
+gpus: 1
 test: true
-milestone: none
-notes: "Retry CPU smoke job after fixing PYTHONPATH for benchmark scripts; run baseline, method, independent evaluation, and validate --compare."
+milestone: core_claim
+notes: "One-GPU test-node validation of the completed core-claim Re-ttention benchmark; run reproduce/evaluate/validate unchanged."
