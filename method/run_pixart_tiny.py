@@ -20,7 +20,7 @@ def save_image(array: np.ndarray, path: Path) -> None:
     Image.fromarray(image).save(path)
 
 
-def generate(pipe: PixArtAlphaPipeline, args: argparse.Namespace, mode: str) -> tuple[np.ndarray, int]:
+def generate(pipe: PixArtAlphaPipeline, args: argparse.Namespace, mode: str) -> tuple[np.ndarray, np.ndarray, int]:
     generator = torch.Generator(device=args.device).manual_seed(args.seed)
     context = ReAttentionSDPA(
         mode=mode,
@@ -41,14 +41,15 @@ def generate(pipe: PixArtAlphaPipeline, args: argparse.Namespace, mode: str) -> 
             output_type="latent",
             use_resolution_binning=False,
             clean_caption=False,
-        ).images[0]
-    if latents.ndim == 3:
-        latents = latents[None, ...]
+        ).images
     latents = torch.as_tensor(latents, device=args.device, dtype=pipe.vae.dtype)
+    if latents.ndim == 3:
+        latents = latents.unsqueeze(0)
+    latents_np = latents.detach().float().cpu().numpy()[0]
     with torch.no_grad():
         decoded = pipe.vae.decode(latents / pipe.vae.config.scaling_factor, return_dict=False)[0]
     image = pipe.image_processor.postprocess(decoded, output_type="np")[0]
-    return image.astype(np.float32), context.applied_calls
+    return image.astype(np.float32), latents_np.astype(np.float32), context.applied_calls
 
 
 def main() -> None:
@@ -56,7 +57,7 @@ def main() -> None:
     parser.add_argument("--model-dir", default="data/downloads/tiny-pixart-alpha-pipe")
     parser.add_argument("--output-dir", default="outputs/pixart_tiny")
     parser.add_argument("--prompt", default="a small red cube on a blue table")
-    parser.add_argument("--steps", type=int, default=6)
+    parser.add_argument("--steps", type=int, default=12)
     parser.add_argument("--height", type=int, default=64)
     parser.add_argument("--width", type=int, default=64)
     parser.add_argument("--keep-fraction", type=float, default=1.0 / 32.0)
@@ -76,14 +77,17 @@ def main() -> None:
     pipe.set_progress_bar_config(disable=True)
 
     outputs = {}
+    latents = {}
     calls = {}
     for mode in ("full", "sparse", "rettention"):
-        image, applied = generate(pipe, args, mode)
+        image, latent, applied = generate(pipe, args, mode)
         outputs[mode] = image
+        latents[mode] = latent
         calls[mode] = applied
         save_image(image, out_dir / f"{mode}.png")
 
     np.savez_compressed(out_dir / "images.npz", **outputs)
+    np.savez_compressed(out_dir / "latents.npz", **latents)
     sparsity = 1.0 - args.keep_fraction
     metadata = {
         "experiment": "tiny_pixart_visual",

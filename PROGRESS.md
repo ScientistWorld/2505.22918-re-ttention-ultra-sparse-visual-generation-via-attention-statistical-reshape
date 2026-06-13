@@ -28,6 +28,7 @@
 - Job `a286b818-d60` completed the corrected attention benchmark but failed before the visual experiment because PixArt resolution binning rejects the tiny model's `sample_size=8`. Fixed the tiny PixArt run to pass `use_resolution_binning=False`.
 - Job `77935a93-1eb` failed in the intermediate attention-only evaluation because a stale empty `outputs/pixart_tiny/` directory existed without `images.npz`. Fixed the evaluator to include `tiny_pixart_visual` only when the image artifact exists.
 - Job `eb22eec8-2c5` generated full and sparse tiny PixArt images, then failed while Re-ttention's global attention patch was still active in VAE decoding. Fixed the run to patch only denoising, request latent output, and decode latents after restoring standard attention.
+- Job `095be8b7-0e7` completed the packaged reproduction and validation scripts. The attention-level result still strongly supports the core Re-ttention computation, but the tiny PixArt decoded-image metric was too easy: sparse and Re-ttention both remained within about 0.4% relative MSE of full attention, and Re-ttention was slightly worse. Added latent-output metrics and increased the tiny PixArt run from 6 to 12 denoising steps so the visual smoke test measures transformer-denoising drift more directly.
 
 ## Deviations from Paper
 

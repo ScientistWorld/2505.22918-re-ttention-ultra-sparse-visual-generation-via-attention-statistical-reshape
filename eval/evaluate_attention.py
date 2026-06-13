@@ -34,19 +34,37 @@ def load_metrics(artifact_dir: Path, output_key: str) -> dict[str, float]:
 
 
 def load_image_metrics(artifact_dir: Path, output_key: str) -> dict[str, float]:
-    data = np.load(artifact_dir / "images.npz")
-    full = data["full"]
-    pred = data[output_key]
-    sparse = data["sparse"]
+    image_data = np.load(artifact_dir / "images.npz")
+    full = image_data["full"]
+    pred = image_data[output_key]
+    sparse = image_data["sparse"]
     metadata = json.loads((artifact_dir / "metadata.json").read_text())
     pred_mse = relative_mse(pred, full)
     sparse_mse = relative_mse(sparse, full)
-    return {
+    metrics = {
         "image_relative_mse": pred_mse,
         "image_quality_retention": float(1.0 / (1.0 + pred_mse)),
-        "mse_reduction_vs_sparse": float(max(0.0, (sparse_mse - pred_mse) / max(sparse_mse, 1.0e-12))),
+        "image_mse_reduction_vs_sparse": float(max(0.0, (sparse_mse - pred_mse) / max(sparse_mse, 1.0e-12))),
         "sparsity": float(metadata["sparsity"]),
     }
+    latent_path = artifact_dir / "latents.npz"
+    if latent_path.exists():
+        latent_data = np.load(latent_path)
+        full_latent = latent_data["full"]
+        pred_latent = latent_data[output_key]
+        sparse_latent = latent_data["sparse"]
+        latent_mse = relative_mse(pred_latent, full_latent)
+        sparse_latent_mse = relative_mse(sparse_latent, full_latent)
+        metrics.update(
+            {
+                "latent_relative_mse": latent_mse,
+                "latent_quality_retention": float(1.0 / (1.0 + latent_mse)),
+                "latent_mse_reduction_vs_sparse": float(
+                    max(0.0, (sparse_latent_mse - latent_mse) / max(sparse_latent_mse, 1.0e-12))
+                ),
+            }
+        )
+    return metrics
 
 
 def main() -> None:

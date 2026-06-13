@@ -25,13 +25,13 @@
         "pre_softmax_sparse": {
           "image_relative_mse": 0.003597796894609928,
           "image_quality_retention": 0.9964151008444394,
-          "mse_reduction_vs_sparse": 0.0,
+          "image_mse_reduction_vs_sparse": 0.0,
           "sparsity": 0.96875
         },
         "rettention": {
           "image_relative_mse": 0.004270103294402361,
           "image_quality_retention": 0.9957480529586664,
-          "mse_reduction_vs_sparse": 0.0,
+          "image_mse_reduction_vs_sparse": 0.0,
           "sparsity": 0.96875
         }
       }

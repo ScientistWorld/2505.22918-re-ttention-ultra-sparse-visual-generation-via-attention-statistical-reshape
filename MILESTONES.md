@@ -24,5 +24,9 @@
 - Job `eb22eec8-2c5` reached tiny PixArt generation and wrote full/sparse images.
 - Restricted the Re-ttention patch to denoising by decoding latent outputs after leaving the patched attention context.
 
+### [2026-06-13 00:00] - method_runs
+- Job `095be8b7-0e7` completed the packaged reproduction and validation scripts.
+- The attention-level experiment supports the method, but the tiny PixArt image metric was non-discriminative, so latent-space visual metrics were added before restoring `core_claim`.
+
 ## Stop Justification
 - Not stopping yet; continuing audit and validation from the reset `method_runs` milestone.

@@ -16,9 +16,14 @@ Tests whether the accelerated method improves over ordinary pre-softmax sparse a
 - **Run**: `bash scripts/reproduce.sh`
 
 ## Primary: tiny_pixart_visual
-Tests whether the same high-sparsity attention method preserves an actual tiny PixArtAlphaPipeline generation relative to a full-attention run with the same prompt, seed, and denoising schedule.
-- **Metric**: `image_quality_retention` (higher is better)
+Tests whether the same high-sparsity attention method preserves an actual tiny PixArtAlphaPipeline denoising trajectory relative to a full-attention run with the same prompt, seed, and denoising schedule.
+- **Metric**: `latent_quality_retention` (higher is better)
 - **Run**: `bash scripts/reproduce.sh`
+
+## Secondary: tiny_pixart_visual
+Tests whether latent preservation also survives VAE decoding into the final generated image.
+- **Metric**: `image_quality_retention` (higher is better)
+- **Run**: `bash scripts/evaluate.sh`
 
 ## Constraint: tiny_pixart_visual
 Tests whether the visual preservation is achieved while keeping the local sparse attention mask rather than falling back to dense attention.

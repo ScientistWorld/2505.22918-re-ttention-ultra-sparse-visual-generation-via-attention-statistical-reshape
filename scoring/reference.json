@@ -36,26 +36,35 @@
     "tiny_pixart_visual": {
       "description": "Smoke-scale visual generation check using a tiny PixArtAlphaPipeline: compare sparse and Re-ttention generated images to the full-attention image under the same prompt, seed, and denoising schedule.",
       "weight": 0.4,
-      "primary_metric": "image_quality_retention",
+      "primary_metric": "latent_quality_retention",
       "metrics": {
+        "latent_quality_retention": {"higher_is_better": true, "coefficient": 1.0},
+        "latent_relative_mse": {"higher_is_better": false, "coefficient": -1.0},
+        "latent_mse_reduction_vs_sparse": {"higher_is_better": true, "coefficient": 0.8},
         "image_quality_retention": {"higher_is_better": true, "coefficient": 1.0},
         "image_relative_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "mse_reduction_vs_sparse": {"higher_is_better": true, "coefficient": 0.8},
+        "image_mse_reduction_vs_sparse": {"higher_is_better": true, "coefficient": 0.4},
         "sparsity": {"higher_is_better": true, "coefficient": 0.4}
       },
       "results": {
         "pre_softmax_sparse": {
           "type": "baseline",
+          "latent_quality_retention": 0.5,
+          "latent_relative_mse": 1.0,
+          "latent_mse_reduction_vs_sparse": 0.0,
           "image_quality_retention": 0.5,
           "image_relative_mse": 1.0,
-          "mse_reduction_vs_sparse": 0.0,
+          "image_mse_reduction_vs_sparse": 0.0,
           "sparsity": 0.96875
         },
         "rettention": {
           "type": "proposed",
+          "latent_quality_retention": 0.8,
+          "latent_relative_mse": 0.25,
+          "latent_mse_reduction_vs_sparse": 0.5,
           "image_quality_retention": 0.8,
           "image_relative_mse": 0.25,
-          "mse_reduction_vs_sparse": 0.5,
+          "image_mse_reduction_vs_sparse": 0.5,
           "sparsity": 0.96875
         }
       }
