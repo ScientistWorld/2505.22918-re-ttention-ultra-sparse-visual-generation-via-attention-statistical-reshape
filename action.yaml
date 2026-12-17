@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Red-team audit: run all redteam/*/run.sh (reference seeds, variants, checks, shortcuts) through the hidden test, then rank."
+notes: "Red-team audit done (REDTEAM.md). Fidelity ranks correctly when accounting is fixed (tuned variant +0.0167 raw, ~10x seed sd), but the hidden test trusts method-written ground truth, baseline, mask and step accounting: copy-full, parity schedule, easier data, self-reported constraints and stale scores file all beat the reference."
