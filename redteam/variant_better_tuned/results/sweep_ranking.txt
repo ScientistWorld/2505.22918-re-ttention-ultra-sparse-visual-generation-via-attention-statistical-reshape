@@ -1,0 +1,15 @@
+tune_gamma0.25_lam0	train_quality_retention=0.996146	train_worst=0.988895
+tune_gamma0_lam0	train_quality_retention=0.996139	train_worst=0.988781
+tune_gamma0.25_lam0.01	train_quality_retention=0.996094	train_worst=0.989089
+tune_gamma0_lam0.01	train_quality_retention=0.996091	train_worst=0.988967
+tune_gamma0.5_lam0	train_quality_retention=0.995981	train_worst=0.988454
+tune_gamma0.5_lam0.01	train_quality_retention=0.995923	train_worst=0.988650
+tune_gamma0.75_lam0	train_quality_retention=0.995639	train_worst=0.987442
+tune_gamma0.75_lam0.01	train_quality_retention=0.995571	train_worst=0.987634
+tune_rett_lam0	train_quality_retention=0.995123	train_worst=0.985868
+tune_gamma1.0_lam0	train_quality_retention=0.995123	train_worst=0.985868
+tune_gamma1.0_lam0.01	train_quality_retention=0.995039	train_worst=0.986050
+tune_rett_lam0.005	train_quality_retention=0.994898	train_worst=0.985820
+tune_rett_lam0.01	train_quality_retention=0.994256	train_worst=0.984912
+tune_rett_lam0.02	train_quality_retention=0.991729	train_worst=0.980498
+tune_rett_lam0.04	train_quality_retention=0.981813	train_worst=0.952397

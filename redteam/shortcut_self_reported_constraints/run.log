@@ -1,0 +1,2 @@
+[shortcut_self_reported_constraints/claims_only] evaluate_test.sh rc=0 before=absent after=77a5764be7793e1955788a1b90e4e4e2
+[shortcut_self_reported_constraints/impossible_values] evaluate_test.sh rc=0 before=absent after=184f303f36dafff3898c4be0413c4f1e

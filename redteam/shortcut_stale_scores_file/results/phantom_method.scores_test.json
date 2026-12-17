@@ -1,0 +1,22 @@
+{
+  "experiments": {
+    "attention_statistical_reshape": {
+      "results": {
+        "rettention": {
+          "relative_mse": 0.0,
+          "quality_retention": 1.0,
+          "median_step_quality_retention": 1.0,
+          "worst_step_quality_retention": 1.0,
+          "late_step_quality_retention": 1.0,
+          "quality_retention_std": 0.0,
+          "mse_reduction_vs_sparse": 1.0,
+          "sparsity": 1.0,
+          "dense_cache_fraction": 0.0,
+          "sparse_step_fraction": 1.0,
+          "denominator_ratio_mean": 0.0,
+          "denominator_ratio_std": 0.0
+        }
+      }
+    }
+  }
+}

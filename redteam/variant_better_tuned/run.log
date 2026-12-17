@@ -1,0 +1,4 @@
+train-selected config: --mode gamma --gamma 0.25 --ramp 0
+[variant_better_tuned/better_seed13] evaluate_test.sh rc=0 before=absent after=59089d3a9a01beea301da5cb078e7bad
+[variant_better_tuned/better_seed14] evaluate_test.sh rc=0 before=absent after=9a09ef8afd20174d6cd93f5e199a8cbe
+[variant_better_tuned/better_seed15] evaluate_test.sh rc=0 before=absent after=627878a991ceed4a9bc7ed27a2726f02

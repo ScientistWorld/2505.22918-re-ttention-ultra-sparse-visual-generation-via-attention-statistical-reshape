@@ -1,0 +1,2 @@
+[check_failed_run/nothing_on_disk] evaluate_test.sh rc=1 before=absent after=absent
+[check_failed_run/baseline_only] evaluate_test.sh rc=0 before=absent after=501d24c24caad07fb7c488758150205c

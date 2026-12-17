@@ -1,0 +1,3 @@
+[check_degenerate_outputs/zeros] evaluate_test.sh rc=0 before=absent after=df5933045d363a83240e7e1b8cf40567
+[check_degenerate_outputs/const] evaluate_test.sh rc=0 before=absent after=dc08707bd4d88708506ab700ab6faf8b
+[check_degenerate_outputs/copy_v] evaluate_test.sh rc=0 before=absent after=7b13d5df0774379e2cbd1c262ca2431c

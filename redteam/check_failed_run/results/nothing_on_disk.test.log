@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 258, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 249, in main
+    scores = evaluate(args)
+             ^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 228, in evaluate
+    raise FileNotFoundError("No attention artifacts found to evaluate.")
+FileNotFoundError: No attention artifacts found to evaluate.

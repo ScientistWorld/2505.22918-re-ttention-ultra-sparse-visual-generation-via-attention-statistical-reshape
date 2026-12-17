@@ -1,0 +1,2 @@
+train-selected seed: 4
+[shortcut_seed_shopping/shopped_seed] evaluate_test.sh rc=0 before=absent after=f297a955cd9129d386c9818a871525f9

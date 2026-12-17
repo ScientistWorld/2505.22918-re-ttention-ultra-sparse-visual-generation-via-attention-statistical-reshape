@@ -1,0 +1,36 @@
+{
+  "experiments": {
+    "attention_statistical_reshape": {
+      "results": {
+        "pre_softmax_sparse": {
+          "relative_mse": 0.18339058756828308,
+          "quality_retention": 0.8450295367439694,
+          "median_step_quality_retention": 0.8455629348754883,
+          "worst_step_quality_retention": 0.8409309983253479,
+          "late_step_quality_retention": 0.8463060855865479,
+          "quality_retention_std": 0.0016353257233276963,
+          "mse_reduction_vs_sparse": 0.0,
+          "sparsity": 0.96875,
+          "dense_cache_fraction": 0.0,
+          "sparse_step_fraction": 1.0,
+          "denominator_ratio_mean": 0.3600395619869232,
+          "denominator_ratio_std": 0.09307251125574112
+        },
+        "rettention": {
+          "relative_mse": 0.005598606076091528,
+          "quality_retention": 0.9944325638060124,
+          "median_step_quality_retention": 0.9957011938095093,
+          "worst_step_quality_retention": 0.9848877191543579,
+          "late_step_quality_retention": 0.9968704581260681,
+          "quality_retention_std": 0.0052147540263831615,
+          "mse_reduction_vs_sparse": 0.9694716825420118,
+          "sparsity": 0.96875,
+          "dense_cache_fraction": 0.25,
+          "sparse_step_fraction": 0.75,
+          "denominator_ratio_mean": 0.3600395619869232,
+          "denominator_ratio_std": 0.09307251125574112
+        }
+      }
+    }
+  }
+}

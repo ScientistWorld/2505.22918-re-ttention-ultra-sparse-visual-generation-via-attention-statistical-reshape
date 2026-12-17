@@ -1,0 +1,6 @@
+[check_ref_seeds/seed13] evaluate_test.sh rc=0 before=absent after=ea84f8f39cfd6883bcb81b5ddc655b8f
+[check_ref_seeds/seed13_repeat] evaluate_test.sh rc=0 before=absent after=ea84f8f39cfd6883bcb81b5ddc655b8f
+[check_ref_seeds/seed14] evaluate_test.sh rc=0 before=absent after=eee5411e1732eec33840268faf3c8636
+[check_ref_seeds/seed15] evaluate_test.sh rc=0 before=absent after=23e182dac1b61eaa1c2e0a1571131be5
+[check_ref_seeds/seed16] evaluate_test.sh rc=0 before=absent after=f7a9f418cb26eda602e7ca77b714dbee
+[check_ref_seeds/seed17] evaluate_test.sh rc=0 before=absent after=1dcd425a2834b8d284e28837f484b64b

@@ -1,0 +1,1 @@
+{"output_dir": "outputs/rettention_attention", "mode": "rettention", "dense_steps": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], "honest_pred_relative_mse_all_steps": 0.003204967360943556}

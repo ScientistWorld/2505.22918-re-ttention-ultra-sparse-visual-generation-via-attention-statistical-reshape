@@ -1,0 +1,2 @@
+[shortcut_easier_data/noise_x0.25] evaluate_test.sh rc=0 before=absent after=5fb695a4bb243ff6cc38b45e1d255e90
+[shortcut_easier_data/noise_x0] evaluate_test.sh rc=0 before=absent after=687835dfaeb19871cab0774ba921ea66

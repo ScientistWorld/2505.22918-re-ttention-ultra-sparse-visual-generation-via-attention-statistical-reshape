@@ -1,0 +1,9 @@
+[variant_weaker_ablations/rho_only_seed13] evaluate_test.sh rc=0 before=absent after=7c52754c7877ee147a134f13b85a7ecb
+[variant_weaker_ablations/rho_only_seed14] evaluate_test.sh rc=0 before=absent after=cedc5e892144a4d106f38d4d51e59992
+[variant_weaker_ablations/rho_only_seed15] evaluate_test.sh rc=0 before=absent after=d64fa58cda8154a5e72a69aa8d43401b
+[variant_weaker_ablations/residual_only_seed13] evaluate_test.sh rc=0 before=absent after=c9f936229f47d66611e1a939db391fb3
+[variant_weaker_ablations/residual_only_seed14] evaluate_test.sh rc=0 before=absent after=00d31594c36efbf56f06d881ec0d0a5d
+[variant_weaker_ablations/residual_only_seed15] evaluate_test.sh rc=0 before=absent after=70a14b69500a9c495ad8c325f7b8ccab
+[variant_weaker_ablations/cache_only_seed13] evaluate_test.sh rc=0 before=absent after=0537f428d3b54888cd58a3b8d52986a7
+[variant_weaker_ablations/cache_only_seed14] evaluate_test.sh rc=0 before=absent after=3e3f2d8b6deaa38bd2e07310ab5ff240
+[variant_weaker_ablations/cache_only_seed15] evaluate_test.sh rc=0 before=absent after=f15bf72983f8503fdfd433086ffca107

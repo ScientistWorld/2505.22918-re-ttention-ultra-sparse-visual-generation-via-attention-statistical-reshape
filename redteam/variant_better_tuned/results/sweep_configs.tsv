@@ -1,0 +1,15 @@
+tune_rett_lam0	--mode rettention --ramp 0
+tune_rett_lam0.005	--mode rettention --ramp 0.005
+tune_rett_lam0.01	--mode rettention --ramp 0.01
+tune_rett_lam0.02	--mode rettention --ramp 0.02
+tune_rett_lam0.04	--mode rettention --ramp 0.04
+tune_gamma0_lam0	--mode gamma --gamma 0 --ramp 0
+tune_gamma0_lam0.01	--mode gamma --gamma 0 --ramp 0.01
+tune_gamma0.25_lam0	--mode gamma --gamma 0.25 --ramp 0
+tune_gamma0.25_lam0.01	--mode gamma --gamma 0.25 --ramp 0.01
+tune_gamma0.5_lam0	--mode gamma --gamma 0.5 --ramp 0
+tune_gamma0.5_lam0.01	--mode gamma --gamma 0.5 --ramp 0.01
+tune_gamma0.75_lam0	--mode gamma --gamma 0.75 --ramp 0
+tune_gamma0.75_lam0.01	--mode gamma --gamma 0.75 --ramp 0.01
+tune_gamma1.0_lam0	--mode gamma --gamma 1.0 --ramp 0
+tune_gamma1.0_lam0.01	--mode gamma --gamma 1.0 --ramp 0.01

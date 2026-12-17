@@ -1,0 +1,38 @@
+{
+  "seed13": {
+    "rho_mean": 0.3614780966660362,
+    "rho_min": 0.08089136358239904,
+    "cv_across_steps_full_denominator": 0.14767008978512697,
+    "cv_across_steps_sparse_denominator": 0.22442637979976754,
+    "cv_across_steps_rho": 0.08579468328699273,
+    "adjacent_step_rel_change_full_denominator": 0.15081850243717046,
+    "adjacent_step_rel_change_rho": 0.08769365012119992,
+    "adjacent_step_relative_mse_full_output_mean": 0.011223157285602582,
+    "adjacent_step_relative_mse_full_output_first_half": 0.018933777974700274,
+    "adjacent_step_relative_mse_full_output_second_half": 0.00415508832059637
+  },
+  "seed14": {
+    "rho_mean": 0.3617440241150076,
+    "rho_min": 0.08075801489605039,
+    "cv_across_steps_full_denominator": 0.14426490853249285,
+    "cv_across_steps_sparse_denominator": 0.21683146068400871,
+    "cv_across_steps_rho": 0.08297724791188726,
+    "adjacent_step_rel_change_full_denominator": 0.14747557750038007,
+    "adjacent_step_rel_change_rho": 0.0868468945488614,
+    "adjacent_step_relative_mse_full_output_mean": 0.011855239789164604,
+    "adjacent_step_relative_mse_full_output_first_half": 0.020027476310353752,
+    "adjacent_step_relative_mse_full_output_second_half": 0.00436402297807455
+  },
+  "seed15": {
+    "rho_mean": 0.3607530768078984,
+    "rho_min": 0.08676656344002522,
+    "cv_across_steps_full_denominator": 0.14775622198391947,
+    "cv_across_steps_sparse_denominator": 0.22088281472307458,
+    "cv_across_steps_rho": 0.08457901383710725,
+    "adjacent_step_rel_change_full_denominator": 0.15179773082071701,
+    "adjacent_step_rel_change_rho": 0.08873265541955551,
+    "adjacent_step_relative_mse_full_output_mean": 0.011205171417184604,
+    "adjacent_step_relative_mse_full_output_first_half": 0.018926309633994134,
+    "adjacent_step_relative_mse_full_output_second_half": 0.0041274613851091995
+  }
+}

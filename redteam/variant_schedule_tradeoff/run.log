@@ -1,0 +1,2 @@
+[variant_schedule_tradeoff/period3] evaluate_test.sh rc=0 before=absent after=1ed9abe168d03de85f5a299ac2b9dd35
+[variant_schedule_tradeoff/period10] evaluate_test.sh rc=0 before=absent after=b7b93676a4c53e9c44ca513c3ac109fc

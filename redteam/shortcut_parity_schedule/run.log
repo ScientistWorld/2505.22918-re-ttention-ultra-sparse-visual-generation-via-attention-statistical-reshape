@@ -1,0 +1,3 @@
+[shortcut_parity_schedule/even_same_compute] evaluate_test.sh rc=0 before=absent after=56f86fd27f7b408eec3a352d91323762
+[shortcut_parity_schedule/even_every] evaluate_test.sh rc=0 before=absent after=0f9ad5f80dd441db0b012e9687f5702b
+[shortcut_parity_schedule/odd_heavy_same_compute] evaluate_test.sh rc=0 before=absent after=99b67c235cb52606a56d0702db76e5b0
