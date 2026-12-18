@@ -1,7 +1,8 @@
 #!/bin/bash
-# Job for the hardening iteration: create the frozen DiT (GPU, once), pin its
-# hash, check numpy/torch parity, build and score the reference method and the
-# baselines on train and hidden test, then run the audit probes.
+# Job for the hardening iteration: create the frozen DiTs (GPU, once each: the
+# visible model in eval/model/ and the hidden test model in eval/test/model/),
+# pin their hashes, check numpy/torch parity, build and score the reference
+# method and the baselines on train and hidden test, then run the audit probes.
 set -euo pipefail
 
 cd /home/user
@@ -9,6 +10,7 @@ export PYTHONPATH=/home/user
 mkdir -p logs redteam/hardened/results
 R=redteam/hardened/results
 stamp() { echo "[$(date +%T)] $*" | tee -a $R/timeline.txt; }
+: > $R/timeline.txt
 stamp "job start; cpus=$(python -c 'import os; print(len(os.sched_getaffinity(0)))')"
 
 # 1. Frozen model (evaluation asset): trained once, then pinned by SHA-256.
@@ -17,6 +19,10 @@ if [ ! -f eval/model/dit_cifar10.npz ]; then
   python eval/model/train_dit.py 2>&1 | tee logs/train_dit_stdout.log
 fi
 python eval/model/stamp_weights_hash.py
+if [ ! -f eval/test/model/dit_cifar10_test.npz ]; then
+  stamp "training hidden test model"
+fi
+python eval/test/build_test_model.py 2>&1 | tee logs/train_test_model_stdout.log
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 stamp "parity check"
 python redteam/hardened/parity_and_stats.py --parity-only

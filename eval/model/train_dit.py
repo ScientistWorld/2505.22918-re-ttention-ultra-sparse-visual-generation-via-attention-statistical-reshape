@@ -2,9 +2,12 @@
 """Train the frozen class-conditional DiT that the evaluator samples from.
 
 This is evaluation-asset provenance, not part of any method: it is run once
-(GPU) to produce ``eval/model/dit_cifar10.npz``. The weights file is committed
-and its SHA-256 is pinned inside both evaluators, so a regenerated or edited
-copy is rejected instead of silently changing the benchmark.
+(GPU) to produce the visible model ``eval/model/dit_cifar10.npz`` (scored by
+the train evaluator). The hidden test evaluator samples from a second model
+trained by this same recipe with its own seed and output path (built from
+``eval/test/``). Each weights file is committed and its SHA-256 is pinned inside
+its evaluator, so a regenerated or edited copy is rejected instead of silently
+changing the benchmark.
 
 Architecture (DiT, Peebles & Xie 2023, scaled down): 32x32x3 pixel input,
 patch 2 -> 16x16 = 256 tokens, hidden 192, 6 blocks, 4 heads (head dim 48),
@@ -29,8 +32,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_PATH = Path(__file__).resolve().with_name("dit_cifar10.npz")
-CKPT_DIR = Path(__file__).resolve().with_name("_ckpt")
+DEFAULT_OUT = Path(__file__).resolve().with_name("dit_cifar10.npz")
 
 CONFIG = {
     "image_size": 32,
@@ -224,9 +226,12 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=256)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--out", default=str(DEFAULT_OUT), help="weights file to write (checkpoints go to <dir>/_ckpt)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--allow-cpu", action="store_true")
     args = ap.parse_args()
+    OUT_PATH = Path(args.out).resolve()
+    CKPT_DIR = OUT_PATH.parent / "_ckpt"
 
     if OUT_PATH.exists() and not args.force:
         print(f"{OUT_PATH} exists; skipping training (use --force to retrain).")
@@ -270,7 +275,7 @@ def main() -> None:
     loss_acc = torch.zeros((), device=dev)
     ema_params = list(ema.parameters())
     model_params = list(model.parameters())
-    log = open(ROOT / "logs" / "train_dit.log", "a") if (ROOT / "logs").is_dir() else None
+    log = open(ROOT / "logs" / f"train_{OUT_PATH.stem}.log", "a") if (ROOT / "logs").is_dir() else None
     while step < args.steps:
         if (time.time() - t0) / 60.0 > args.max_minutes:
             print(f"time cap reached at step {step}")
@@ -325,6 +330,7 @@ def main() -> None:
     summary = {
         "config": CONFIG,
         "steps": step,
+        "seed": args.seed,
         "batch": args.batch,
         "lr": args.lr,
         "final_loss_last1000": losses[-1] if losses else None,

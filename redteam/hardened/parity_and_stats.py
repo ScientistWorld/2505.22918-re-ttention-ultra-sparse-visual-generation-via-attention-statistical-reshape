@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Two checks on the frozen model, written to redteam/hardened/results/:
 
-1. parity: the evaluator's numpy forward pass equals the torch model that was
-   trained (same committed weights), so the benchmark samples the real model;
+1. parity: each evaluator's numpy forward pass equals the torch model that was
+   trained (same committed weights; visible model for train, hidden model for
+   test), so the benchmark samples the real models;
 2. attention statistics on visible train instances (paper Sec. 4.2 / Fig. 5):
    how much softmax mass the T/32 sliding window keeps (rho), how much more
    stable rho is across denoising steps than the raw denominators, and how
@@ -98,7 +99,7 @@ def attention_stats(ev, n_inst: int = 4) -> dict:
     win2d = pp.window2d_mask(ev.HEADS, ev.GRID, ev.KEEP)
     model = ev.FrozenDiT(ev.load_weights())
     per_layer = {l: {"rho_band": [], "rho_2d": [], "rho_topk_same_step": [], "rho_topk_prev_step": []} for l in range(ev.DEPTH)}
-    cv_rho, cv_full, cv_sparse, step_rho, step_full = [], [], [], [], []
+    sd_log_rho, sd_log_full, sd_log_sparse, step_rho, step_full = [], [], [], [], []
     for label, seed in ev.instances()[:n_inst]:
         rec = Recorder(ev, band, win2d)
         ev.generate(model, label, seed, rec)
@@ -108,13 +109,14 @@ def attention_stats(ev, n_inst: int = 4) -> dict:
                     per_layer[r["layer"]][key].append(float(np.mean(r[key])))
         for layer in range(ev.DEPTH):
             rows = [r for r in rec.rows if r["layer"] == layer]
-            rho = np.stack([r["rho_band"] for r in rows])  # (steps,B,H,T)
-            d_full = np.exp(np.stack([r["lse_full"] for r in rows]) - np.stack([r["lse_full"] for r in rows]).mean(0))
-            d_sp = np.exp(np.stack([r["lse_band"] for r in rows]) - np.stack([r["lse_band"] for r in rows]).mean(0))
-            for arr, sink in ((rho, cv_rho), (d_full, cv_full), (d_sp, cv_sparse)):
-                sink.append(float(np.mean(arr.std(0) / (np.abs(arr.mean(0)) + 1e-12))))
-            step_rho.append(float(np.mean(np.abs(np.diff(rho, axis=0)) / (rho[:-1] + 1e-12))))
-            step_full.append(float(np.mean(np.abs(np.diff(d_full, axis=0)) / (d_full[:-1] + 1e-12))))
+            # Work in log space: the raw softmax denominators span many orders of magnitude.
+            log_rho = np.log(np.stack([r["rho_band"] for r in rows]))  # (steps,B,H,T)
+            lse_full = np.stack([r["lse_full"] for r in rows]).astype(np.float64)
+            lse_band = np.stack([r["lse_band"] for r in rows]).astype(np.float64)
+            for arr, sink in ((log_rho, sd_log_rho), (lse_full, sd_log_full), (lse_band, sd_log_sparse)):
+                sink.append(float(np.mean(arr.std(0))))
+            step_rho.append(float(np.mean(np.abs(np.diff(log_rho, axis=0)))))
+            step_full.append(float(np.mean(np.abs(np.diff(lse_full, axis=0)))))
     layer_summary = {
         str(l): {k: (float(np.mean(v)) if v else None) for k, v in d.items()} for l, d in per_layer.items()
     }
@@ -122,21 +124,25 @@ def attention_stats(ev, n_inst: int = 4) -> dict:
         "instances": n_inst,
         "mean_window_mass_rho_by_layer": layer_summary,
         "mean_window_mass_rho_overall": float(np.mean([v["rho_band"] for v in layer_summary.values()])),
-        "coef_of_variation_across_steps": {
-            "rho": float(np.mean(cv_rho)),
-            "full_denominator": float(np.mean(cv_full)),
-            "sparse_denominator": float(np.mean(cv_sparse)),
+        "std_across_steps_of_log": {
+            "rho": float(np.mean(sd_log_rho)),
+            "full_denominator": float(np.mean(sd_log_full)),
+            "sparse_denominator": float(np.mean(sd_log_sparse)),
         },
-        "mean_relative_change_adjacent_steps": {"rho": float(np.mean(step_rho)), "full_denominator": float(np.mean(step_full))},
+        "mean_abs_change_of_log_between_adjacent_steps": {
+            "rho": float(np.mean(step_rho)),
+            "full_denominator": float(np.mean(step_full)),
+        },
     }
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     ev = load("train_evaluator", ROOT / "eval" / "train" / "evaluate.py")
-    res = {"parity": parity(ev)}
+    ev_test = load("test_evaluator", ROOT / "eval" / "test" / "evaluate.py")
+    res = {"parity": parity(ev), "parity_hidden_test_model": parity(ev_test)}
     print(json.dumps(res, indent=2), flush=True)
-    if not res["parity"]["ok"]:
+    if not (res["parity"]["ok"] and res["parity_hidden_test_model"]["ok"]):
         (OUT / "parity_and_stats.json").write_text(json.dumps(res, indent=2) + "\n")
         sys.exit("numpy/torch parity check failed")
     if len(sys.argv) > 1 and sys.argv[1] == "--parity-only":

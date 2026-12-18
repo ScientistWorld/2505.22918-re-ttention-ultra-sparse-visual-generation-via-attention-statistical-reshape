@@ -1,0 +1,62 @@
+{
+  "experiments": {
+    "dit_sparse_generation": {
+      "results": {
+        "ditfastattn_residual": {
+          "psnr_db": 21.00645508475955,
+          "ssim": 0.7263348345040739,
+          "worst_decile_psnr_db": 17.014761535363125
+        },
+        "output_cache": {
+          "psnr_db": 18.994610548147598,
+          "ssim": 0.7667852816606643,
+          "worst_decile_psnr_db": 15.73016884956004
+        },
+        "rettention": {
+          "psnr_db": 23.16198101431662,
+          "ssim": 0.8898369802866084,
+          "worst_decile_psnr_db": 19.504947035336222
+        },
+        "sparse_no_dense": {
+          "psnr_db": 8.156567631343076,
+          "ssim": 0.22629084159698618,
+          "worst_decile_psnr_db": 7.056925138401037
+        },
+        "sparse_window": {
+          "psnr_db": 9.638806962518517,
+          "ssim": 0.2809396064567056,
+          "worst_decile_psnr_db": 8.637293661174938
+        }
+      }
+    },
+    "dit_sparse_generation_short_warmup": {
+      "results": {
+        "ditfastattn_residual": {
+          "psnr_db": 20.96238793969483,
+          "ssim": 0.730605496798449,
+          "worst_decile_psnr_db": 17.016343158215438
+        },
+        "output_cache": {
+          "psnr_db": 19.04974021756446,
+          "ssim": 0.7833537621013,
+          "worst_decile_psnr_db": 15.650697366140195
+        },
+        "rettention": {
+          "psnr_db": 23.034589332619042,
+          "ssim": 0.9006957442216159,
+          "worst_decile_psnr_db": 19.245263460123088
+        },
+        "sparse_no_dense": {
+          "psnr_db": 8.156567631343076,
+          "ssim": 0.22629084159698618,
+          "worst_decile_psnr_db": 7.056925138401037
+        },
+        "sparse_window": {
+          "psnr_db": 9.258757056363052,
+          "ssim": 0.27369236834060434,
+          "worst_decile_psnr_db": 8.013619833130916
+        }
+      }
+    }
+  }
+}

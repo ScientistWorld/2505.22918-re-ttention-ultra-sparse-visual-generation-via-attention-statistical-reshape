@@ -235,3 +235,7 @@ core.[0-9]*
 !eval/model/dit_cifar10.npz
 eval/model/_ckpt/
 eval/model/*.tmp.npz
+# Hidden test model (separately trained, pinned in eval/test/evaluate.py) is committed too.
+!eval/test/model/dit_cifar10_test.npz
+eval/test/model/_ckpt/
+eval/test/model/*.tmp.npz

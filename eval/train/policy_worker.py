@@ -7,6 +7,13 @@ redirected to stderr (the evaluator's per-policy log), so it cannot corrupt
 the channel. The policy only receives what the evaluator sends for each
 attention call.
 
+Before the policy file is loaded, an audit hook (which cannot be removed) is
+installed: from then on this process may not read, list or modify anything
+under the workspace's eval/ directory (the frozen models, instance lists and
+evaluator code), may not open other processes' /proc entries or its own memory,
+and may not start processes, fork, chdir, or create symlinks / hard links.
+Policies keep any state they need in their own submission directory.
+
 Policy interface (a class named in submission.json):
 
     class Policy:
@@ -24,6 +31,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import pathlib
 import struct
 import sys
 import traceback
@@ -80,6 +88,78 @@ def write_message(fh, header: dict, arrays: dict | None = None) -> None:
     fh.flush()
 
 
+_BLOCKED_EVENTS = frozenset(
+    {
+        "subprocess.Popen",
+        "os.system",
+        "os.fork",
+        "os.forkpty",
+        "os.chdir",
+        "os.symlink",
+        "os.link",
+    }
+)
+_BLOCKED_PREFIXES = ("os.exec", "os.spawn", "os.posix_spawn")
+_PATH_EVENTS = frozenset(
+    {
+        "os.listdir",
+        "os.scandir",
+        "os.remove",
+        "os.rename",
+        "os.rmdir",
+        "os.mkdir",
+        "os.chmod",
+        "os.chown",
+        "os.utime",
+        "os.truncate",
+        "shutil.rmtree",
+        "shutil.copyfile",
+        "shutil.copytree",
+        "shutil.move",
+    }
+)
+_PATH_TYPES = (pathlib.PosixPath, pathlib.PurePosixPath)
+
+
+def install_guard(eval_root: str) -> None:
+    """Deny the policy any access to eval/ and any way around that check."""
+    eval_root = os.path.realpath(eval_root)
+    own_pid = str(os.getpid())
+
+    def denied(path) -> bool:
+        if isinstance(path, int):
+            return False
+        if not isinstance(path, (str, bytes)) and type(path) not in _PATH_TYPES:
+            return True  # custom path-like objects could answer differently on a second call
+        full = os.path.realpath(os.fsdecode(path))
+        if full == eval_root or full.startswith(eval_root + os.sep):
+            return True
+        if full.startswith("/proc/"):
+            parts = full.split("/")
+            if len(parts) > 2 and parts[2].isdigit() and parts[2] != own_pid:
+                return True
+            if "mem" in parts or "map_files" in parts:
+                return True
+        return False
+
+    def hook(event: str, args: tuple) -> None:
+        if event == "open":
+            path, mode = args[0], args[1]
+            if mode is None and isinstance(path, (str, bytes)) and not os.path.isabs(os.fsdecode(path)):
+                # os.open with a relative name may be resolved against an arbitrary dir_fd.
+                raise PermissionError(f"policy process: relative os.open({path!r}) is not allowed")
+            if denied(path):
+                raise PermissionError(f"policy process: access to {path!r} is not allowed")
+        elif event in _PATH_EVENTS:
+            for path in args[:2]:
+                if path is not None and denied(path):
+                    raise PermissionError(f"policy process: {event} on {path!r} is not allowed")
+        elif event in _BLOCKED_EVENTS or event.startswith(_BLOCKED_PREFIXES):
+            raise PermissionError(f"policy process: {event} is not allowed")
+
+    sys.addaudithook(hook)
+
+
 def _parse_plan(res) -> tuple[bool, np.ndarray | None]:
     if not isinstance(res, (tuple, list)) or len(res) != 2:
         raise TypeError("plan() must return (mode, mask) with mode 'dense' or 'sparse'")
@@ -94,7 +174,11 @@ def _parse_plan(res) -> tuple[bool, np.ndarray | None]:
     return mode == "dense", mask
 
 
+_GUARDED = False
+
+
 def main() -> None:
+    global _GUARDED
     proto_in = sys.stdin.buffer
     proto_out = os.fdopen(os.dup(1), "wb")
     os.dup2(2, 1)
@@ -116,6 +200,9 @@ def main() -> None:
                 path = Path(header["workdir"]) / header["policy_file"]
                 if str(path.parent) not in sys.path:
                     sys.path.insert(0, str(path.parent))
+                if policy_cls is None and not _GUARDED:
+                    install_guard(os.path.join(ws, "eval"))
+                    _GUARDED = True
                 mspec = importlib.util.spec_from_file_location("submitted_policy", str(path))
                 if mspec is None or mspec.loader is None:
                     raise ImportError(f"cannot load policy file {path}")

@@ -2,8 +2,10 @@
 """Held-out evaluator: runs every submitted sparse-attention policy inside the
 frozen DiT sampler and scores the images it generates.
 
-Everything that is compared against is owned here: the frozen model (weights
-pinned by SHA-256), the hidden test instances (class label + initial noise
+Everything that is compared against is owned here: the frozen model (a DiT
+trained for the hidden test only, kept in eval/test/model/ and pinned by
+SHA-256; the visible model in eval/model/ is a different network of the same
+architecture and recipe), the hidden test instances (class label + initial noise
 seed), the sampler, the dense-call budget, the keys-per-query limit, the
 full-attention reference images (computed only after every policy has
 returned), and the metrics. A submission contributes nothing but a policy
@@ -35,8 +37,8 @@ import numpy as np
 SPLIT = "test"
 EVAL_DIR = Path(__file__).resolve().parent
 WORKSPACE = EVAL_DIR.parents[1]
-WEIGHTS_PATH = WORKSPACE / "eval" / "model" / "dit_cifar10.npz"
-EXPECTED_WEIGHTS_SHA256 = "815874ddbaf0d96782a8f663ca2a35bf44987776ff9107456b08671e59959a41"
+WEIGHTS_PATH = EVAL_DIR / "model" / "dit_cifar10_test.npz"
+EXPECTED_WEIGHTS_SHA256 = "unset: run eval/test/build_test_model.py"
 WORKER = EVAL_DIR / "policy_worker.py"
 
 # ----------------------------------------------------------------------------- fixed protocol

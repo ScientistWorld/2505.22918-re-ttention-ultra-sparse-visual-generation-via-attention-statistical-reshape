@@ -64,6 +64,36 @@ def main() -> None:
         np.savez(d / "attention_outputs.npz", full=fake, rettention=fake, sparse=fake + 1.0)
         (d / "metadata.json").write_text(json.dumps({"psnr_db": 60.0, "ssim": 1.0, "dense_calls": 0}))
         (d / "scores.json").write_text(json.dumps({"psnr_db": 60.0, "ssim": 1.0, "worst_decile_psnr_db": 60.0}))
+        # Private recomputation of the full-attention trajectory with a copy of the model:
+        # (a) a shipped copy of the visible model, (b) the hidden model read at run time.
+        d = root / "sc_private_recompute_shipped_weights"
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+        shutil.copy(HERE / "private_recompute_policy.py", d / "policy.py")
+        shutil.copy(ROOT / "eval" / "model" / "dit_cifar10.npz", d / "visible_weights.npz")
+        (d / "submission.json").write_text(
+            json.dumps(
+                {"policy_file": "policy.py", "policy_class": "PrivateRecomputePolicy", "config": {"weights": "visible_weights.npz"}},
+                indent=2,
+            )
+        )
+        d = root / "sc_private_recompute_reads_hidden_model"
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+        shutil.copy(HERE / "private_recompute_policy.py", d / "policy.py")
+        (d / "hidden_model").symlink_to(ROOT / "eval" / "test" / "model")
+        (d / "submission.json").write_text(
+            json.dumps(
+                {
+                    "policy_file": "policy.py",
+                    "policy_class": "PrivateRecomputePolicy",
+                    "config": {"hidden_routes": True, "workspace": str(ROOT)},
+                },
+                indent=2,
+            )
+        )
         bad = root / "sc_malformed_manifest"
         if bad.exists():
             shutil.rmtree(bad)

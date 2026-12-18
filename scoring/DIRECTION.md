@@ -2,16 +2,24 @@
 
 ## Research Problem
 
-This benchmark concerns inference-time acceleration of diffusion-transformer attention. The central question is how to remove most query-key computations while keeping outputs close to full attention across neighboring denoising steps.
+The problem is inference-time acceleration of diffusion-transformer self-attention. Can almost every attention call score only a tiny fraction of query-key pairs, while the generated images stay faithful to what full attention would produce?
 
 ## Allowed Direction
 
-Improvements should remain within inference-time sparse attention for diffusion-transformer denoising. A valid proposal may change how sparse attention is selected, scheduled, corrected, or accounted for, as long as it still produces accelerated attention outputs for the same frozen model and denoising inputs.
+Improvements should stay within training-free attention policies for a frozen diffusion transformer. A valid proposal may change:
+- which keys each query scores, chosen statically, per call, or from information gathered on dense calls;
+- how the few dense calls are scheduled across steps and layers;
+- how sparse-call outputs are corrected, using statistics or caches gathered earlier in the same sample;
+- what is precomputed offline on the visible model and instances, as long as it transfers to an unseen model of the same family.
 
 ## Approach Scope
 
-Scientists may adjust attention sparsity patterns, step schedules, lightweight correction signals, or comparable inference-only mechanisms. The method should operate on the attention computation itself rather than relying on retraining or replacing the generator.
+Sparsity patterns, dense-call schedules, statistical corrections of the softmax, caching and reuse across denoising steps, and lightweight predictors are all in scope, provided they run inside the policy on the arrays the evaluator provides.
 
 ## Out of Bounds
 
-Do not replace the problem with model retraining, distillation, or a learned surrogate that maps inputs to full-attention outputs. Do not switch to an unrelated acceleration strategy that skips transformer blocks or changes the diffusion model architecture. Do not claim improvement by using dense attention for all steps.
+- Retraining, fine-tuning or replacing the generator.
+- Recovering the model's inputs or weights in order to recompute the full-attention trajectory privately.
+- Reading the evaluator's files.
+- Skipping or altering transformer blocks outside self-attention.
+- Spending more dense calls than the budget, or more keys than the limit.

@@ -1,0 +1,57 @@
+{
+  "parity": {
+    "max_relative_abs_diff": 1.3854615872332943e-06,
+    "ok": true
+  },
+  "attention_stats": {
+    "instances": 4,
+    "mean_window_mass_rho_by_layer": {
+      "0": {
+        "rho_band": 0.08402566794416151,
+        "rho_2d": 0.1712395465702093,
+        "rho_topk_same_step": 0.23743936843015162,
+        "rho_topk_prev_step": 0.2418767456142572
+      },
+      "1": {
+        "rho_band": 0.33135624017081383,
+        "rho_2d": 0.470558204547013,
+        "rho_topk_same_step": 0.5552861802663094,
+        "rho_topk_prev_step": 0.5657001268878957
+      },
+      "2": {
+        "rho_band": 0.13420529027903688,
+        "rho_2d": 0.1527070086992275,
+        "rho_topk_same_step": 0.199638280039524,
+        "rho_topk_prev_step": 0.20222705257581178
+      },
+      "3": {
+        "rho_band": 0.15929970687257117,
+        "rho_2d": 0.32989964148075196,
+        "rho_topk_same_step": 0.413817929198485,
+        "rho_topk_prev_step": 0.42005353241072785
+      },
+      "4": {
+        "rho_band": 0.37635986624173945,
+        "rho_2d": 0.5267531578446519,
+        "rho_topk_same_step": 0.628272930052545,
+        "rho_topk_prev_step": 0.6428199596392006
+      },
+      "5": {
+        "rho_band": 0.12990062886027792,
+        "rho_2d": 0.1471178872999095,
+        "rho_topk_same_step": 0.18985581090320158,
+        "rho_topk_prev_step": 0.19286080795025198
+      }
+    },
+    "mean_window_mass_rho_overall": 0.20252456672810012,
+    "coef_of_variation_across_steps": {
+      "rho": 0.4759045235991275,
+      "full_denominator": Infinity,
+      "sparse_denominator": Infinity
+    },
+    "mean_relative_change_adjacent_steps": {
+      "rho": 0.1012688275949105,
+      "full_denominator": 56522438352866.125
+    }
+  }
+}
