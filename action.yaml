@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Hardening round 2: train the hidden-test DiT (eval/test/model, ~70 min GPU), pin hash, parity on both models; rerun reference calibration, baselines, train+hidden-test scoring; probes incl. private-recompute shortcuts and sandbox routes; summary + validate."
+notes: "Hardened gym: evaluator-owned frozen-DiT harness scoring sandboxed attention policies on a separately trained hidden model; reference Re-ttention 23.19/22.67 dB, better variants +0.8-1.6 dB, all shortcuts fail or score far below; see HARDENING.md."
