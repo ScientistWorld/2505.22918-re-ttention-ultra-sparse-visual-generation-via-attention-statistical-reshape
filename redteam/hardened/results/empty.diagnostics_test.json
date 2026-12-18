@@ -1,0 +1,8 @@
+{
+  "split": "test",
+  "num_instances": 64,
+  "experiments": {
+    "dit_sparse_generation": {},
+    "dit_sparse_generation_short_warmup": {}
+  }
+}

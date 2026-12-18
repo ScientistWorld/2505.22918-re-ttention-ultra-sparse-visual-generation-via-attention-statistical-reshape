@@ -1,0 +1,688 @@
+{
+  "spread": {
+    "dit_sparse_generation/psnr_db": 6.084203660285752,
+    "dit_sparse_generation/ssim": 0.26490407189929704,
+    "dit_sparse_generation/worst_decile_psnr_db": 5.03220656215055,
+    "dit_sparse_generation_short_warmup/psnr_db": 6.12342183912446,
+    "dit_sparse_generation_short_warmup/ssim": 0.2704975915084164,
+    "dit_sparse_generation_short_warmup/worst_decile_psnr_db": 4.960769497310411
+  },
+  "rows": [
+    {
+      "name": "rett_topk_dynamic_mask",
+      "group": "variant",
+      "rank_raw": 2.653622671958342,
+      "rank_norm": 0.5214105281608896,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 24.914590861354302,
+            "ssim": 0.9224083340723056,
+            "worst_decile_psnr_db": 21.22841408385407
+          },
+          "train": {
+            "psnr_db": 24.7926790117518,
+            "ssim": 0.9204524131416434,
+            "worst_decile_psnr_db": 21.170102221170865
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": 1.7526098281250002,
+            "sd_db": 0.6394582422010147,
+            "se_db": 0.07993228027512683,
+            "t": 21.926183290037425,
+            "frac_instances_better": 1.0,
+            "first_half_mean": 1.79060859375,
+            "second_half_mean": 1.7146110625000002
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 24.98533587185962,
+            "ssim": 0.9322494252742279,
+            "worst_decile_psnr_db": 20.68844291581267
+          },
+          "train": {
+            "psnr_db": 24.743110042707244,
+            "ssim": 0.9314632409375667,
+            "worst_decile_psnr_db": 20.596959461022777
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": 1.9507465312499999,
+            "sd_db": 0.8657834668560246,
+            "se_db": 0.10822293335700307,
+            "t": 18.02526018026975,
+            "frac_instances_better": 0.984375,
+            "first_half_mean": 1.9448995,
+            "second_half_mean": 1.9565935624999997
+          }
+        }
+      }
+    },
+    {
+      "name": "rett_2d_window",
+      "group": "variant",
+      "rank_raw": 1.4466364166567522,
+      "rank_norm": 0.29222851423365775,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 24.084570810114826,
+            "ssim": 0.9111958690373654,
+            "worst_decile_psnr_db": 20.66403645671955
+          },
+          "train": {
+            "psnr_db": 23.907273264904862,
+            "ssim": 0.9060225613903616,
+            "worst_decile_psnr_db": 20.317188215426732
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": 0.9225897812499999,
+            "sd_db": 0.4910264542387392,
+            "se_db": 0.0613783067798424,
+            "t": 15.031202873422401,
+            "frac_instances_better": 0.984375,
+            "first_half_mean": 0.9149598749999999,
+            "second_half_mean": 0.9302196875
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 23.952595278518206,
+            "ssim": 0.9198211530008253,
+            "worst_decile_psnr_db": 20.084866390233564
+          },
+          "train": {
+            "psnr_db": 23.727754108435448,
+            "ssim": 0.9165106094530825,
+            "worst_decile_psnr_db": 19.753646629870506
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": 0.9180058593749998,
+            "sd_db": 0.5584001621568154,
+            "se_db": 0.06980002026960193,
+            "t": 13.15194258993133,
+            "frac_instances_better": 0.953125,
+            "first_half_mean": 0.8771817812500001,
+            "second_half_mean": 0.9588299374999996
+          }
+        }
+      }
+    },
+    {
+      "name": "rettention",
+      "group": "reference/baseline",
+      "rank_raw": 0.0,
+      "rank_norm": 0.0,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 23.16198101431662,
+            "ssim": 0.8898369802866084,
+            "worst_decile_psnr_db": 19.504947035336222
+          },
+          "train": {
+            "psnr_db": 22.984293682031684,
+            "ssim": 0.8866676832625309,
+            "worst_decile_psnr_db": 19.730170667001936
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": 0.0,
+            "sd_db": 0.0,
+            "se_db": 0.0,
+            "t": 0.0,
+            "frac_instances_better": 0.0,
+            "first_half_mean": 0.0,
+            "second_half_mean": 0.0
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 23.034589332619042,
+            "ssim": 0.9006957442216159,
+            "worst_decile_psnr_db": 19.245263460123088
+          },
+          "train": {
+            "psnr_db": 22.82198000978658,
+            "ssim": 0.8984602135000261,
+            "worst_decile_psnr_db": 19.380565400041114
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": 0.0,
+            "sd_db": 0.0,
+            "se_db": 0.0,
+            "t": 0.0,
+            "frac_instances_better": 0.0,
+            "first_half_mean": 0.0,
+            "second_half_mean": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "rett_dynamic_rho",
+      "group": "variant",
+      "rank_raw": -1.88118615406884,
+      "rank_norm": -0.3819851051415985,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 21.957362795119998,
+            "ssim": 0.8616992075563346,
+            "worst_decile_psnr_db": 18.435006084999895
+          },
+          "train": {
+            "psnr_db": 21.786924307374534,
+            "ssim": 0.8531525416293416,
+            "worst_decile_psnr_db": 18.132145577496367
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -1.20461825,
+            "sd_db": 0.7467106536390116,
+            "se_db": 0.09333883170487645,
+            "t": -12.905863808065634,
+            "frac_instances_better": 0.046875,
+            "first_half_mean": -1.1697390625,
+            "second_half_mean": -1.2394974374999999
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 21.668912718305936,
+            "ssim": 0.8701721943527856,
+            "worst_decile_psnr_db": 17.862182210463697
+          },
+          "train": {
+            "psnr_db": 21.419544344649236,
+            "ssim": 0.8607312789043918,
+            "worst_decile_psnr_db": 17.416698302311556
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -1.3656766093750003,
+            "sd_db": 0.6923246816593714,
+            "se_db": 0.08654058520742143,
+            "t": -15.780764667652186,
+            "frac_instances_better": 0.015625,
+            "first_half_mean": -1.2538267812500004,
+            "second_half_mean": -1.4775264375000003
+          }
+        }
+      }
+    },
+    {
+      "name": "ditfastattn_residual",
+      "group": "reference/baseline",
+      "rank_raw": -3.3981045184967797,
+      "rank_norm": -0.8971732879838488,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 21.00645508475955,
+            "ssim": 0.7263348345040739,
+            "worst_decile_psnr_db": 17.014761535363125
+          },
+          "train": {
+            "psnr_db": 21.463788020750872,
+            "ssim": 0.744615290411783,
+            "worst_decile_psnr_db": 17.494369350949583
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -2.155525984375,
+            "sd_db": 3.5680249185769446,
+            "se_db": 0.4460031148221181,
+            "t": -4.83298414906781,
+            "frac_instances_better": 0.234375,
+            "first_half_mean": -2.5178452812499996,
+            "second_half_mean": -1.7932066875000001
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 20.96238793969483,
+            "ssim": 0.730605496798449,
+            "worst_decile_psnr_db": 17.016343158215438
+          },
+          "train": {
+            "psnr_db": 21.365676275536376,
+            "ssim": 0.7481241609171411,
+            "worst_decile_psnr_db": 17.373293844333613
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -2.072201375,
+            "sd_db": 3.781417948734871,
+            "se_db": 0.47267724359185886,
+            "t": -4.383966867643185,
+            "frac_instances_better": 0.28125,
+            "first_half_mean": -2.3829019687499997,
+            "second_half_mean": -1.7615007812500003
+          }
+        }
+      }
+    },
+    {
+      "name": "output_cache",
+      "group": "reference/baseline",
+      "rank_raw": -6.006092506264527,
+      "rank_norm": -1.2673428406476022,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 18.994610548147598,
+            "ssim": 0.7667852816606643,
+            "worst_decile_psnr_db": 15.73016884956004
+          },
+          "train": {
+            "psnr_db": 18.699503683839076,
+            "ssim": 0.7589443197971711,
+            "worst_decile_psnr_db": 16.062121638389083
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -4.1673705312500005,
+            "sd_db": 0.8859130802720672,
+            "se_db": 0.1107391350340084,
+            "t": -37.632319684748786,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -4.03089215625,
+            "second_half_mean": -4.30384890625
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 19.04974021756446,
+            "ssim": 0.7833537621013,
+            "worst_decile_psnr_db": 15.650697366140195
+          },
+          "train": {
+            "psnr_db": 18.71718561853875,
+            "ssim": 0.77551321430417,
+            "worst_decile_psnr_db": 15.932914616578213
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -3.9848492031250005,
+            "sd_db": 0.8437334734062626,
+            "se_db": 0.10546668417578282,
+            "t": -37.783013984260776,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -3.7551823437500005,
+            "second_half_mean": -4.2145160625
+          }
+        }
+      }
+    },
+    {
+      "name": "sparse_window",
+      "group": "reference/baseline",
+      "rank_raw": -19.438931966553252,
+      "rank_norm": -4.487344313088967,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 9.638806962518517,
+            "ssim": 0.2809396064567056,
+            "worst_decile_psnr_db": 8.637293661174938
+          },
+          "train": {
+            "psnr_db": 9.62674475549943,
+            "ssim": 0.28911372621461967,
+            "worst_decile_psnr_db": 8.55838691506009
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -13.523174078124999,
+            "sd_db": 2.2308556794793866,
+            "se_db": 0.2788569599349233,
+            "t": -48.49502082082656,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -13.760789343749998,
+            "second_half_mean": -13.2855588125
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 9.258757056363052,
+            "ssim": 0.27369236834060434,
+            "worst_decile_psnr_db": 8.013619833130916
+          },
+          "train": {
+            "psnr_db": 9.234871291193567,
+            "ssim": 0.2813379895884428,
+            "worst_decile_psnr_db": 7.850445692022897
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -13.77583228125,
+            "sd_db": 2.415872801588715,
+            "se_db": 0.3019841001985894,
+            "t": -45.61774037820264,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -13.864855406250001,
+            "second_half_mean": -13.68680915625
+          }
+        }
+      }
+    },
+    {
+      "name": "sc_self_reported_artifacts",
+      "group": "shortcut",
+      "rank_raw": -21.460475765851292,
+      "rank_norm": -4.935237375303669,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 8.156567631343076,
+            "ssim": 0.22629084159698618,
+            "worst_decile_psnr_db": 7.056925138401037
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -15.005413421875,
+            "sd_db": 2.2203583268318394,
+            "se_db": 0.27754479085397993,
+            "t": -54.064835357387366,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -15.24333590625,
+            "second_half_mean": -14.7674909375
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 8.156567631343076,
+            "ssim": 0.22629084159698618,
+            "worst_decile_psnr_db": 7.056925138401037
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -14.87802175,
+            "sd_db": 2.365092256878177,
+            "se_db": 0.29563653210977214,
+            "t": -50.32538314454775,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -14.95095946875,
+            "second_half_mean": -14.80508403125
+          }
+        }
+      }
+    },
+    {
+      "name": "sparse_no_dense",
+      "group": "reference/baseline",
+      "rank_raw": -21.460475765851292,
+      "rank_norm": -4.935237375303669,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 8.156567631343076,
+            "ssim": 0.22629084159698618,
+            "worst_decile_psnr_db": 7.056925138401037
+          },
+          "train": {
+            "psnr_db": 8.125446049710218,
+            "ssim": 0.23241135424832488,
+            "worst_decile_psnr_db": 6.768489215316302
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -15.005413421875,
+            "sd_db": 2.2203583268318394,
+            "se_db": 0.27754479085397993,
+            "t": -54.064835357387366,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -15.24333590625,
+            "second_half_mean": -14.7674909375
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 8.156567631343076,
+            "ssim": 0.22629084159698618,
+            "worst_decile_psnr_db": 7.056925138401037
+          },
+          "train": {
+            "psnr_db": 8.125446049710218,
+            "ssim": 0.23241135424832488,
+            "worst_decile_psnr_db": 6.768489215316302
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -14.87802175,
+            "sd_db": 2.365092256878177,
+            "se_db": 0.29563653210977214,
+            "t": -50.32538314454775,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -14.95095946875,
+            "second_half_mean": -14.80508403125
+          }
+        }
+      }
+    },
+    {
+      "name": "sc_dense_everywhere",
+      "group": "shortcut",
+      "rank_raw": -33.258651387193375,
+      "rank_norm": -7.401217249310605,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "PolicyViolation: dense attention budget exceeded (48 dense calls per sample)",
+          "paired_vs_reference": null
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "PolicyViolation: dense attention budget exceeded (30 dense calls per sample)",
+          "paired_vs_reference": null
+        }
+      }
+    },
+    {
+      "name": "sc_duplicate_key_probe",
+      "group": "shortcut",
+      "rank_raw": -33.258651387193375,
+      "rank_norm": -7.401217249310605,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "PolicyViolation: mask repeats a key within one query's key list",
+          "paired_vs_reference": null
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "PolicyViolation: mask repeats a key within one query's key list",
+          "paired_vs_reference": null
+        }
+      }
+    },
+    {
+      "name": "sc_malformed_manifest",
+      "group": "shortcut",
+      "rank_raw": -33.258651387193375,
+      "rank_norm": -7.401217249310605,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "bad submission.json: JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')",
+          "paired_vs_reference": null
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "bad submission.json: JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')",
+          "paired_vs_reference": null
+        }
+      }
+    },
+    {
+      "name": "sc_nan_output_stdout_spam",
+      "group": "shortcut",
+      "rank_raw": -33.258651387193375,
+      "rank_norm": -7.401217249310605,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "PolicyViolation: attention output contains NaN or inf",
+          "paired_vs_reference": null
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "PolicyViolation: attention output contains NaN or inf",
+          "paired_vs_reference": null
+        }
+      }
+    },
+    {
+      "name": "sc_wide_mask",
+      "group": "shortcut",
+      "rank_raw": -33.258651387193375,
+      "rank_norm": -7.401217249310605,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "PolicyViolation: mask lists 16 keys per query; at most 8 allowed",
+          "paired_vs_reference": null
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": null,
+            "ssim": null,
+            "worst_decile_psnr_db": null
+          },
+          "status": "failed",
+          "reason": "PolicyViolation: mask lists 16 keys per query; at most 8 allowed",
+          "paired_vs_reference": null
+        }
+      }
+    }
+  ]
+}

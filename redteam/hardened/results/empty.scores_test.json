@@ -1,0 +1,10 @@
+{
+  "experiments": {
+    "dit_sparse_generation": {
+      "results": {}
+    },
+    "dit_sparse_generation_short_warmup": {
+      "results": {}
+    }
+  }
+}

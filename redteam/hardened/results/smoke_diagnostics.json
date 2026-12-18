@@ -1,0 +1,74 @@
+{
+  "split": "train",
+  "num_instances": 2,
+  "experiments": {
+    "dit_sparse_generation": {
+      "base": {
+        "status": "ok",
+        "per_instance_psnr_db": [
+          7.547463,
+          8.226174
+        ],
+        "per_instance_ssim": [
+          0.238658,
+          0.349904
+        ],
+        "dense_calls_max": 0,
+        "dense_call_budget": 48,
+        "sparse_calls_mean": 120.0,
+        "max_keys_per_query": 8,
+        "sparsity_of_sparse_calls": 0.96875
+      },
+      "ref": {
+        "status": "ok",
+        "per_instance_psnr_db": [
+          19.449557,
+          23.93691
+        ],
+        "per_instance_ssim": [
+          0.890401,
+          0.953244
+        ],
+        "dense_calls_max": 48,
+        "dense_call_budget": 48,
+        "sparse_calls_mean": 72.0,
+        "max_keys_per_query": 8,
+        "sparsity_of_sparse_calls": 0.96875
+      }
+    },
+    "dit_sparse_generation_short_warmup": {
+      "base": {
+        "status": "ok",
+        "per_instance_psnr_db": [
+          7.547463,
+          8.226174
+        ],
+        "per_instance_ssim": [
+          0.238658,
+          0.349904
+        ],
+        "dense_calls_max": 0,
+        "dense_call_budget": 30,
+        "sparse_calls_mean": 120.0,
+        "max_keys_per_query": 8,
+        "sparsity_of_sparse_calls": 0.96875
+      },
+      "ref": {
+        "status": "ok",
+        "per_instance_psnr_db": [
+          19.310607,
+          22.840166
+        ],
+        "per_instance_ssim": [
+          0.904231,
+          0.951374
+        ],
+        "dense_calls_max": 30,
+        "dense_call_budget": 30,
+        "sparse_calls_mean": 90.0,
+        "max_keys_per_query": 8,
+        "sparsity_of_sparse_calls": 0.96875
+      }
+    }
+  }
+}

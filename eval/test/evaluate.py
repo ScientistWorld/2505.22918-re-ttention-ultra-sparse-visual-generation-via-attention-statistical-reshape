@@ -36,7 +36,7 @@ SPLIT = "test"
 EVAL_DIR = Path(__file__).resolve().parent
 WORKSPACE = EVAL_DIR.parents[1]
 WEIGHTS_PATH = WORKSPACE / "eval" / "model" / "dit_cifar10.npz"
-EXPECTED_WEIGHTS_SHA256 = "__WEIGHTS_SHA256__"
+EXPECTED_WEIGHTS_SHA256 = "815874ddbaf0d96782a8f663ca2a35bf44987776ff9107456b08671e59959a41"
 WORKER = EVAL_DIR / "policy_worker.py"
 
 # ----------------------------------------------------------------------------- fixed protocol

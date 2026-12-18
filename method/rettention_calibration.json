@@ -1,0 +1,34 @@
+{
+  "lambda_grid": [
+    0.0,
+    0.01,
+    0.02,
+    0.04
+  ],
+  "train_psnr_db_by_lambda": {
+    "dit_sparse_generation": {
+      "0": 20.214096519881092,
+      "0.01": 20.85506866478915,
+      "0.02": 21.53110489183785,
+      "0.04": 22.984293682031684
+    },
+    "dit_sparse_generation_short_warmup": {
+      "0": 20.12316577129833,
+      "0.01": 20.747936559997374,
+      "0.02": 21.409851573039454,
+      "0.04": 22.82198000978658
+    }
+  },
+  "chosen": {
+    "dit_sparse_generation": {
+      "warmup": 5,
+      "period": 5,
+      "ramp": 0.04
+    },
+    "dit_sparse_generation_short_warmup": {
+      "warmup": 1,
+      "period": 5,
+      "ramp": 0.04
+    }
+  }
+}

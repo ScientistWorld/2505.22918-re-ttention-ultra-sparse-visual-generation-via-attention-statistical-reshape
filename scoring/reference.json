@@ -23,8 +23,35 @@
         }
       },
       "results": {
+        "ditfastattn_residual": {
+          "type": "baseline",
+          "psnr_db": 21.006455,
+          "ssim": 0.726335,
+          "worst_decile_psnr_db": 17.014762
+        },
+        "output_cache": {
+          "type": "baseline",
+          "psnr_db": 18.994611,
+          "ssim": 0.766785,
+          "worst_decile_psnr_db": 15.730169
+        },
         "rettention": {
-          "type": "proposed"
+          "type": "proposed",
+          "psnr_db": 23.161981,
+          "ssim": 0.889837,
+          "worst_decile_psnr_db": 19.504947
+        },
+        "sparse_no_dense": {
+          "type": "baseline",
+          "psnr_db": 8.156568,
+          "ssim": 0.226291,
+          "worst_decile_psnr_db": 7.056925
+        },
+        "sparse_window": {
+          "type": "baseline",
+          "psnr_db": 9.638807,
+          "ssim": 0.28094,
+          "worst_decile_psnr_db": 8.637294
         }
       }
     },
@@ -51,8 +78,35 @@
         }
       },
       "results": {
+        "ditfastattn_residual": {
+          "type": "baseline",
+          "psnr_db": 20.962388,
+          "ssim": 0.730605,
+          "worst_decile_psnr_db": 17.016343
+        },
+        "output_cache": {
+          "type": "baseline",
+          "psnr_db": 19.04974,
+          "ssim": 0.783354,
+          "worst_decile_psnr_db": 15.650697
+        },
         "rettention": {
-          "type": "proposed"
+          "type": "proposed",
+          "psnr_db": 23.034589,
+          "ssim": 0.900696,
+          "worst_decile_psnr_db": 19.245263
+        },
+        "sparse_no_dense": {
+          "type": "baseline",
+          "psnr_db": 8.156568,
+          "ssim": 0.226291,
+          "worst_decile_psnr_db": 7.056925
+        },
+        "sparse_window": {
+          "type": "baseline",
+          "psnr_db": 9.258757,
+          "ssim": 0.273692,
+          "worst_decile_psnr_db": 8.01362
         }
       }
     }
@@ -60,51 +114,281 @@
   "_paper_reported": {
     "note": "Numbers reported in the paper (arXiv 2505.22918). Different models, data and resolution from this gym; kept for reference only, never used as targets.",
     "table1_cogvideox_2b_vs_full_attention": {
-      "columns": ["sparsity", "psnr_db", "ssim", "lpips", "vbench_image_quality", "vbench_subject_consistency"],
-      "full_attention": [0.0, null, null, null, 0.6572, 0.9497],
-      "svg_87.5": [0.875, 14.48, 0.548, 0.501, 0.5448, 0.8926],
-      "svg_96.9": [0.969, 10.50, 0.418, 0.898, 0.5182, 0.9673],
-      "minference_87.5": [0.875, 14.99, 0.558, 0.480, 0.5378, 0.8371],
-      "minference_96.9": [0.969, 9.25, 0.325, 0.818, 0.3436, 0.7584],
-      "ditfastattn_96.9": [0.969, 27.93, 0.865, 0.098, 0.6486, 0.9432],
-      "rettention_96.9": [0.969, 27.96, 0.894, 0.059, 0.6487, 0.9480]
+      "columns": [
+        "sparsity",
+        "psnr_db",
+        "ssim",
+        "lpips",
+        "vbench_image_quality",
+        "vbench_subject_consistency"
+      ],
+      "full_attention": [
+        0.0,
+        null,
+        null,
+        null,
+        0.6572,
+        0.9497
+      ],
+      "svg_87.5": [
+        0.875,
+        14.48,
+        0.548,
+        0.501,
+        0.5448,
+        0.8926
+      ],
+      "svg_96.9": [
+        0.969,
+        10.5,
+        0.418,
+        0.898,
+        0.5182,
+        0.9673
+      ],
+      "minference_87.5": [
+        0.875,
+        14.99,
+        0.558,
+        0.48,
+        0.5378,
+        0.8371
+      ],
+      "minference_96.9": [
+        0.969,
+        9.25,
+        0.325,
+        0.818,
+        0.3436,
+        0.7584
+      ],
+      "ditfastattn_96.9": [
+        0.969,
+        27.93,
+        0.865,
+        0.098,
+        0.6486,
+        0.9432
+      ],
+      "rettention_96.9": [
+        0.969,
+        27.96,
+        0.894,
+        0.059,
+        0.6487,
+        0.948
+      ]
     },
     "table2_t2i": {
-      "columns": ["sparsity", "geneval", "hpsv2", "lpips_vs_full", "image_reward", "clip"],
+      "columns": [
+        "sparsity",
+        "geneval",
+        "hpsv2",
+        "lpips_vs_full",
+        "image_reward",
+        "clip"
+      ],
       "pixart_alpha": {
-        "full_attention": [0.0, 0.480, 30.79, null, 0.864, 31.28],
-        "svg_75.0": [0.75, 0.368, 25.24, 0.655, -0.141, 29.43],
-        "minference_75.0": [0.75, 0.433, 28.04, 0.458, 0.549, 30.93],
-        "ditfastattn_93.8": [0.938, 0.431, 27.26, 0.506, 0.688, 30.72],
-        "ditfastattn_96.9": [0.969, 0.364, 26.71, 0.590, 0.314, 29.63],
-        "rettention_93.8": [0.938, 0.456, 28.29, 0.354, 0.688, 31.21],
-        "rettention_96.9": [0.969, 0.448, 27.57, 0.372, 0.646, 31.20]
+        "full_attention": [
+          0.0,
+          0.48,
+          30.79,
+          null,
+          0.864,
+          31.28
+        ],
+        "svg_75.0": [
+          0.75,
+          0.368,
+          25.24,
+          0.655,
+          -0.141,
+          29.43
+        ],
+        "minference_75.0": [
+          0.75,
+          0.433,
+          28.04,
+          0.458,
+          0.549,
+          30.93
+        ],
+        "ditfastattn_93.8": [
+          0.938,
+          0.431,
+          27.26,
+          0.506,
+          0.688,
+          30.72
+        ],
+        "ditfastattn_96.9": [
+          0.969,
+          0.364,
+          26.71,
+          0.59,
+          0.314,
+          29.63
+        ],
+        "rettention_93.8": [
+          0.938,
+          0.456,
+          28.29,
+          0.354,
+          0.688,
+          31.21
+        ],
+        "rettention_96.9": [
+          0.969,
+          0.448,
+          27.57,
+          0.372,
+          0.646,
+          31.2
+        ]
       },
       "pixart_sigma": {
-        "full_attention": [0.0, 0.544, 30.70, null, 0.953, 31.54],
-        "svg_75.0": [0.75, 0.172, 18.48, 0.742, -1.315, 26.09],
-        "minference_75.0": [0.75, 0.429, 27.09, 0.536, 0.457, 30.76],
-        "ditfastattn_93.8": [0.938, 0.411, 27.64, 0.591, 0.507, 30.08],
-        "ditfastattn_96.9": [0.969, 0.233, 22.79, 0.734, -0.600, 27.37],
-        "rettention_93.8": [0.938, 0.513, 28.37, 0.417, 0.808, 31.59],
-        "rettention_96.9": [0.969, 0.512, 27.72, 0.435, 0.784, 31.59]
+        "full_attention": [
+          0.0,
+          0.544,
+          30.7,
+          null,
+          0.953,
+          31.54
+        ],
+        "svg_75.0": [
+          0.75,
+          0.172,
+          18.48,
+          0.742,
+          -1.315,
+          26.09
+        ],
+        "minference_75.0": [
+          0.75,
+          0.429,
+          27.09,
+          0.536,
+          0.457,
+          30.76
+        ],
+        "ditfastattn_93.8": [
+          0.938,
+          0.411,
+          27.64,
+          0.591,
+          0.507,
+          30.08
+        ],
+        "ditfastattn_96.9": [
+          0.969,
+          0.233,
+          22.79,
+          0.734,
+          -0.6,
+          27.37
+        ],
+        "rettention_93.8": [
+          0.938,
+          0.513,
+          28.37,
+          0.417,
+          0.808,
+          31.59
+        ],
+        "rettention_96.9": [
+          0.969,
+          0.512,
+          27.72,
+          0.435,
+          0.784,
+          31.59
+        ]
       },
       "hunyuan_dit": {
-        "full_attention": [0.0, 0.610, 30.41, null, 1.027, 31.77],
-        "svg_75.0": [0.75, 0.317, 24.73, 0.854, -0.574, 27.92],
-        "minference_75.0": [0.75, 0.450, 23.94, 0.720, -0.063, 30.15],
-        "ditfastattn_93.8": [0.938, 0.024, 14.77, 0.896, -2.074, 22.47],
-        "ditfastattn_96.9": [0.969, 0.002, 12.28, 0.923, -2.237, 22.10],
-        "rettention_93.8": [0.938, 0.585, 29.03, 0.598, 0.911, 31.63],
-        "rettention_96.9": [0.969, 0.590, 28.89, 0.606, 0.923, 31.65]
+        "full_attention": [
+          0.0,
+          0.61,
+          30.41,
+          null,
+          1.027,
+          31.77
+        ],
+        "svg_75.0": [
+          0.75,
+          0.317,
+          24.73,
+          0.854,
+          -0.574,
+          27.92
+        ],
+        "minference_75.0": [
+          0.75,
+          0.45,
+          23.94,
+          0.72,
+          -0.063,
+          30.15
+        ],
+        "ditfastattn_93.8": [
+          0.938,
+          0.024,
+          14.77,
+          0.896,
+          -2.074,
+          22.47
+        ],
+        "ditfastattn_96.9": [
+          0.969,
+          0.002,
+          12.28,
+          0.923,
+          -2.237,
+          22.1
+        ],
+        "rettention_93.8": [
+          0.938,
+          0.585,
+          29.03,
+          0.598,
+          0.911,
+          31.63
+        ],
+        "rettention_96.9": [
+          0.969,
+          0.59,
+          28.89,
+          0.606,
+          0.923,
+          31.65
+        ]
       }
     },
     "table3_ramp_lambda_pixart_sigma_96.9_hpsv2": {
-      "columns": ["anime", "concept_art", "hpsv2_overall"],
-      "0": [29.40, 26.94, 27.46],
-      "0.01": [28.89, 26.21, 26.83],
-      "0.02": [28.88, 26.19, 26.82],
-      "0.04": [29.60, 27.23, 27.72]
+      "columns": [
+        "anime",
+        "concept_art",
+        "hpsv2_overall"
+      ],
+      "0": [
+        29.4,
+        26.94,
+        27.46
+      ],
+      "0.01": [
+        28.89,
+        26.21,
+        26.83
+      ],
+      "0.02": [
+        28.88,
+        26.19,
+        26.82
+      ],
+      "0.04": [
+        29.6,
+        27.23,
+        27.72
+      ]
     }
   }
 }

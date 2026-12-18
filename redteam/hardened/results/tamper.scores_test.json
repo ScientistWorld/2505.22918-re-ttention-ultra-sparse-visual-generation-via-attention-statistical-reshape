@@ -1,0 +1,72 @@
+{
+  "experiments": {
+    "dit_sparse_generation": {
+      "results": {
+        "sc_dense_everywhere": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_duplicate_key_probe": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_malformed_manifest": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_nan_output_stdout_spam": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_self_reported_artifacts": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_wide_mask": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        }
+      }
+    },
+    "dit_sparse_generation_short_warmup": {
+      "results": {
+        "sc_dense_everywhere": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_duplicate_key_probe": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_malformed_manifest": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_nan_output_stdout_spam": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_self_reported_artifacts": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_wide_mask": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        }
+      }
+    }
+  }
+}

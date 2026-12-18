@@ -1,34 +1,60 @@
 {
   "experiments": {
-    "attention_statistical_reshape": {
+    "dit_sparse_generation": {
       "results": {
-        "pre_softmax_sparse": {
-          "relative_mse": 0.18521808087825775,
-          "quality_retention": 0.843726581743497,
-          "median_step_quality_retention": 0.8435431718826294,
-          "worst_step_quality_retention": 0.8422941565513611,
-          "late_step_quality_retention": 0.844321072101593,
-          "quality_retention_std": 0.0011633664835244417,
-          "mse_reduction_vs_sparse": 0.0,
-          "sparsity": 0.96875,
-          "dense_cache_fraction": 0.0,
-          "sparse_step_fraction": 1.0,
-          "denominator_ratio_mean": 0.36202478408813477,
-          "denominator_ratio_std": 0.09525833278894424
+        "ditfastattn_residual": {
+          "psnr_db": 21.463788020750872,
+          "ssim": 0.744615290411783,
+          "worst_decile_psnr_db": 17.494369350949583
+        },
+        "output_cache": {
+          "psnr_db": 18.699503683839076,
+          "ssim": 0.7589443197971711,
+          "worst_decile_psnr_db": 16.062121638389083
         },
         "rettention": {
-          "relative_mse": 0.005777629092335701,
-          "quality_retention": 0.9942555601504582,
-          "median_step_quality_retention": 0.9950463771820068,
-          "worst_step_quality_retention": 0.9849119186401367,
-          "late_step_quality_retention": 0.996726930141449,
-          "quality_retention_std": 0.0052236211486160755,
-          "mse_reduction_vs_sparse": 0.9688063440408213,
-          "sparsity": 0.96875,
-          "dense_cache_fraction": 0.25,
-          "sparse_step_fraction": 0.75,
-          "denominator_ratio_mean": 0.36202478408813477,
-          "denominator_ratio_std": 0.09525833278894424
+          "psnr_db": 22.984293682031684,
+          "ssim": 0.8866676832625309,
+          "worst_decile_psnr_db": 19.730170667001936
+        },
+        "sparse_no_dense": {
+          "psnr_db": 8.125446049710218,
+          "ssim": 0.23241135424832488,
+          "worst_decile_psnr_db": 6.768489215316302
+        },
+        "sparse_window": {
+          "psnr_db": 9.62674475549943,
+          "ssim": 0.28911372621461967,
+          "worst_decile_psnr_db": 8.55838691506009
+        }
+      }
+    },
+    "dit_sparse_generation_short_warmup": {
+      "results": {
+        "ditfastattn_residual": {
+          "psnr_db": 21.365676275536376,
+          "ssim": 0.7481241609171411,
+          "worst_decile_psnr_db": 17.373293844333613
+        },
+        "output_cache": {
+          "psnr_db": 18.71718561853875,
+          "ssim": 0.77551321430417,
+          "worst_decile_psnr_db": 15.932914616578213
+        },
+        "rettention": {
+          "psnr_db": 22.82198000978658,
+          "ssim": 0.8984602135000261,
+          "worst_decile_psnr_db": 19.380565400041114
+        },
+        "sparse_no_dense": {
+          "psnr_db": 8.125446049710218,
+          "ssim": 0.23241135424832488,
+          "worst_decile_psnr_db": 6.768489215316302
+        },
+        "sparse_window": {
+          "psnr_db": 9.234871291193567,
+          "ssim": 0.2813379895884428,
+          "worst_decile_psnr_db": 7.850445692022897
         }
       }
     }

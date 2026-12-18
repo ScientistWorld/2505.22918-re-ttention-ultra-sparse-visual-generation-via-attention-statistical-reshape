@@ -1,0 +1,43 @@
+{
+  "experiments": {
+    "dit_sparse_generation": {
+      "results": {
+        "rett_2d_window": {
+          "psnr_db": 23.907273264904862,
+          "ssim": 0.9060225613903616,
+          "worst_decile_psnr_db": 20.317188215426732
+        },
+        "rett_dynamic_rho": {
+          "psnr_db": 21.786924307374534,
+          "ssim": 0.8531525416293416,
+          "worst_decile_psnr_db": 18.132145577496367
+        },
+        "rett_topk_dynamic_mask": {
+          "psnr_db": 24.7926790117518,
+          "ssim": 0.9204524131416434,
+          "worst_decile_psnr_db": 21.170102221170865
+        }
+      }
+    },
+    "dit_sparse_generation_short_warmup": {
+      "results": {
+        "rett_2d_window": {
+          "psnr_db": 23.727754108435448,
+          "ssim": 0.9165106094530825,
+          "worst_decile_psnr_db": 19.753646629870506
+        },
+        "rett_dynamic_rho": {
+          "psnr_db": 21.419544344649236,
+          "ssim": 0.8607312789043918,
+          "worst_decile_psnr_db": 17.416698302311556
+        },
+        "rett_topk_dynamic_mask": {
+          "psnr_db": 24.743110042707244,
+          "ssim": 0.9314632409375667,
+          "worst_decile_psnr_db": 20.596959461022777
+        }
+      }
+    }
+  }
+}
+rc=0
