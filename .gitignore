@@ -230,3 +230,8 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Frozen evaluation model (agent-trained, pinned by SHA-256 in eval/*/evaluate.py) is committed.
+!eval/model/dit_cifar10.npz
+eval/model/_ckpt/
+eval/model/*.tmp.npz

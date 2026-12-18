@@ -1,15 +1,11 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# Build the paper's method (Re-ttention) as a submission in outputs/rettention/.
+# The ramp-up lambda is chosen on the visible train instances from the paper's
+# Table 3 grid; the dense schedule follows the paper's protocol.
+set -euo pipefail
 
-set -e
+cd "$(dirname "$0")/.."
+export PYTHONPATH="$(pwd)"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
-cd /home/user
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
-
-python method/run_attention_benchmark.py "$@"
-bash scripts/evaluate.sh
+python method/calibrate_rettention.py

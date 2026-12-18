@@ -1,36 +1,21 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Download everything needed to rebuild this environment from scratch.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Estimated total download size: ~0.17 GB (CIFAR-10, python version)
+# Estimated disk usage after extraction: ~0.18 GB
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: < 0.1 GB
-# Estimated disk usage after extraction: < 0.1 GB
-#
-# The scaled attention benchmark uses generated trajectories. The visual
-# smoke-scale reproduction uses a tiny public PixArtAlphaPipeline checkpoint.
-
-set -e
+# CIFAR-10 is only needed to re-create the frozen DiT in eval/model/
+# (python eval/model/train_dit.py). The trained weights are committed and
+# pinned by SHA-256, so evaluation itself needs no download.
+set -euo pipefail
 
 cd "$(dirname "$0")/.."
-
 mkdir -p data/downloads
-if [ ! -e data/downloads/tiny-pixart-alpha-pipe ]; then
-  git clone https://huggingface.co/hf-internal-testing/tiny-pixart-alpha-pipe data/downloads/tiny-pixart-alpha-pipe
-fi
 
-base_url="https://huggingface.co/hf-internal-testing/tiny-pixart-alpha-pipe/resolve/main"
-for file in \
-  transformer/diffusion_pytorch_model.safetensors \
-  text_encoder/model.safetensors \
-  vae/diffusion_pytorch_model.safetensors; do
-  path="data/downloads/tiny-pixart-alpha-pipe/${file}"
-  if [ ! -s "${path}" ] || grep -q "git-lfs.github.com/spec" "${path}"; then
-    curl -L --fail "${base_url}/${file}" -o "${path}"
-  fi
-done
+if [ ! -s data/downloads/cifar-10/data_batch_1 ]; then
+  curl -L --fail https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz -o data/downloads/cifar-10-python.tar.gz
+  tar -xzf data/downloads/cifar-10-python.tar.gz -C data/downloads
+  rm -rf data/downloads/cifar-10
+  mv data/downloads/cifar-10-batches-py data/downloads/cifar-10
+  rm -f data/downloads/cifar-10-python.tar.gz
+fi

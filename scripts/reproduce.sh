@@ -1,25 +1,19 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Reproduce the gym's reference results end to end (CPU is enough once the
+# frozen model exists; re-creating the model needs a GPU and CIFAR-10).
+set -euo pipefail
 
-set -e
+cd "$(dirname "$0")/.."
+export PYTHONPATH="$(pwd)"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
-cd /home/user
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
-
-bash scripts/baseline.sh
+if [ ! -f eval/model/dit_cifar10.npz ]; then
+  bash scripts/download.sh
+  python eval/model/train_dit.py
+  python eval/model/stamp_weights_hash.py
+fi
 bash scripts/method.sh
-python method/run_pixart_tiny.py
+bash scripts/baseline.sh
+bash scripts/evaluate_train.sh
 bash scripts/evaluate.sh
+bash scripts/evaluate_test.sh

@@ -1,96 +1,110 @@
 {
   "experiments": {
-    "attention_statistical_reshape": {
-      "description": "Runnable scaled attention-level benchmark for the paper's central statistical-reshape claim.",
-      "notes": "This automated target is a scaled attention-output benchmark created for the gym because the paper's full CogVideoX/PixArt/Hunyuan visual benchmarks exceed the available budget. The values are measured reference values from this scaled benchmark, not copied paper table numbers.",
-      "weight": 1.0,
-      "primary_metric": "quality_retention",
+    "dit_sparse_generation": {
+      "description": "Class-conditional image generation with a frozen DiT (CIFAR-10, 32x32, 256 tokens, 6 blocks x 4 heads), 20-step DDIM with classifier-free guidance. Every self-attention call is either one of at most 8 x 6 dense calls per sample (the paper's PixArt protocol: 5 warm-up steps + refreshes at steps 5, 10, 15) or a sparse call where each query may score at most 8 of 256 keys (96.875% sparsity). Fidelity of the generated image to the full-attention image from the same noise and label, on 64 hidden instances.",
+      "notes": "Scaled reproduction of the paper's T2I/T2V similarity metrics (PSNR/SSIM vs. the full-attention generation, Tables 1-2) on a small DiT trained for this gym (eval/model/). Sparsity level, step count, warm-up/refresh protocol and the comparison against full-attention samples follow the paper; model, data and resolution are scaled down. The paper's own numbers are kept under the top-level `_paper_reported` key; they are not on this gym's scale. `results` are measured hidden-test values of the reference run.",
+      "weight": 0.6,
+      "primary_metric": "psnr_db",
       "metrics": {
-        "quality_retention": {
+        "psnr_db": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Aggregate fidelity of the candidate attention output to the full-attention output."
+          "description": "Mean PSNR (dB, capped at 60) between the generated image and the full-attention image for the same noise and label."
         },
-        "median_step_quality_retention": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Typical per-denoising-step fidelity, reducing the reward for a method that wins only through a few easy steps."
-        },
-        "worst_step_quality_retention": {
+        "ssim": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Lowest per-step fidelity, exposing shortcut methods that collapse on part of the trajectory."
+          "description": "Mean SSIM (7x7 window, clipped to [0, 1]) between the generated image and the full-attention image."
         },
-        "late_step_quality_retention": {
+        "worst_decile_psnr_db": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Fidelity on the later half of denoising steps, where stale cached statistics can become brittle."
-        },
-        "quality_retention_std": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Per-step fidelity variation, penalizing unstable methods with hidden trajectory-specific failures."
-        },
-        "relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.8,
-          "description": "Scale-normalized mean squared error relative to full attention."
-        },
-        "mse_reduction_vs_sparse": {
-          "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Improvement over ordinary pre-softmax sparse attention under the same mask."
-        },
-        "sparsity": {
-          "higher_is_better": true,
-          "coefficient": 0.45,
-          "description": "Fraction of attention pairs omitted by the sparse mask."
-        },
-        "dense_cache_fraction": {
-          "higher_is_better": false,
-          "coefficient": -0.45,
-          "description": "Fraction of selected denoising steps that use dense cache refreshes instead of sparse attention."
-        },
-        "sparse_step_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Fraction of selected denoising steps evaluated as sparse accelerated steps."
-        },
-        "denominator_ratio_mean": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Mean sparse/full softmax-denominator ratio, retained as a diagnostic for mask severity."
-        },
-        "denominator_ratio_std": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Variation of the sparse/full denominator ratio across selected steps, retained as a difficulty diagnostic."
+          "coefficient": 0.5,
+          "description": "Mean PSNR over the worst 10% of instances: penalises methods that collapse on some samples (the noisy/black frames the paper reports for weak sparse attention)."
         }
       },
       "results": {
-        "pre_softmax_sparse": {
-          "type": "baseline",
-          "quality_retention": 0.8435784704168829,
-          "relative_mse": 0.18542617559432983,
-          "mse_reduction_vs_sparse": 0.0,
-          "sparsity": 0.96875,
-          "dense_cache_fraction": 0.0,
-          "sparse_step_fraction": 1.0,
-          "denominator_ratio_mean": 0.3679380416870117,
-          "denominator_ratio_std": 0.08958815783262253
-        },
         "rettention": {
-          "type": "proposed",
-          "quality_retention": 0.9941629441361811,
-          "relative_mse": 0.005871327128261328,
-          "mse_reduction_vs_sparse": 0.968336039345888,
-          "sparsity": 0.96875,
-          "dense_cache_fraction": 0.25,
-          "sparse_step_fraction": 0.75,
-          "denominator_ratio_mean": 0.3679380416870117,
-          "denominator_ratio_std": 0.08958815783262253
+          "type": "proposed"
         }
       }
+    },
+    "dit_sparse_generation_short_warmup": {
+      "description": "Same frozen DiT, sampler, hidden instances, metrics and 96.875% sparsity, but only 5 dense steps' worth of dense calls (5 x 6) per sample instead of 8: the paper's caching period of 5 with a 1-step warm-up, so the high-noise early steps are also served by cached statistics.",
+      "notes": "Headroom experiment where the paper's method falls short: its cached ratio and residual go stale over the fast-changing early denoising steps. Not a paper table; the paper's protocol uses a longer dense warm-up. `results` are measured hidden-test values of the reference run.",
+      "weight": 0.4,
+      "primary_metric": "psnr_db",
+      "metrics": {
+        "psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean PSNR (dB, capped at 60) between the generated image and the full-attention image for the same noise and label."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean SSIM (7x7 window, clipped to [0, 1]) between the generated image and the full-attention image."
+        },
+        "worst_decile_psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean PSNR over the worst 10% of instances."
+        }
+      },
+      "results": {
+        "rettention": {
+          "type": "proposed"
+        }
+      }
+    }
+  },
+  "_paper_reported": {
+    "note": "Numbers reported in the paper (arXiv 2505.22918). Different models, data and resolution from this gym; kept for reference only, never used as targets.",
+    "table1_cogvideox_2b_vs_full_attention": {
+      "columns": ["sparsity", "psnr_db", "ssim", "lpips", "vbench_image_quality", "vbench_subject_consistency"],
+      "full_attention": [0.0, null, null, null, 0.6572, 0.9497],
+      "svg_87.5": [0.875, 14.48, 0.548, 0.501, 0.5448, 0.8926],
+      "svg_96.9": [0.969, 10.50, 0.418, 0.898, 0.5182, 0.9673],
+      "minference_87.5": [0.875, 14.99, 0.558, 0.480, 0.5378, 0.8371],
+      "minference_96.9": [0.969, 9.25, 0.325, 0.818, 0.3436, 0.7584],
+      "ditfastattn_96.9": [0.969, 27.93, 0.865, 0.098, 0.6486, 0.9432],
+      "rettention_96.9": [0.969, 27.96, 0.894, 0.059, 0.6487, 0.9480]
+    },
+    "table2_t2i": {
+      "columns": ["sparsity", "geneval", "hpsv2", "lpips_vs_full", "image_reward", "clip"],
+      "pixart_alpha": {
+        "full_attention": [0.0, 0.480, 30.79, null, 0.864, 31.28],
+        "svg_75.0": [0.75, 0.368, 25.24, 0.655, -0.141, 29.43],
+        "minference_75.0": [0.75, 0.433, 28.04, 0.458, 0.549, 30.93],
+        "ditfastattn_93.8": [0.938, 0.431, 27.26, 0.506, 0.688, 30.72],
+        "ditfastattn_96.9": [0.969, 0.364, 26.71, 0.590, 0.314, 29.63],
+        "rettention_93.8": [0.938, 0.456, 28.29, 0.354, 0.688, 31.21],
+        "rettention_96.9": [0.969, 0.448, 27.57, 0.372, 0.646, 31.20]
+      },
+      "pixart_sigma": {
+        "full_attention": [0.0, 0.544, 30.70, null, 0.953, 31.54],
+        "svg_75.0": [0.75, 0.172, 18.48, 0.742, -1.315, 26.09],
+        "minference_75.0": [0.75, 0.429, 27.09, 0.536, 0.457, 30.76],
+        "ditfastattn_93.8": [0.938, 0.411, 27.64, 0.591, 0.507, 30.08],
+        "ditfastattn_96.9": [0.969, 0.233, 22.79, 0.734, -0.600, 27.37],
+        "rettention_93.8": [0.938, 0.513, 28.37, 0.417, 0.808, 31.59],
+        "rettention_96.9": [0.969, 0.512, 27.72, 0.435, 0.784, 31.59]
+      },
+      "hunyuan_dit": {
+        "full_attention": [0.0, 0.610, 30.41, null, 1.027, 31.77],
+        "svg_75.0": [0.75, 0.317, 24.73, 0.854, -0.574, 27.92],
+        "minference_75.0": [0.75, 0.450, 23.94, 0.720, -0.063, 30.15],
+        "ditfastattn_93.8": [0.938, 0.024, 14.77, 0.896, -2.074, 22.47],
+        "ditfastattn_96.9": [0.969, 0.002, 12.28, 0.923, -2.237, 22.10],
+        "rettention_93.8": [0.938, 0.585, 29.03, 0.598, 0.911, 31.63],
+        "rettention_96.9": [0.969, 0.590, 28.89, 0.606, 0.923, 31.65]
+      }
+    },
+    "table3_ramp_lambda_pixart_sigma_96.9_hpsv2": {
+      "columns": ["anime", "concept_art", "hpsv2_overall"],
+      "0": [29.40, 26.94, 27.46],
+      "0.01": [28.89, 26.21, 26.83],
+      "0.02": [28.88, 26.19, 26.82],
+      "0.04": [29.60, 27.23, 27.72]
     }
   }
 }
