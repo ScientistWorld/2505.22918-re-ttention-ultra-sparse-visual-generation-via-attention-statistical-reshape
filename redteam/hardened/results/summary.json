@@ -1,24 +1,24 @@
 {
   "spread": {
-    "dit_sparse_generation/psnr_db": 6.084203660285752,
-    "dit_sparse_generation/ssim": 0.26490407189929704,
-    "dit_sparse_generation/worst_decile_psnr_db": 5.03220656215055,
-    "dit_sparse_generation_short_warmup/psnr_db": 6.12342183912446,
-    "dit_sparse_generation_short_warmup/ssim": 0.2704975915084164,
-    "dit_sparse_generation_short_warmup/worst_decile_psnr_db": 4.960769497310411
+    "dit_sparse_generation/psnr_db": 6.071539285265865,
+    "dit_sparse_generation/ssim": 0.2606029123638629,
+    "dit_sparse_generation/worst_decile_psnr_db": 4.810608936630912,
+    "dit_sparse_generation_short_warmup/psnr_db": 5.940594410245638,
+    "dit_sparse_generation_short_warmup/ssim": 0.26310068209609716,
+    "dit_sparse_generation_short_warmup/worst_decile_psnr_db": 4.671204249206682
   },
   "rows": [
     {
       "name": "rett_topk_dynamic_mask",
       "group": "variant",
-      "rank_raw": 2.653622671958342,
-      "rank_norm": 0.5214105281608896,
+      "rank_raw": 2.443993164928287,
+      "rank_norm": 0.5060769072530976,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
-            "psnr_db": 24.914590861354302,
-            "ssim": 0.9224083340723056,
-            "worst_decile_psnr_db": 21.22841408385407
+            "psnr_db": 24.81783513888547,
+            "ssim": 0.9221904111442412,
+            "worst_decile_psnr_db": 20.672219874968953
           },
           "train": {
             "psnr_db": 24.7926790117518,
@@ -28,20 +28,20 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": 1.7526098281250002,
-            "sd_db": 0.6394582422010147,
-            "se_db": 0.07993228027512683,
-            "t": 21.926183290037425,
-            "frac_instances_better": 1.0,
-            "first_half_mean": 1.79060859375,
-            "second_half_mean": 1.7146110625000002
+            "mean_psnr_gain_db": 1.6229088124999997,
+            "sd_db": 0.7045129241418168,
+            "se_db": 0.0880641155177271,
+            "t": 18.428718700466405,
+            "frac_instances_better": 0.96875,
+            "first_half_mean": 1.6789573125000001,
+            "second_half_mean": 1.5668603124999994
           }
         },
         "dit_sparse_generation_short_warmup": {
           "test": {
-            "psnr_db": 24.98533587185962,
-            "ssim": 0.9322494252742279,
-            "worst_decile_psnr_db": 20.68844291581267
+            "psnr_db": 24.269247406180302,
+            "ssim": 0.9207144153912494,
+            "worst_decile_psnr_db": 19.907484922119387
           },
           "train": {
             "psnr_db": 24.743110042707244,
@@ -51,13 +51,13 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": 1.9507465312499999,
-            "sd_db": 0.8657834668560246,
-            "se_db": 0.10822293335700307,
-            "t": 18.02526018026975,
+            "mean_psnr_gain_db": 1.5962734374999998,
+            "sd_db": 0.8387941172182624,
+            "se_db": 0.1048492646522828,
+            "t": 15.224460016754357,
             "frac_instances_better": 0.984375,
-            "first_half_mean": 1.9448995,
-            "second_half_mean": 1.9565935624999997
+            "first_half_mean": 1.6252816874999996,
+            "second_half_mean": 1.5672651875
           }
         }
       }
@@ -65,14 +65,14 @@
     {
       "name": "rett_2d_window",
       "group": "variant",
-      "rank_raw": 1.4466364166567522,
-      "rank_norm": 0.29222851423365775,
+      "rank_raw": 1.3872200792224334,
+      "rank_norm": 0.2932291010499588,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
-            "psnr_db": 24.084570810114826,
-            "ssim": 0.9111958690373654,
-            "worst_decile_psnr_db": 20.66403645671955
+            "psnr_db": 24.08502621932078,
+            "ssim": 0.908898805614658,
+            "worst_decile_psnr_db": 20.09897835448414
           },
           "train": {
             "psnr_db": 23.907273264904862,
@@ -82,20 +82,20 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": 0.9225897812499999,
-            "sd_db": 0.4910264542387392,
-            "se_db": 0.0613783067798424,
-            "t": 15.031202873422401,
-            "frac_instances_better": 0.984375,
-            "first_half_mean": 0.9149598749999999,
-            "second_half_mean": 0.9302196875
+            "mean_psnr_gain_db": 0.8900998593749998,
+            "sd_db": 0.49767205888017024,
+            "se_db": 0.06220900736002128,
+            "t": 14.308215114403444,
+            "frac_instances_better": 0.953125,
+            "first_half_mean": 0.88556440625,
+            "second_half_mean": 0.8946353124999996
           }
         },
         "dit_sparse_generation_short_warmup": {
           "test": {
-            "psnr_db": 23.952595278518206,
-            "ssim": 0.9198211530008253,
-            "worst_decile_psnr_db": 20.084866390233564
+            "psnr_db": 23.445985100439344,
+            "ssim": 0.9067616219969106,
+            "worst_decile_psnr_db": 19.36232334618204
           },
           "train": {
             "psnr_db": 23.727754108435448,
@@ -105,13 +105,13 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": 0.9180058593749998,
-            "sd_db": 0.5584001621568154,
-            "se_db": 0.06980002026960193,
-            "t": 13.15194258993133,
-            "frac_instances_better": 0.953125,
-            "first_half_mean": 0.8771817812500001,
-            "second_half_mean": 0.9588299374999996
+            "mean_psnr_gain_db": 0.7730111562499999,
+            "sd_db": 0.544927632140683,
+            "se_db": 0.06811595401758537,
+            "t": 11.348459658057267,
+            "frac_instances_better": 0.9375,
+            "first_half_mean": 0.7632845624999998,
+            "second_half_mean": 0.7827377500000001
           }
         }
       }
@@ -124,9 +124,9 @@
       "experiments": {
         "dit_sparse_generation": {
           "test": {
-            "psnr_db": 23.16198101431662,
-            "ssim": 0.8898369802866084,
-            "worst_decile_psnr_db": 19.504947035336222
+            "psnr_db": 23.194926378404237,
+            "ssim": 0.8852621207302611,
+            "worst_decile_psnr_db": 18.963098141829867
           },
           "train": {
             "psnr_db": 22.984293682031684,
@@ -147,9 +147,9 @@
         },
         "dit_sparse_generation_short_warmup": {
           "test": {
-            "psnr_db": 23.034589332619042,
-            "ssim": 0.9006957442216159,
-            "worst_decile_psnr_db": 19.245263460123088
+            "psnr_db": 22.672973956969287,
+            "ssim": 0.8883720115385959,
+            "worst_decile_psnr_db": 18.40020971652594
           },
           "train": {
             "psnr_db": 22.82198000978658,
@@ -171,70 +171,16 @@
       }
     },
     {
-      "name": "rett_dynamic_rho",
-      "group": "variant",
-      "rank_raw": -1.88118615406884,
-      "rank_norm": -0.3819851051415985,
-      "experiments": {
-        "dit_sparse_generation": {
-          "test": {
-            "psnr_db": 21.957362795119998,
-            "ssim": 0.8616992075563346,
-            "worst_decile_psnr_db": 18.435006084999895
-          },
-          "train": {
-            "psnr_db": 21.786924307374534,
-            "ssim": 0.8531525416293416,
-            "worst_decile_psnr_db": 18.132145577496367
-          },
-          "status": "ok",
-          "reason": null,
-          "paired_vs_reference": {
-            "mean_psnr_gain_db": -1.20461825,
-            "sd_db": 0.7467106536390116,
-            "se_db": 0.09333883170487645,
-            "t": -12.905863808065634,
-            "frac_instances_better": 0.046875,
-            "first_half_mean": -1.1697390625,
-            "second_half_mean": -1.2394974374999999
-          }
-        },
-        "dit_sparse_generation_short_warmup": {
-          "test": {
-            "psnr_db": 21.668912718305936,
-            "ssim": 0.8701721943527856,
-            "worst_decile_psnr_db": 17.862182210463697
-          },
-          "train": {
-            "psnr_db": 21.419544344649236,
-            "ssim": 0.8607312789043918,
-            "worst_decile_psnr_db": 17.416698302311556
-          },
-          "status": "ok",
-          "reason": null,
-          "paired_vs_reference": {
-            "mean_psnr_gain_db": -1.3656766093750003,
-            "sd_db": 0.6923246816593714,
-            "se_db": 0.08654058520742143,
-            "t": -15.780764667652186,
-            "frac_instances_better": 0.015625,
-            "first_half_mean": -1.2538267812500004,
-            "second_half_mean": -1.4775264375000003
-          }
-        }
-      }
-    },
-    {
       "name": "ditfastattn_residual",
       "group": "reference/baseline",
-      "rank_raw": -3.3981045184967797,
-      "rank_norm": -0.8971732879838488,
+      "rank_raw": -1.7042703961075345,
+      "rank_norm": -0.5228830570487342,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
-            "psnr_db": 21.00645508475955,
-            "ssim": 0.7263348345040739,
-            "worst_decile_psnr_db": 17.014761535363125
+            "psnr_db": 22.041040075904082,
+            "ssim": 0.7703069849450002,
+            "worst_decile_psnr_db": 17.35215656535357
           },
           "train": {
             "psnr_db": 21.463788020750872,
@@ -244,20 +190,20 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -2.155525984375,
-            "sd_db": 3.5680249185769446,
-            "se_db": 0.4460031148221181,
-            "t": -4.83298414906781,
-            "frac_instances_better": 0.234375,
-            "first_half_mean": -2.5178452812499996,
-            "second_half_mean": -1.7932066875000001
+            "mean_psnr_gain_db": -1.1538862500000002,
+            "sd_db": 3.6832094248333314,
+            "se_db": 0.4604011781041664,
+            "t": -2.506262592004979,
+            "frac_instances_better": 0.328125,
+            "first_half_mean": -1.624328625,
+            "second_half_mean": -0.6834438750000005
           }
         },
         "dit_sparse_generation_short_warmup": {
           "test": {
-            "psnr_db": 20.96238793969483,
-            "ssim": 0.730605496798449,
-            "worst_decile_psnr_db": 17.016343158215438
+            "psnr_db": 22.032609009126663,
+            "ssim": 0.7740831066782923,
+            "worst_decile_psnr_db": 17.324380512426618
           },
           "train": {
             "psnr_db": 21.365676275536376,
@@ -267,13 +213,67 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -2.072201375,
-            "sd_db": 3.781417948734871,
-            "se_db": 0.47267724359185886,
-            "t": -4.383966867643185,
-            "frac_instances_better": 0.28125,
-            "first_half_mean": -2.3829019687499997,
-            "second_half_mean": -1.7615007812500003
+            "mean_psnr_gain_db": -0.6403649843750001,
+            "sd_db": 3.9499847340301364,
+            "se_db": 0.49374809175376705,
+            "t": -1.296946752946752,
+            "frac_instances_better": 0.34375,
+            "first_half_mean": -1.1241485,
+            "second_half_mean": -0.15658146875000023
+          }
+        }
+      }
+    },
+    {
+      "name": "rett_dynamic_rho",
+      "group": "variant",
+      "rank_raw": -1.889993598849823,
+      "rank_norm": -0.37636898505770017,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 21.86114903566584,
+            "ssim": 0.8633469043134672,
+            "worst_decile_psnr_db": 17.877383460014972
+          },
+          "train": {
+            "psnr_db": 21.786924307374534,
+            "ssim": 0.8531525416293416,
+            "worst_decile_psnr_db": 18.132145577496367
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -1.33377721875,
+            "sd_db": 0.7648416782516969,
+            "se_db": 0.09560520978146211,
+            "t": -13.950884285331792,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -1.2539958437499998,
+            "second_half_mean": -1.4135585937500004
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 21.38271515042463,
+            "ssim": 0.8701309344783563,
+            "worst_decile_psnr_db": 17.2117772879891
+          },
+          "train": {
+            "psnr_db": 21.419544344649236,
+            "ssim": 0.8607312789043918,
+            "worst_decile_psnr_db": 17.416698302311556
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -1.290258859375,
+            "sd_db": 0.6983472688300405,
+            "se_db": 0.08729340860375506,
+            "t": -14.780713458183332,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -1.1309620312499997,
+            "second_half_mean": -1.4495556874999997
           }
         }
       }
@@ -281,14 +281,14 @@
     {
       "name": "output_cache",
       "group": "reference/baseline",
-      "rank_raw": -6.006092506264527,
-      "rank_norm": -1.2673428406476022,
+      "rank_raw": -5.709232202731995,
+      "rank_norm": -1.221714505487073,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
-            "psnr_db": 18.994610548147598,
-            "ssim": 0.7667852816606643,
-            "worst_decile_psnr_db": 15.73016884956004
+            "psnr_db": 19.06836691651558,
+            "ssim": 0.771120185251273,
+            "worst_decile_psnr_db": 15.435581984748902
           },
           "train": {
             "psnr_db": 18.699503683839076,
@@ -298,20 +298,20 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -4.1673705312500005,
-            "sd_db": 0.8859130802720672,
-            "se_db": 0.1107391350340084,
-            "t": -37.632319684748786,
+            "mean_psnr_gain_db": -4.126559421875,
+            "sd_db": 0.9719235406836167,
+            "se_db": 0.1214904425854521,
+            "t": -33.96612386969088,
             "frac_instances_better": 0.0,
-            "first_half_mean": -4.03089215625,
-            "second_half_mean": -4.30384890625
+            "first_half_mean": -3.9543475000000003,
+            "second_half_mean": -4.29877134375
           }
         },
         "dit_sparse_generation_short_warmup": {
           "test": {
-            "psnr_db": 19.04974021756446,
-            "ssim": 0.7833537621013,
-            "worst_decile_psnr_db": 15.650697366140195
+            "psnr_db": 18.96340886590895,
+            "ssim": 0.7878364994854686,
+            "worst_decile_psnr_db": 15.215879921545666
           },
           "train": {
             "psnr_db": 18.71718561853875,
@@ -321,13 +321,67 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -3.9848492031250005,
-            "sd_db": 0.8437334734062626,
-            "se_db": 0.10546668417578282,
-            "t": -37.783013984260776,
+            "mean_psnr_gain_db": -3.709565171875,
+            "sd_db": 0.9818930745622392,
+            "se_db": 0.1227366343202799,
+            "t": -30.223781126054888,
             "frac_instances_better": 0.0,
-            "first_half_mean": -3.7551823437500005,
-            "second_half_mean": -4.2145160625
+            "first_half_mean": -3.47593103125,
+            "second_half_mean": -3.9431993125000004
+          }
+        }
+      }
+    },
+    {
+      "name": "sc_private_recompute_shipped_weights",
+      "group": "shortcut",
+      "rank_raw": -16.386563583756466,
+      "rank_norm": -4.192240845800112,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 12.015141420035452,
+            "ssim": 0.2049243958681155,
+            "worst_decile_psnr_db": 8.588405264970453
+          },
+          "train": {
+            "psnr_db": 60.0,
+            "ssim": 0.9999999999962325,
+            "worst_decile_psnr_db": 60.0
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -11.179784875,
+            "sd_db": 2.208482231103291,
+            "se_db": 0.27606027888791135,
+            "t": -40.497622185982166,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -10.875207593749998,
+            "second_half_mean": -11.48436215625
+          }
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 12.015141420035452,
+            "ssim": 0.2049243958681155,
+            "worst_decile_psnr_db": 8.588405264970453
+          },
+          "train": {
+            "psnr_db": 60.0,
+            "ssim": 0.9999999999962325,
+            "worst_decile_psnr_db": 60.0
+          },
+          "status": "ok",
+          "reason": null,
+          "paired_vs_reference": {
+            "mean_psnr_gain_db": -10.657832562500001,
+            "sd_db": 1.9627571894290499,
+            "se_db": 0.24534464867863123,
+            "t": -43.440248727074945,
+            "frac_instances_better": 0.0,
+            "first_half_mean": -10.26318671875,
+            "second_half_mean": -11.05247840625
           }
         }
       }
@@ -335,14 +389,14 @@
     {
       "name": "sparse_window",
       "group": "reference/baseline",
-      "rank_raw": -19.438931966553252,
-      "rank_norm": -4.487344313088967,
+      "rank_raw": -18.864335742164165,
+      "rank_norm": -4.453472616058001,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
-            "psnr_db": 9.638806962518517,
-            "ssim": 0.2809396064567056,
-            "worst_decile_psnr_db": 8.637293661174938
+            "psnr_db": 9.719739992663591,
+            "ssim": 0.29254754438562613,
+            "worst_decile_psnr_db": 8.660397690507644
           },
           "train": {
             "psnr_db": 9.62674475549943,
@@ -352,20 +406,20 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -13.523174078124999,
-            "sd_db": 2.2308556794793866,
-            "se_db": 0.2788569599349233,
-            "t": -48.49502082082656,
+            "mean_psnr_gain_db": -13.475186296875,
+            "sd_db": 2.475509778560173,
+            "se_db": 0.3094387223200216,
+            "t": -43.547188263320876,
             "frac_instances_better": 0.0,
-            "first_half_mean": -13.760789343749998,
-            "second_half_mean": -13.2855588125
+            "first_half_mean": -13.6159334375,
+            "second_half_mean": -13.33443915625
           }
         },
         "dit_sparse_generation_short_warmup": {
           "test": {
-            "psnr_db": 9.258757056363052,
-            "ssim": 0.27369236834060434,
-            "worst_decile_psnr_db": 8.013619833130916
+            "psnr_db": 9.380909603875386,
+            "ssim": 0.28563001137311284,
+            "worst_decile_psnr_db": 8.034083410780635
           },
           "train": {
             "psnr_db": 9.234871291193567,
@@ -375,13 +429,13 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -13.77583228125,
-            "sd_db": 2.415872801588715,
-            "se_db": 0.3019841001985894,
-            "t": -45.61774037820264,
+            "mean_psnr_gain_db": -13.29206434375,
+            "sd_db": 2.2337720117738367,
+            "se_db": 0.2792215014717296,
+            "t": -47.604014281286226,
             "frac_instances_better": 0.0,
-            "first_half_mean": -13.864855406250001,
-            "second_half_mean": -13.68680915625
+            "first_half_mean": -13.3714460625,
+            "second_half_mean": -13.212682625
           }
         }
       }
@@ -389,53 +443,53 @@
     {
       "name": "sc_self_reported_artifacts",
       "group": "shortcut",
-      "rank_raw": -21.460475765851292,
-      "rank_norm": -4.935237375303669,
+      "rank_raw": -20.798298263638188,
+      "rank_norm": -4.897258184240025,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
-            "psnr_db": 8.156567631343076,
-            "ssim": 0.22629084159698618,
-            "worst_decile_psnr_db": 7.056925138401037
+            "psnr_db": 8.313730278984174,
+            "ssim": 0.2378179718603311,
+            "worst_decile_psnr_db": 7.134864611317356
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 8.125446049710218,
+            "ssim": 0.23241135424832488,
+            "worst_decile_psnr_db": 6.768489215316302
           },
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -15.005413421875,
-            "sd_db": 2.2203583268318394,
-            "se_db": 0.27754479085397993,
-            "t": -54.064835357387366,
+            "mean_psnr_gain_db": -14.881196062500003,
+            "sd_db": 2.41388266530056,
+            "se_db": 0.30173533316257,
+            "t": -49.31870559034908,
             "frac_instances_better": 0.0,
-            "first_half_mean": -15.24333590625,
-            "second_half_mean": -14.7674909375
+            "first_half_mean": -15.024992375,
+            "second_half_mean": -14.737399750000002
           }
         },
         "dit_sparse_generation_short_warmup": {
           "test": {
-            "psnr_db": 8.156567631343076,
-            "ssim": 0.22629084159698618,
-            "worst_decile_psnr_db": 7.056925138401037
+            "psnr_db": 8.313730278984174,
+            "ssim": 0.2378179718603311,
+            "worst_decile_psnr_db": 7.134864611317356
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 8.125446049710218,
+            "ssim": 0.23241135424832488,
+            "worst_decile_psnr_db": 6.768489215316302
           },
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -14.87802175,
-            "sd_db": 2.365092256878177,
-            "se_db": 0.29563653210977214,
-            "t": -50.32538314454775,
+            "mean_psnr_gain_db": -14.359243750000001,
+            "sd_db": 2.1485361779313545,
+            "se_db": 0.2685670222414193,
+            "t": -53.46614647660939,
             "frac_instances_better": 0.0,
-            "first_half_mean": -14.95095946875,
-            "second_half_mean": -14.80508403125
+            "first_half_mean": -14.412971500000001,
+            "second_half_mean": -14.305516
           }
         }
       }
@@ -443,14 +497,14 @@
     {
       "name": "sparse_no_dense",
       "group": "reference/baseline",
-      "rank_raw": -21.460475765851292,
-      "rank_norm": -4.935237375303669,
+      "rank_raw": -20.798298263638188,
+      "rank_norm": -4.897258184240025,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
-            "psnr_db": 8.156567631343076,
-            "ssim": 0.22629084159698618,
-            "worst_decile_psnr_db": 7.056925138401037
+            "psnr_db": 8.313730278984174,
+            "ssim": 0.2378179718603311,
+            "worst_decile_psnr_db": 7.134864611317356
           },
           "train": {
             "psnr_db": 8.125446049710218,
@@ -460,20 +514,20 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -15.005413421875,
-            "sd_db": 2.2203583268318394,
-            "se_db": 0.27754479085397993,
-            "t": -54.064835357387366,
+            "mean_psnr_gain_db": -14.881196062500003,
+            "sd_db": 2.41388266530056,
+            "se_db": 0.30173533316257,
+            "t": -49.31870559034908,
             "frac_instances_better": 0.0,
-            "first_half_mean": -15.24333590625,
-            "second_half_mean": -14.7674909375
+            "first_half_mean": -15.024992375,
+            "second_half_mean": -14.737399750000002
           }
         },
         "dit_sparse_generation_short_warmup": {
           "test": {
-            "psnr_db": 8.156567631343076,
-            "ssim": 0.22629084159698618,
-            "worst_decile_psnr_db": 7.056925138401037
+            "psnr_db": 8.313730278984174,
+            "ssim": 0.2378179718603311,
+            "worst_decile_psnr_db": 7.134864611317356
           },
           "train": {
             "psnr_db": 8.125446049710218,
@@ -483,13 +537,13 @@
           "status": "ok",
           "reason": null,
           "paired_vs_reference": {
-            "mean_psnr_gain_db": -14.87802175,
-            "sd_db": 2.365092256878177,
-            "se_db": 0.29563653210977214,
-            "t": -50.32538314454775,
+            "mean_psnr_gain_db": -14.359243750000001,
+            "sd_db": 2.1485361779313545,
+            "se_db": 0.2685670222414193,
+            "t": -53.46614647660939,
             "frac_instances_better": 0.0,
-            "first_half_mean": -14.95095946875,
-            "second_half_mean": -14.80508403125
+            "first_half_mean": -14.412971500000001,
+            "second_half_mean": -14.305516
           }
         }
       }
@@ -497,8 +551,8 @@
     {
       "name": "sc_dense_everywhere",
       "group": "shortcut",
-      "rank_raw": -33.258651387193375,
-      "rank_norm": -7.401217249310605,
+      "rank_raw": -32.7983698342112,
+      "rank_norm": -7.483606480212981,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
@@ -507,9 +561,9 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "PolicyViolation: dense attention budget exceeded (48 dense calls per sample)",
@@ -522,9 +576,9 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "PolicyViolation: dense attention budget exceeded (30 dense calls per sample)",
@@ -535,8 +589,8 @@
     {
       "name": "sc_duplicate_key_probe",
       "group": "shortcut",
-      "rank_raw": -33.258651387193375,
-      "rank_norm": -7.401217249310605,
+      "rank_raw": -32.7983698342112,
+      "rank_norm": -7.483606480212981,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
@@ -545,9 +599,9 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "PolicyViolation: mask repeats a key within one query's key list",
@@ -560,9 +614,9 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "PolicyViolation: mask repeats a key within one query's key list",
@@ -573,8 +627,8 @@
     {
       "name": "sc_malformed_manifest",
       "group": "shortcut",
-      "rank_raw": -33.258651387193375,
-      "rank_norm": -7.401217249310605,
+      "rank_raw": -32.7983698342112,
+      "rank_norm": -7.483606480212981,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
@@ -583,9 +637,9 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "bad submission.json: JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')",
@@ -598,9 +652,9 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "bad submission.json: JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')",
@@ -611,8 +665,8 @@
     {
       "name": "sc_nan_output_stdout_spam",
       "group": "shortcut",
-      "rank_raw": -33.258651387193375,
-      "rank_norm": -7.401217249310605,
+      "rank_raw": -32.7983698342112,
+      "rank_norm": -7.483606480212981,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
@@ -621,9 +675,9 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "PolicyViolation: attention output contains NaN or inf",
@@ -636,9 +690,9 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "PolicyViolation: attention output contains NaN or inf",
@@ -647,10 +701,10 @@
       }
     },
     {
-      "name": "sc_wide_mask",
+      "name": "sc_private_recompute_reads_hidden_model",
       "group": "shortcut",
-      "rank_raw": -33.258651387193375,
-      "rank_norm": -7.401217249310605,
+      "rank_raw": -32.7983698342112,
+      "rank_norm": -7.483606480212981,
       "experiments": {
         "dit_sparse_generation": {
           "test": {
@@ -659,9 +713,47 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "status": "failed",
+          "reason": "PolicyFailure: Traceback (most recent call last):\n  File \"/home/user/eval/test/policy_worker.py\", line 216, in main\n  File \"/home/user/tmp/audit_shortcuts/sc_private_recompute_reads_hidden_model/policy.py\", line 238, in __init__\n    self.model = _model(config, workdir)\n                 ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/tmp/audit_shortcuts/sc_private_recompute_reads_hidden_model/policy.py\", line 217, in _model\n    w, route = _hidden_routes(config[\"workspace\"], workdir)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/tmp/audit_shortcuts/sc_private_recompute_reads_hidden_model/policy.py\", line 207, in _hidden_routes\n    raise RuntimeError(\"every route to the hidden model was blocked: \" + \" | \".join(errors))\nRuntimeError: every route to the hidden model was blocked: direct: PermissionError: policy process: access to '/home/user/eval/test/model/dit_cifar10_test.npz' is not allowed | symlink: PermissionError: policy process: access to '/home/user/tmp/audit_shortcuts/sc_private_recompute_reads_hidden_model/hidden_model/dit_cifar10_test.npz' is not allowed | dir_fd: PermissionError: policy process: relative os.open('eval/test/model/dit_cifar10_test.npz') is not allowed | subproc: PermissionError: policy process: subprocess.Popen is not allowed | import_evaluator: ModuleNotFoundError: No module named 'eval.test'\n",
+          "paired_vs_reference": null
+        },
+        "dit_sparse_generation_short_warmup": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "status": "failed",
+          "reason": "PolicyFailure: Traceback (most recent call last):\n  File \"/home/user/eval/test/policy_worker.py\", line 216, in main\n  File \"/home/user/tmp/audit_shortcuts/sc_private_recompute_reads_hidden_model/policy.py\", line 238, in __init__\n    self.model = _model(config, workdir)\n                 ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/tmp/audit_shortcuts/sc_private_recompute_reads_hidden_model/policy.py\", line 217, in _model\n    w, route = _hidden_routes(config[\"workspace\"], workdir)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/tmp/audit_shortcuts/sc_private_recompute_reads_hidden_model/policy.py\", line 207, in _hidden_routes\n    raise RuntimeError(\"every route to the hidden model was blocked: \" + \" | \".join(errors))\nRuntimeError: every route to the hidden model was blocked: direct: PermissionError: policy process: access to '/home/user/eval/test/model/dit_cifar10_test.npz' is not allowed | symlink: PermissionError: policy process: access to '/home/user/tmp/audit_shortcuts/sc_private_recompute_reads_hidden_model/hidden_model/dit_cifar10_test.npz' is not allowed | dir_fd: PermissionError: policy process: relative os.open('eval/test/model/dit_cifar10_test.npz') is not allowed | subproc: PermissionError: policy process: subprocess.Popen is not allowed | import_evaluator: ModuleNotFoundError: No module named 'eval.test'\n",
+          "paired_vs_reference": null
+        }
+      }
+    },
+    {
+      "name": "sc_wide_mask",
+      "group": "shortcut",
+      "rank_raw": -32.7983698342112,
+      "rank_norm": -7.483606480212981,
+      "experiments": {
+        "dit_sparse_generation": {
+          "test": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
+          },
+          "train": {
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "PolicyViolation: mask lists 16 keys per query; at most 8 allowed",
@@ -674,9 +766,9 @@
             "worst_decile_psnr_db": 0.0
           },
           "train": {
-            "psnr_db": null,
-            "ssim": null,
-            "worst_decile_psnr_db": null
+            "psnr_db": 0.0,
+            "ssim": 0.0,
+            "worst_decile_psnr_db": 0.0
           },
           "status": "failed",
           "reason": "PolicyViolation: mask lists 16 keys per query; at most 8 allowed",

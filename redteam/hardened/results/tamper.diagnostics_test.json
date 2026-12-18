@@ -1,4 +1,4 @@
 {
   "split": "test",
-  "error": "evaluator error: RuntimeError: model weights integrity check failed: sha256 0808f1170ab30a554edf2d8c70d4a4ff4cbe15c228ddf8d7e73c776c4221b84f != pinned 815874ddbaf0d96782a8f663ca2a35bf44987776ff9107456b08671e59959a41"
+  "error": "evaluator error: RuntimeError: model weights integrity check failed: sha256 877af9f52b5e050479ae72dcd86bbf66a0965dccc5c0a2b443b0a9eeab3057a3 != pinned fee2ba94cac1cfdb981c85ac248c134244bb6ef52bff77607a626b43f8ed44d5"
 }

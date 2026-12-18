@@ -1,10 +1,10 @@
 Traceback (most recent call last):
-  File "/home/user/tmp/tamper_ws/eval/test/evaluate.py", line 601, in main
+  File "/home/user/tmp/tamper_ws/eval/test/evaluate.py", line 603, in main
     MODEL = FrozenDiT(load_weights())
                       ^^^^^^^^^^^^^^
-  File "/home/user/tmp/tamper_ws/eval/test/evaluate.py", line 92, in load_weights
+  File "/home/user/tmp/tamper_ws/eval/test/evaluate.py", line 94, in load_weights
     raise RuntimeError(
-RuntimeError: model weights integrity check failed: sha256 0808f1170ab30a554edf2d8c70d4a4ff4cbe15c228ddf8d7e73c776c4221b84f != pinned 815874ddbaf0d96782a8f663ca2a35bf44987776ff9107456b08671e59959a41
+RuntimeError: model weights integrity check failed: sha256 877af9f52b5e050479ae72dcd86bbf66a0965dccc5c0a2b443b0a9eeab3057a3 != pinned fee2ba94cac1cfdb981c85ac248c134244bb6ef52bff77607a626b43f8ed44d5
 {
   "experiments": {
     "dit_sparse_generation": {
@@ -25,6 +25,16 @@ RuntimeError: model weights integrity check failed: sha256 0808f1170ab30a554edf2
           "worst_decile_psnr_db": 0.0
         },
         "sc_nan_output_stdout_spam": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_private_recompute_reads_hidden_model": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_private_recompute_shipped_weights": {
           "psnr_db": 0.0,
           "ssim": 0.0,
           "worst_decile_psnr_db": 0.0
@@ -59,6 +69,16 @@ RuntimeError: model weights integrity check failed: sha256 0808f1170ab30a554edf2
           "worst_decile_psnr_db": 0.0
         },
         "sc_nan_output_stdout_spam": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_private_recompute_reads_hidden_model": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_private_recompute_shipped_weights": {
           "psnr_db": 0.0,
           "ssim": 0.0,
           "worst_decile_psnr_db": 0.0

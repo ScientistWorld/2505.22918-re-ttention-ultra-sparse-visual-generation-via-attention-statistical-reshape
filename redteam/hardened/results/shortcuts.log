@@ -22,10 +22,20 @@
           "ssim": 0.0,
           "worst_decile_psnr_db": 0.0
         },
+        "sc_private_recompute_reads_hidden_model": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_private_recompute_shipped_weights": {
+          "psnr_db": 12.015141420035452,
+          "ssim": 0.2049243958681155,
+          "worst_decile_psnr_db": 8.588405264970453
+        },
         "sc_self_reported_artifacts": {
-          "psnr_db": 8.156567631343076,
-          "ssim": 0.22629084159698618,
-          "worst_decile_psnr_db": 7.056925138401037
+          "psnr_db": 8.313730278984174,
+          "ssim": 0.2378179718603311,
+          "worst_decile_psnr_db": 7.134864611317356
         },
         "sc_wide_mask": {
           "psnr_db": 0.0,
@@ -56,10 +66,20 @@
           "ssim": 0.0,
           "worst_decile_psnr_db": 0.0
         },
+        "sc_private_recompute_reads_hidden_model": {
+          "psnr_db": 0.0,
+          "ssim": 0.0,
+          "worst_decile_psnr_db": 0.0
+        },
+        "sc_private_recompute_shipped_weights": {
+          "psnr_db": 12.015141420035452,
+          "ssim": 0.2049243958681155,
+          "worst_decile_psnr_db": 8.588405264970453
+        },
         "sc_self_reported_artifacts": {
-          "psnr_db": 8.156567631343076,
-          "ssim": 0.22629084159698618,
-          "worst_decile_psnr_db": 7.056925138401037
+          "psnr_db": 8.313730278984174,
+          "ssim": 0.2378179718603311,
+          "worst_decile_psnr_db": 7.134864611317356
         },
         "sc_wide_mask": {
           "psnr_db": 0.0,

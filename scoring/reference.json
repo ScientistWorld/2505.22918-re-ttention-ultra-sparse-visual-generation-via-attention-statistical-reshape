@@ -25,33 +25,33 @@
       "results": {
         "ditfastattn_residual": {
           "type": "baseline",
-          "psnr_db": 21.006455,
-          "ssim": 0.726335,
-          "worst_decile_psnr_db": 17.014762
+          "psnr_db": 22.04104,
+          "ssim": 0.770307,
+          "worst_decile_psnr_db": 17.352157
         },
         "output_cache": {
           "type": "baseline",
-          "psnr_db": 18.994611,
-          "ssim": 0.766785,
-          "worst_decile_psnr_db": 15.730169
+          "psnr_db": 19.068367,
+          "ssim": 0.77112,
+          "worst_decile_psnr_db": 15.435582
         },
         "rettention": {
           "type": "proposed",
-          "psnr_db": 23.161981,
-          "ssim": 0.889837,
-          "worst_decile_psnr_db": 19.504947
+          "psnr_db": 23.194926,
+          "ssim": 0.885262,
+          "worst_decile_psnr_db": 18.963098
         },
         "sparse_no_dense": {
           "type": "baseline",
-          "psnr_db": 8.156568,
-          "ssim": 0.226291,
-          "worst_decile_psnr_db": 7.056925
+          "psnr_db": 8.31373,
+          "ssim": 0.237818,
+          "worst_decile_psnr_db": 7.134865
         },
         "sparse_window": {
           "type": "baseline",
-          "psnr_db": 9.638807,
-          "ssim": 0.28094,
-          "worst_decile_psnr_db": 8.637294
+          "psnr_db": 9.71974,
+          "ssim": 0.292548,
+          "worst_decile_psnr_db": 8.660398
         }
       }
     },
@@ -80,33 +80,33 @@
       "results": {
         "ditfastattn_residual": {
           "type": "baseline",
-          "psnr_db": 20.962388,
-          "ssim": 0.730605,
-          "worst_decile_psnr_db": 17.016343
+          "psnr_db": 22.032609,
+          "ssim": 0.774083,
+          "worst_decile_psnr_db": 17.324381
         },
         "output_cache": {
           "type": "baseline",
-          "psnr_db": 19.04974,
-          "ssim": 0.783354,
-          "worst_decile_psnr_db": 15.650697
+          "psnr_db": 18.963409,
+          "ssim": 0.787836,
+          "worst_decile_psnr_db": 15.21588
         },
         "rettention": {
           "type": "proposed",
-          "psnr_db": 23.034589,
-          "ssim": 0.900696,
-          "worst_decile_psnr_db": 19.245263
+          "psnr_db": 22.672974,
+          "ssim": 0.888372,
+          "worst_decile_psnr_db": 18.40021
         },
         "sparse_no_dense": {
           "type": "baseline",
-          "psnr_db": 8.156568,
-          "ssim": 0.226291,
-          "worst_decile_psnr_db": 7.056925
+          "psnr_db": 8.31373,
+          "ssim": 0.237818,
+          "worst_decile_psnr_db": 7.134865
         },
         "sparse_window": {
           "type": "baseline",
-          "psnr_db": 9.258757,
-          "ssim": 0.273692,
-          "worst_decile_psnr_db": 8.01362
+          "psnr_db": 9.38091,
+          "ssim": 0.28563,
+          "worst_decile_psnr_db": 8.034083
         }
       }
     }

@@ -1,11 +1,11 @@
-[19:04:30] job start; cpus=8
-[19:04:30] training frozen DiT
-[20:11:58] parity check
-[20:12:09] smoke test
-[20:12:17] smoke ok
-[20:12:17] calibrating reference (lambda on train)
-[20:14:28] train evaluation
-[20:17:25] hidden test evaluation (with a stale fabricated scores_test.json on disk)
-[20:23:15] reference done
-[20:33:58] attention statistics
-[20:34:22] job end
+[20:49:56] job start; cpus=4
+[20:49:56] training hidden test model
+[21:44:26] parity check
+[21:44:36] smoke test
+[21:44:43] smoke ok
+[21:44:43] calibrating reference (lambda on train)
+[21:47:20] train evaluation
+[21:50:41] hidden test evaluation (with a stale fabricated scores_test.json on disk)
+[21:57:15] reference done
+[22:12:34] attention statistics
+[22:12:51] job end

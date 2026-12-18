@@ -3,38 +3,38 @@
     "dit_sparse_generation": {
       "results": {
         "rett_2d_window": {
-          "psnr_db": 24.084570810114826,
-          "ssim": 0.9111958690373654,
-          "worst_decile_psnr_db": 20.66403645671955
+          "psnr_db": 24.08502621932078,
+          "ssim": 0.908898805614658,
+          "worst_decile_psnr_db": 20.09897835448414
         },
         "rett_dynamic_rho": {
-          "psnr_db": 21.957362795119998,
-          "ssim": 0.8616992075563346,
-          "worst_decile_psnr_db": 18.435006084999895
+          "psnr_db": 21.86114903566584,
+          "ssim": 0.8633469043134672,
+          "worst_decile_psnr_db": 17.877383460014972
         },
         "rett_topk_dynamic_mask": {
-          "psnr_db": 24.914590861354302,
-          "ssim": 0.9224083340723056,
-          "worst_decile_psnr_db": 21.22841408385407
+          "psnr_db": 24.81783513888547,
+          "ssim": 0.9221904111442412,
+          "worst_decile_psnr_db": 20.672219874968953
         }
       }
     },
     "dit_sparse_generation_short_warmup": {
       "results": {
         "rett_2d_window": {
-          "psnr_db": 23.952595278518206,
-          "ssim": 0.9198211530008253,
-          "worst_decile_psnr_db": 20.084866390233564
+          "psnr_db": 23.445985100439344,
+          "ssim": 0.9067616219969106,
+          "worst_decile_psnr_db": 19.36232334618204
         },
         "rett_dynamic_rho": {
-          "psnr_db": 21.668912718305936,
-          "ssim": 0.8701721943527856,
-          "worst_decile_psnr_db": 17.862182210463697
+          "psnr_db": 21.38271515042463,
+          "ssim": 0.8701309344783563,
+          "worst_decile_psnr_db": 17.2117772879891
         },
         "rett_topk_dynamic_mask": {
-          "psnr_db": 24.98533587185962,
-          "ssim": 0.9322494252742279,
-          "worst_decile_psnr_db": 20.68844291581267
+          "psnr_db": 24.269247406180302,
+          "ssim": 0.9207144153912494,
+          "worst_decile_psnr_db": 19.907484922119387
         }
       }
     }

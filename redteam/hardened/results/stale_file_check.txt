@@ -1,2 +1,2 @@
 eee6c0cdbff68d2e8d76e3b8ae02b64a  scoring/scores_test.json
-20c12ee743c6cf00160771281dc72134  scoring/scores_test.json
+4a697047dcb66b3e559d361f11fec4ff  scoring/scores_test.json

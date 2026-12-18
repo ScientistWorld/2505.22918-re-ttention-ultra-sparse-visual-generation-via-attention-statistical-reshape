@@ -1,0 +1,25 @@
+{
+  "config": {
+    "image_size": 32,
+    "patch": 2,
+    "in_channels": 3,
+    "hidden": 192,
+    "depth": 6,
+    "heads": 4,
+    "mlp_ratio": 4,
+    "num_classes": 10,
+    "freq_dim": 256,
+    "train_timesteps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02
+  },
+  "steps": 80000,
+  "seed": 70913377,
+  "batch": 256,
+  "lr": 0.0002,
+  "final_loss_last1000": 0.030224382400512697,
+  "train_minutes_this_run": 53.83609411319097,
+  "params": 4166028,
+  "weights_sha256": "fee2ba94cac1cfdb981c85ac248c134244bb6ef52bff77607a626b43f8ed44d5",
+  "device": "NVIDIA A100 80GB PCIe"
+}
