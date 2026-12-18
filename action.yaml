@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Hardening job: train frozen CIFAR-10 DiT (GPU, <=80 min), pin hash, parity check, calibrate+score Re-ttention and baselines on train/hidden test via the new harness, run audit probes (variants, shortcuts, tamper/stale/empty checks), summarize, validate."
+notes: "Hardening round 2: train the hidden-test DiT (eval/test/model, ~70 min GPU), pin hash, parity on both models; rerun reference calibration, baselines, train+hidden-test scoring; probes incl. private-recompute shortcuts and sandbox routes; summary + validate."
