@@ -13,7 +13,7 @@ Breaking a compute or validity rule (dense-call budget, keys per query, finite o
 
 This is the paper's operating point: 20 denoising steps with 8 steps' worth of dense calls per sample, and 96.875% sparsity on every other call. It establishes whether a sparse-attention policy can keep extreme-sparsity generation faithful to full attention. The comparison points are:
 - plain sparse attention, which collapses to about 8–10 dB;
-- simple reuse of dense results (about 19–21 dB);
+- simple reuse of dense results (about 19–22 dB);
 - the reference.
 
 ## dit_sparse_generation_short_warmup (weight 0.4)

@@ -1,3 +1,5 @@
+> **Superseded.** This report audits the gym *before* hardening (the synthetic attention-array benchmark, since deleted). The hardened gym, the fixes for every shortcut below and their new scores are in `HARDENING.md`; the audit of the current gym is in `redteam/hardened/`.
+
 # Red-team audit: does this gym reward better research?
 
 Gym: Re-ttention (2505.22918), scaled to the attention level. One experiment,

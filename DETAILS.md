@@ -3,16 +3,23 @@
 - **Paper ID:** 2505.22918
 - **Title:** Re-ttention: Ultra Sparse Visual Generation via Attention Statistical Reshape
 - **Domain:** Efficient generative vision / diffusion transformers
-- **TL;DR:** The paper proposes a training-free way to make diffusion-transformer attention extremely sparse by correcting sparse softmax statistics with cached denominator ratios and residuals.
+- **TL;DR:** The paper makes diffusion-transformer attention extremely sparse without training: it corrects sparse softmax statistics using denominator ratios and residuals cached at occasional full-attention steps.
 
 ## Short Summary
 
-Diffusion transformers produce high-quality images and videos, but global attention becomes expensive at high resolutions and long video lengths. Ordinary sparse attention becomes unstable at very high sparsity because it changes the softmax normalization statistics. Re-ttention periodically caches full-attention statistics, rescales sparse attention with the cached denominator ratio, and adds a residual cache. The paper reports strong text-to-video and text-to-image quality at around 96.9% sparsity.
+Diffusion transformers produce high-quality images and videos, but global attention becomes expensive at high resolutions and long video lengths. Ordinary sparse attention becomes unstable at very high sparsity because it changes the softmax normalization statistics. Re-ttention periodically caches full-attention statistics, rescales sparse attention by the cached denominator ratio, and adds a residual cache. The paper reports strong text-to-video and text-to-image quality at about 96.9% sparsity.
 
-## Key Results
+## Key Results (paper)
 
-- On CogVideoX-2B video generation, Re-ttention at 96.9% sparsity reports PSNR 27.96, SSIM 0.894, and LPIPS 0.059 versus full attention.
-- On PixArt and Hunyuan image generation, Re-ttention outperforms sparse baselines across GenEval, HPSv2, LPIPS, ImageReward, and CLIP score in the reported tables.
+- **Video.** On CogVideoX-2B at 96.9% sparsity, Re-ttention reports PSNR 27.96, SSIM 0.894 and LPIPS 0.059 against full attention. DiTFastAttn reports 27.93 / 0.865 / 0.098, and plain sparse attention (SVG, MInference) falls to 9–10 dB.
+- **Images.** On PixArt-α/Σ and Hunyuan-DiT, Re-ttention outperforms sparse baselines on GenEval, HPSv2, LPIPS, ImageReward and CLIP score.
+
+## This Gym (scaled)
+
+- **Model and protocol.** A frozen 4.2M-parameter class-conditional DiT generates CIFAR-10 32×32 images: 256 tokens, 6 blocks × 4 heads, 20-step DDIM with CFG. The settings follow the paper's PixArt protocol: 96.875% sparsity (8 of 256 keys per query), 20 steps, and dense attention on 8 of them (a 5-step warm-up plus refreshes every 5 steps).
+- **Measurement.** PSNR and SSIM of the generated image against the full-attention image from the same noise and label, on hidden instances. The hidden test uses a separately trained DiT that submissions never see.
+- **Second experiment.** A tighter budget of only 5 dense steps.
+- **Reproduced ordering.** Re-ttention > DiTFastAttn residual sharing > output caching ≫ plain sparse attention: about 23 / 22 / 19 / 10 dB PSNR on the hidden test. This matches the paper's direction. The paper's own numbers are kept in `scoring/reference.json` under `_paper_reported`; they are not on this gym's scale.
 
 ---
 
@@ -20,15 +27,30 @@ Diffusion transformers produce high-quality images and videos, but global attent
 
 ## Research Question
 
-Can visual diffusion transformers reduce self-attention computation at extremely high sparsity while preserving the outputs and downstream generation quality of full attention?
+Can the self-attention of a pretrained diffusion transformer run at extremely high sparsity, with each query scoring only 1/32 of the keys (96.875% sparsity), on almost every denoising step, while the generated images stay close to the images that full attention would generate from the same noise and label?
 
 ## Why It Matters
 
-Self-attention cost grows quadratically with image or video token count. A successful solution would make high-resolution image and long-video generation cheaper without retraining the underlying generative model or visibly degrading outputs.
+The cost of self-attention grows quadratically with the number of image or video tokens. If almost every attention call could score only a small fraction of query-key pairs without retraining and without visible drift from the original model's outputs, high-resolution image and long-video generation would become much cheaper. Ordinary sparse attention at this level of sparsity drifts badly from the full-attention result: images turn noisy or collapse.
+
+## Setting in This Gym
+
+- **Model.** A frozen class-conditional diffusion transformer (DiT) generates 32×32 CIFAR-10-style images. Each image is cut into 2×2 patches, giving 256 tokens. The model has 6 transformer blocks with 4 heads each (head dim 48) and adaLN conditioning on timestep and class.
+- **Sampler.** Deterministic 20-step DDIM with classifier-free guidance (scale 3). Every model call runs a batch of two rows, `[conditional, unconditional]`, so each sample makes 20 steps × 6 layers = 120 self-attention calls.
+- **What a submission controls.** A submission is an attention *policy*. For every self-attention call (denoising step, layer), it either:
+  - spends one **dense call**: the evaluator computes full attention and shows the policy the full-attention inputs and outputs for that call, and the policy returns the output to use; or
+  - makes a **sparse call**: the policy lists at most 8 keys for every query, the evaluator computes softmax attention over only those keys, and the policy returns the output to use, which may be a correction of what it received.
+- **Budget.** Dense calls are capped per sample. One experiment allows 8 steps' worth (48 calls), the other 5 steps' worth (30 calls). The policy chooses which (step, layer) calls are dense.
+- **Training-free and model-agnostic.** The frozen model is never updated. The hidden test samples from a model of the same architecture and training recipe that the submission has never seen, so a policy must work on a DiT as given, not on one particular set of weights.
 
 ## Success Criteria
 
-A successful system should run during inference on a pretrained visual transformer, use only a small fraction of query-key pairs, closely match full-attention outputs, and maintain image/video quality metrics under fixed model, prompt, and sampling settings.
+A successful policy keeps every call within the budget and the per-query key limit, and generates images whose pixels match the full-attention images closely. Success is measured on average, on the worst instances, and in structure (SSIM). The bar is set by three things:
+- how far plain sparse attention drifts (about 8–10 dB PSNR);
+- how well simple ways of reusing cached dense results do (about 19–22 dB);
+- the reference submission (about 23 dB on the visible model).
+
+Nothing in the setting is at its ceiling: the cap is 60 dB PSNR, and variants that keep better keys score well above the reference.
 
 ---
 
@@ -36,33 +58,124 @@ A successful system should run during inference on a pretrained visual transform
 
 ## Key Contribution
 
-Re-ttention is a training-free sparse attention method for diffusion transformers that aims to operate above 95% sparsity without the severe quality collapse seen in ordinary sparse attention.
+Re-ttention is a training-free sparse attention method for diffusion transformers. It aims to run above 95% sparsity without the severe quality collapse that ordinary sparse attention shows there.
 
 ## Approach
 
-The method identifies that pre-softmax sparse attention changes the softmax denominator and therefore shifts attention probabilities. During denoising, it periodically computes full attention to cache the ratio between sparse and full softmax denominators. On sparse steps it multiplies sparse attention probabilities by the cached ratio, optionally ramps the ratio upward over nearby steps, and adds a cached residual equal to the difference between full attention and reshaped sparse attention at the cache step.
+Pre-softmax sparse attention changes the softmax denominator, and therefore shifts the attention probabilities. Re-ttention corrects for this across denoising steps.
+- **Cache steps.** It computes full attention on a few steps: warm-up steps plus a refresh every few steps. On these it caches, per query, the ratio ρ of the sparse to the full softmax denominator (Eq. 8). It also caches the residual R = full output − ρ · sparse output (Eq. 10).
+- **Sparse steps.** It multiplies the sparse attention output by the cached ratio and adds the cached residual: ρ · O_sparse + R (Eq. 9).
+- **Ramp.** It optionally ramps ρ upward by λ after each sparse step (Sec. 4.3).
+
+The sparse pattern itself is a static local window. In the official PixArt code this is a band over the raster-ordered token sequence.
 
 ## Main Claims
 
-The primary claim is that this statistical reshape enables extremely sparse visual-generation attention while preserving outputs close to full attention. Secondary claims are that the approach is training-free, has negligible overhead relative to sparse attention at the same density, and outperforms contemporaneous sparse-attention baselines on text-to-video and text-to-image benchmarks.
+- **Primary.** The statistical reshape lets visual-generation attention run at extreme sparsity while its outputs stay close to full attention.
+- **Secondary.**
+  - The method is training-free.
+  - It adds negligible overhead over sparse attention at the same density.
+  - It outperforms contemporaneous sparse-attention baselines (DiTFastAttn, SVG, MInference) on text-to-video and text-to-image benchmarks.
+
+## Reference Implementation in This Gym
+
+- **Policy.** `method/rettention_policy.py` implements Eqs. 8–10 and the ramp, using the band mask with 8 keys per query.
+  - Main experiment: dense steps 0–5, 10 and 15, the paper's PixArt protocol.
+  - Short-warm-up experiment: dense steps 0, 1, 6, 11 and 16.
+- **Ramp calibration.** `method/calibrate_rettention.py` chooses λ on the visible instances from the paper's ablation grid {0, 0.01, 0.02, 0.04}. It picks 0.04 in both experiments, the value in the official code.
+- **Building the submission.** `bash scripts/method.sh` writes `outputs/rettention/`.
 
 ---
 
 # Evaluation
 
-## Metrics
+## What Is Measured
 
-The paper reports visual-generation quality and similarity to full attention. For video, it uses PSNR, SSIM, LPIPS, VBench Image Quality, and VBench Subject Consistency. For images, it uses GenEval, HPSv2, LPIPS, ImageReward, and CLIP score.
+For every instance (a class label and an initial-noise seed), the evaluator generates the image twice from the same noise and label:
+- once with the submitted policy serving every self-attention call;
+- once with exact full attention everywhere.
 
-This scaled reproduction evaluates the same core requirement at the attention-output level. The primary metric is `quality_retention = 1 / (1 + relative_mse)`, where relative MSE compares an accelerated attention output to the full-attention output. It also reports the achieved attention sparsity and the improvement over ordinary sparse attention.
+The full-attention images are computed only after every policy has returned. The metrics compare each policy image with its full-attention image. This is the "similarity to full attention" measurement of the paper's video and image tables (PSNR and SSIM against the full-attention generation), at the scale of this gym.
 
-## Baselines and Targets
+| metric | meaning | direction | coefficient |
+|---|---|---|---|
+| `psnr_db` (primary) | mean PSNR between the policy image and the full-attention image, pixel range [-1, 1], capped at 60 dB | higher | 1.0 |
+| `ssim` | mean SSIM (7×7 window), clipped to [0, 1] | higher | 0.5 |
+| `worst_decile_psnr_db` | mean PSNR over the worst 10% of instances (collapsed or noisy samples) | higher | 0.5 |
 
-The main baseline is ordinary pre-softmax sparse attention under the same static mask and sparsity. A good result should substantially reduce relative MSE versus this baseline while keeping sparsity near the high-sparsity regime emphasized by the paper.
+There are two experiments, with the same model, sampler, instances, metrics and sparsity:
 
-## Evaluation Protocol
+| experiment | weight | dense calls per sample | keys per query on sparse calls |
+|---|---|---|---|
+| `dit_sparse_generation` | 0.6 | 48 (8 steps × 6 layers) | ≤ 8 of 256 |
+| `dit_sparse_generation_short_warmup` | 0.4 | 30 (5 steps × 6 layers) | ≤ 8 of 256 |
 
-Run the method and baseline with the same generated attention trajectories, mask density, seed list, sequence length, and number of denoising steps. The default automated benchmark uses the validated single-seed setting recorded in `scoring/scores.json`; the runners also accept a comma-separated seed list for future multi-trajectory extensions. The evaluator must read saved artifacts and must not import a method implementation.
+## Hard Constraints (a violation fails the whole experiment)
+
+A run that breaks any of the rules below is scored as **failed**: it gets 0 in every metric of that experiment, which is the worst value. The reason is written to `scoring/diagnostics_*.json`.
+
+- More dense calls in one sample than the budget allows.
+- A mask that is not `(heads, tokens, K)` or `(batch, heads, tokens, K)`, that has K > 8, that indexes outside `[0, 256)`, or that repeats a key for a query. Masks are validated on dense calls too.
+- A sparse call without a mask.
+- An output of the wrong shape, a non-float output, or one containing NaN or inf, or a generated image that is not finite.
+- A policy that raises, crashes, breaks the protocol, or has a malformed `submission.json`.
+- A frozen-model file that does not match its pinned SHA-256. Every submission then fails.
+
+Nothing a submission writes is read back as a score: no arrays, metadata or score files. The evaluator runs the policy and computes every number itself.
+
+## Submission Interface
+
+A submission is a directory `outputs/<name>/` containing `submission.json`:
+
+```json
+{"policy_file": "policy.py", "policy_class": "MyPolicy", "config": {"any": "json"}}
+```
+
+The class is instantiated once per sample as `MyPolicy(spec, config, workdir)`. `spec` describes the experiment:
+- `experiment`, `num_steps` (20), `num_layers` (6), `num_heads` (4), `num_tokens` (256), `head_dim` (48);
+- `grid` ([16, 16]; tokens are raster-ordered patches), `batch` (2), `batch_layout` (`["conditional", "unconditional"]`);
+- `keep` (8), `dense_step_budget`, `dense_call_budget`, the DDIM `timesteps`, `cfg_scale`.
+
+For each attention call, in step order and then layer order, the evaluator calls:
+
+- `plan(step, layer)` → `("dense", mask_or_None)` or `("sparse", mask)`. The mask is an integer array of key indices per query.
+- On a dense call: `dense(step, layer, q, k, v, out_full, lse_full, out_mask=None, lse_mask=None)` → output.
+  - `q`, `k` and `v` have shape `(2, 4, 256, 48)`. `out_full` is the exact attention output and `lse_full` the log-sum-exp of each query's scaled logits.
+  - If a mask was given, `out_mask` and `lse_mask` are the same quantities restricted to the masked keys.
+- On a sparse call: `sparse(step, layer, out_mask, lse_mask)` → output. The policy sees only the attention over its masked keys: no logits, no values, no full output.
+- The returned array, of shape `(2, 4, 256, 48)`, is what the model uses as that call's attention output.
+
+The policy runs in a separate Python process and receives only these arrays. Inside that process it may not:
+- read, list or modify anything under the workspace's `eval/` directory;
+- open other processes' `/proc` entries or its own memory;
+- start processes or fork (this also rules out multiprocessing and `torch.compile` workers);
+- change directory, or create symlinks or hard links.
+
+It may read its own files in `outputs/<name>/` and code elsewhere in the workspace, and keep any state in memory. Printing is fine: output goes to `logs/policy_<split>/<name>__<experiment>.log`.
+
+## Train and Hidden Test
+
+| | visible (train) | hidden test |
+|---|---|---|
+| command | `bash scripts/evaluate_train.sh` (or `scripts/evaluate.sh` → `scoring/scores.json`) | `bash scripts/evaluate_test.sh` (no arguments) |
+| output | `scoring/scores_train.json` | `scoring/scores_test.json` |
+| frozen model | the visible DiT in `eval/model/` | a separately trained DiT with the same architecture and recipe, never visible |
+| instances | 32 visible (label, seed) pairs | 64 hidden (label, seed) pairs |
+
+Both evaluators use the same harness, metrics and gates. Every `outputs/*/submission.json` is scored, and a failed run receives the worst values. `scripts/evaluate_train.sh --only <name> --num-instances 8` gives a quick check. Evaluation is deterministic: the same policy on the same model and instances gives the same numbers.
+
+## Baselines
+
+Every baseline uses the same static local window of 8 consecutive raster-order tokens per query and the reference's dense-step schedule:
+
+| baseline | what it returns on sparse calls |
+|---|---|
+| `sparse_window` | plain sparse attention |
+| `ditfastattn_residual` | sparse attention plus the full-minus-sparse difference cached at the last dense step (residual sharing, as in DiTFastAttn) |
+| `output_cache` | the last dense output |
+| `sparse_no_dense` | plain sparse attention, with no dense calls at all |
+
+`rettention` is the reference submission.
 
 ---
 

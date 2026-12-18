@@ -57,7 +57,7 @@
     },
     "dit_sparse_generation_short_warmup": {
       "description": "Same frozen DiT, sampler, hidden instances, metrics and 96.875% sparsity, but only 5 dense steps' worth of dense calls (5 x 6) per sample instead of 8: the paper's caching period of 5 with a 1-step warm-up, so the high-noise early steps are also served by cached statistics.",
-      "notes": "Not a paper table: the same task at a smaller dense budget (5 of 20 steps instead of 8), so that part of the early high-noise phase must also be served sparsely. Measured on the visible model, the reference loses only ~0.1-0.2 dB here relative to the main experiment, and the honest variants gain about as much as in the main experiment; the experiment adds a second operating point rather than a separate failure mode. `results` are measured hidden-test values of the reference run and the baselines.",
+      "notes": "Not a paper table: the same task at a smaller dense budget (5 of 20 steps instead of 8), so part of the early high-noise phase must also be served sparsely. The reference loses 0.2 dB (visible model) / 0.5 dB (hidden model) relative to the main experiment and the honest variants gain about as much as there (+0.8 to +1.6 dB), so the experiment adds a second operating point rather than a separate failure mode. `results` are measured hidden-test values of the reference run and the baselines.",
       "weight": 0.4,
       "primary_metric": "psnr_db",
       "metrics": {

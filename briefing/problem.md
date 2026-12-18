@@ -22,7 +22,7 @@ The cost of self-attention grows quadratically with the number of image or video
 
 A successful policy keeps every call within the budget and the per-query key limit, and generates images whose pixels match the full-attention images closely. Success is measured on average, on the worst instances, and in structure (SSIM). The bar is set by three things:
 - how far plain sparse attention drifts (about 8–10 dB PSNR);
-- how well simple ways of reusing cached dense results do (about 19–21 dB);
+- how well simple ways of reusing cached dense results do (about 19–22 dB);
 - the reference submission (about 23 dB on the visible model).
 
 Nothing in the setting is at its ceiling: the cap is 60 dB PSNR, and variants that keep better keys score well above the reference.
